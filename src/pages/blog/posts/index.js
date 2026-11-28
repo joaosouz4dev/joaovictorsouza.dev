@@ -161,8 +161,11 @@ import rlsConsultaLentaLeakproof from './row-level-security-que-deixa-a-consulta
 import advisoryLockPresoPool from './advisory-lock-que-fica-preso-no-pool-pg-advisory-lock-de-sessao-pgbouncer-e-o-job-que-nunca-mais-roda.js';
 import listenNotifyPerdeEvento from './listen-notify-que-perde-evento-notificacao-dentro-da-transacao-conexao-do-pool-e-o-worker-que-nao-reconecta.js';
 import filaSkipLockedLenta from './fila-no-postgres-com-skip-locked-que-fica-lenta-tuplas-mortas-indice-inchado-e-o-worker-que-varre-o-que-ja-foi-processado.js';
+import timeoutsNaoProtegemMigracao from './statement-timeout-e-lock-timeout-que-nao-protegem-a-migracao-onde-cada-limite-vale-e-o-comando-que-espera-para-sempre.js';
 
 const postContentBySlug = {
+  'statement-timeout-e-lock-timeout-que-nao-protegem-a-migracao-onde-cada-limite-vale-e-o-comando-que-espera-para-sempre':
+    timeoutsNaoProtegemMigracao,
   'fila-no-postgres-com-skip-locked-que-fica-lenta-tuplas-mortas-indice-inchado-e-o-worker-que-varre-o-que-ja-foi-processado':
     filaSkipLockedLenta,
   'listen-notify-que-perde-evento-notificacao-dentro-da-transacao-conexao-do-pool-e-o-worker-que-nao-reconecta':
