@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'statement-timeout-e-lock-timeout-que-nao-protegem-a-migracao-onde-cada-limite-vale-e-o-comando-que-espera-para-sempre',
+    date: '2026-11-28',
+    readTime: '13 min',
+    keywords: {
+      pt: 'statement_timeout, lock_timeout, idle_in_transaction_session_timeout, transaction_timeout, timeout de migração, migração de banco, migração sem downtime, alter table, access exclusive, fila de locks, lock_not_available, 55P03, 57014, 25P03, canceling statement due to lock timeout, canceling statement due to statement timeout, alter role set, alter database set, pg_db_role_setting, pg_settings, source, set local, set de sessão, set_config, pgoptions, escopo de configuração, precedência de configuração, pgbouncer, modo transação, pool de conexões, conexão direta, create index concurrently, índice inválido, invalid index, validate constraint, tabela particionada, chave estrangeira, pg_cancel_backend, pg_stat_activity, wait_event_type, idle in transaction, executor de migrações, migration runner, nova tentativa, backoff, node-postgres, node.js, postgres 17, postgres',
+      en: 'statement_timeout, lock_timeout, idle_in_transaction_session_timeout, transaction_timeout, migration timeout, database migration, zero downtime migration, alter table, access exclusive, lock queue, lock_not_available, 55P03, 57014, 25P03, canceling statement due to lock timeout, canceling statement due to statement timeout, alter role set, alter database set, pg_db_role_setting, pg_settings, source, set local, session set, set_config, pgoptions, configuration scope, configuration precedence, pgbouncer, transaction mode, connection pool, direct connection, create index concurrently, invalid index, validate constraint, partitioned table, foreign key, pg_cancel_backend, pg_stat_activity, wait_event_type, idle in transaction, migration runner, retry, backoff, node-postgres, node.js, postgres 17, postgres',
+      es: 'statement_timeout, lock_timeout, idle_in_transaction_session_timeout, transaction_timeout, timeout de migración, migración de base de datos, migración sin downtime, alter table, access exclusive, cola de locks, lock_not_available, 55P03, 57014, 25P03, canceling statement due to lock timeout, canceling statement due to statement timeout, alter role set, alter database set, pg_db_role_setting, pg_settings, source, set local, set de sesión, set_config, pgoptions, ámbito de configuración, precedencia de configuración, pgbouncer, modo transacción, pool de conexiones, conexión directa, create index concurrently, índice inválido, invalid index, validate constraint, tabla particionada, clave foránea, pg_cancel_backend, pg_stat_activity, wait_event_type, idle in transaction, ejecutor de migraciones, migration runner, reintento, backoff, node-postgres, node.js, postgres 17, postgres',
+    },
+    content: {
+      pt: {
+        title: 'statement_timeout e lock_timeout que não protegem a migração: onde cada limite vale e o comando que espera para sempre',
+        excerpt:
+          'Um ALTER TABLE de milissegundos esperou onze minutos por um lock e parou o checkout, com lock_timeout de 3 segundos "configurado": o limite estava no papel da aplicação, e a migração rodava com outro. O que statement_timeout, lock_timeout, idle_in_transaction_session_timeout e transaction_timeout medem de verdade, em que escopo cada configuração vale, por que SET LOCAL fora de transação e SET atrás do PgBouncer não protegem nada, quando o limite cancela o índice concorrente e como montar um executor que confere o valor em vigor antes de rodar.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'statement_timeout and lock_timeout that do not protect the migration: where each limit applies and the command that waits forever',
+        excerpt:
+          'A millisecond ALTER TABLE waited eleven minutes for a lock and halted checkout, with a 3 second lock_timeout "configured": the limit was on the application role, and the migration ran with another one. What statement_timeout, lock_timeout, idle_in_transaction_session_timeout and transaction_timeout really measure, in which scope each setting applies, why SET LOCAL outside a transaction and SET behind PgBouncer protect nothing, when the limit cancels the concurrent index and how to build a runner that checks the value in effect before running.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'statement_timeout y lock_timeout que no protegen la migración: dónde vale cada límite y el comando que espera para siempre',
+        excerpt:
+          'Un ALTER TABLE de milisegundos esperó once minutos por un lock y detuvo el checkout, con un lock_timeout de 3 segundos "configurado": el límite estaba en el rol de la aplicación, y la migración corría con otro. Qué miden realmente statement_timeout, lock_timeout, idle_in_transaction_session_timeout y transaction_timeout, en qué ámbito vale cada configuración, por qué SET LOCAL fuera de transacción y SET detrás de PgBouncer no protegen nada, cuándo el límite cancela el índice concurrente y cómo construir un ejecutor que comprueba el valor vigente antes de ejecutar.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'fila-no-postgres-com-skip-locked-que-fica-lenta-tuplas-mortas-indice-inchado-e-o-worker-que-varre-o-que-ja-foi-processado',
     date: '2026-11-28',
     readTime: '13 min',
@@ -4476,19 +4506,16 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'statement_timeout e lock_timeout que não protegem a migração: onde cada limite vale e o comando que espera para sempre',
     'Upsert com ON CONFLICT que desperdiça ids e trava em lote: sequence consumida, índice único parcial e a ordem das linhas',
     'Checkpoint que derruba a latência: pico de escrita, full page writes e o max_wal_size pequeno demais',
     'Índice criado com CONCURRENTLY que fica inválido: build que falha no meio, duplicata escondida e a constraint que nunca valeu',
   ],
   en: [
-    'statement_timeout and lock_timeout that do not protect the migration: where each limit applies and the command that waits forever',
     'The ON CONFLICT upsert that wastes ids and deadlocks in batches: consumed sequences, partial unique indexes and row order',
     'The checkpoint that wrecks latency: write spikes, full page writes and a max_wal_size that is too small',
     'The index created with CONCURRENTLY that ends up invalid: a build that fails halfway, a hidden duplicate and the constraint that never applied',
   ],
   es: [
-    'statement_timeout y lock_timeout que no protegen la migración: dónde vale cada límite y el comando que espera para siempre',
     'El upsert con ON CONFLICT que desperdicia ids y se bloquea en lote: sequence consumida, índice único parcial y el orden de las filas',
     'El checkpoint que hunde la latencia: pico de escritura, full page writes y un max_wal_size demasiado pequeño',
     'El índice creado con CONCURRENTLY que queda inválido: build que falla a la mitad, duplicado escondido y la constraint que nunca valió',
