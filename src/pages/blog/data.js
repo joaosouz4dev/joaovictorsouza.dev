@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'upsert-com-on-conflict-que-desperdica-ids-e-trava-em-lote-sequence-consumida-indice-unico-parcial-e-a-ordem-das-linhas',
+    date: '2026-11-29',
+    readTime: '13 min',
+    keywords: {
+      pt: 'upsert, on conflict, insert on conflict do update, insert on conflict do nothing, excluded, inferência do árbitro, índice árbitro, índice único parcial, índice de expressão, on conflict on constraint, 42P10, there is no unique or exclusion constraint matching the ON CONFLICT specification, 21000, cannot affect row a second time, 40P01, deadlock detected, deadlock em lote, deadlock_timeout, ordem das linhas, ordem de travas, sequence consumida, nextval, serial, identity, ids desperdiçados, lacuna de sequence, pg_sequences, integer que estoura, bigint, returning, xmax, is distinct from, distinct on, unnest, importação em lote, carga em massa, tupla morta, wal, autovacuum, exclusão lógica, soft delete, before insert trigger, merge, inserção especulativa, read committed, 23505, nova tentativa, pg_stat_database, node-postgres, node.js, postgres 16, postgres',
+      en: 'upsert, on conflict, insert on conflict do update, insert on conflict do nothing, excluded, arbiter inference, arbiter index, partial unique index, expression index, on conflict on constraint, 42P10, there is no unique or exclusion constraint matching the ON CONFLICT specification, 21000, cannot affect row a second time, 40P01, deadlock detected, batch deadlock, deadlock_timeout, row order, lock ordering, consumed sequence, nextval, serial, identity, wasted ids, sequence gap, pg_sequences, integer overflow, bigint, returning, xmax, is distinct from, distinct on, unnest, batch import, bulk load, dead tuple, wal, autovacuum, soft delete, before insert trigger, merge, speculative insertion, read committed, 23505, retry, pg_stat_database, node-postgres, node.js, postgres 16, postgres',
+      es: 'upsert, on conflict, insert on conflict do update, insert on conflict do nothing, excluded, inferencia del árbitro, índice árbitro, índice único parcial, índice de expresión, on conflict on constraint, 42P10, there is no unique or exclusion constraint matching the ON CONFLICT specification, 21000, cannot affect row a second time, 40P01, deadlock detected, deadlock en lote, deadlock_timeout, orden de las filas, orden de bloqueos, sequence consumida, nextval, serial, identity, ids desperdiciados, hueco de sequence, pg_sequences, integer que se desborda, bigint, returning, xmax, is distinct from, distinct on, unnest, importación en lote, carga masiva, tupla muerta, wal, autovacuum, borrado lógico, soft delete, before insert trigger, merge, inserción especulativa, read committed, 23505, reintento, pg_stat_database, node-postgres, node.js, postgres 16, postgres',
+    },
+    content: {
+      pt: {
+        title: 'Upsert com ON CONFLICT que desperdiça ids e trava em lote: sequence consumida, índice único parcial e a ordem das linhas',
+        excerpt:
+          'Um INSERT ... ON CONFLICT DO UPDATE de quatro anos falhou de quatro formas em uma semana: 42P10 depois de trocar a constraint por um índice único parcial, 37 deadlocks por hora entre importadores, erro 21000 com telefone repetido no lote e um id integer em 1,908 bilhão para 46 milhões de contatos, a seis noites do limite. Como o comando executa para cada linha proposta, por que o default gasta o id antes do conflito, como o árbitro é inferido, por que a ordem do lote decide o deadlock e como escrever um upsert que só propõe o que mudou.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'The ON CONFLICT upsert that wastes ids and deadlocks in batches: consumed sequences, partial unique indexes and row order',
+        excerpt:
+          'A four-year-old INSERT ... ON CONFLICT DO UPDATE failed in four ways in one week: 42P10 after swapping the constraint for a partial unique index, 37 deadlocks per hour between importers, error 21000 with a repeated phone number in the batch and an integer id at 1.908 billion for 46 million contacts, six nights from the limit. How the command executes for each proposed row, why the default spends the id before the conflict, how the arbiter is inferred, why batch order decides the deadlock and how to write an upsert that only proposes what changed.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'El upsert con ON CONFLICT que desperdicia ids y se bloquea en lote: sequence consumida, índice único parcial y el orden de las filas',
+        excerpt:
+          'Un INSERT ... ON CONFLICT DO UPDATE de cuatro años falló de cuatro maneras en una semana: 42P10 tras cambiar la constraint por un índice único parcial, 37 deadlocks por hora entre importadores, error 21000 con un teléfono repetido en el lote y un id integer en 1.908 millones para 46 millones de contactos, a seis noches del límite. Cómo se ejecuta el comando para cada fila propuesta, por qué el default gasta el id antes del conflicto, cómo se infiere el árbitro, por qué el orden del lote decide el deadlock y cómo escribir un upsert que solo propone lo que cambió.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'statement-timeout-e-lock-timeout-que-nao-protegem-a-migracao-onde-cada-limite-vale-e-o-comando-que-espera-para-sempre',
     date: '2026-11-28',
     readTime: '13 min',
@@ -4506,17 +4536,14 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Upsert com ON CONFLICT que desperdiça ids e trava em lote: sequence consumida, índice único parcial e a ordem das linhas',
     'Checkpoint que derruba a latência: pico de escrita, full page writes e o max_wal_size pequeno demais',
     'Índice criado com CONCURRENTLY que fica inválido: build que falha no meio, duplicata escondida e a constraint que nunca valeu',
   ],
   en: [
-    'The ON CONFLICT upsert that wastes ids and deadlocks in batches: consumed sequences, partial unique indexes and row order',
     'The checkpoint that wrecks latency: write spikes, full page writes and a max_wal_size that is too small',
     'The index created with CONCURRENTLY that ends up invalid: a build that fails halfway, a hidden duplicate and the constraint that never applied',
   ],
   es: [
-    'El upsert con ON CONFLICT que desperdicia ids y se bloquea en lote: sequence consumida, índice único parcial y el orden de las filas',
     'El checkpoint que hunde la latencia: pico de escritura, full page writes y un max_wal_size demasiado pequeño',
     'El índice creado con CONCURRENTLY que queda inválido: build que falla a la mitad, duplicado escondido y la constraint que nunca valió',
   ],
