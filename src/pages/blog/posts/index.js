@@ -163,8 +163,11 @@ import listenNotifyPerdeEvento from './listen-notify-que-perde-evento-notificaca
 import filaSkipLockedLenta from './fila-no-postgres-com-skip-locked-que-fica-lenta-tuplas-mortas-indice-inchado-e-o-worker-que-varre-o-que-ja-foi-processado.js';
 import timeoutsNaoProtegemMigracao from './statement-timeout-e-lock-timeout-que-nao-protegem-a-migracao-onde-cada-limite-vale-e-o-comando-que-espera-para-sempre.js';
 import upsertOnConflictLote from './upsert-com-on-conflict-que-desperdica-ids-e-trava-em-lote-sequence-consumida-indice-unico-parcial-e-a-ordem-das-linhas.js';
+import checkpointDerrubaLatencia from './checkpoint-que-derruba-a-latencia-pico-de-escrita-full-page-writes-e-o-max-wal-size-pequeno-demais.js';
 
 const postContentBySlug = {
+  'checkpoint-que-derruba-a-latencia-pico-de-escrita-full-page-writes-e-o-max-wal-size-pequeno-demais':
+    checkpointDerrubaLatencia,
   'upsert-com-on-conflict-que-desperdica-ids-e-trava-em-lote-sequence-consumida-indice-unico-parcial-e-a-ordem-das-linhas':
     upsertOnConflictLote,
   'statement-timeout-e-lock-timeout-que-nao-protegem-a-migracao-onde-cada-limite-vale-e-o-comando-que-espera-para-sempre':

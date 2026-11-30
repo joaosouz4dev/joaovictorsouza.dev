@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'checkpoint-que-derruba-a-latencia-pico-de-escrita-full-page-writes-e-o-max-wal-size-pequeno-demais',
+    date: '2026-11-30',
+    readTime: '13 min',
+    keywords: {
+      pt: 'checkpoint, checkpoint postgres, checkpoint frequente, pico de latência, p99 em ondas, max_wal_size, min_wal_size, checkpoint_timeout, checkpoint_completion_target, checkpoint_warning, log_checkpoints, checkpoint starting wal, checkpoints are occurring too frequently, full_page_writes, full page image, imagem de página, fpi, wal_fpi, wal_compression, lz4, zstd, pglz, pg_stat_wal, pg_stat_checkpointer, pg_stat_bgwriter, checkpoints_req, num_requested, pg_walinspect, pg_get_wal_stats, pg_control_checkpoint, redo, redo_lsn, WalSync, WALWrite, fsync, iops, checkpointer, páginas sujas, shared_buffers, página rasgada, hint bits, wal_log_hints, prune, tempo de recuperação, redo done, restartpoint, réplica, pg_wal, uuid v7, alter system, pg_reload_conf, dimensionar wal, postgres 17, desempenho de escrita, banco de dados',
+      en: 'checkpoint, postgres checkpoint, frequent checkpoints, latency spikes, p99 in waves, max_wal_size, min_wal_size, checkpoint_timeout, checkpoint_completion_target, checkpoint_warning, log_checkpoints, checkpoint starting wal, checkpoints are occurring too frequently, full_page_writes, full page image, page image, fpi, wal_fpi, wal_compression, lz4, zstd, pglz, pg_stat_wal, pg_stat_checkpointer, pg_stat_bgwriter, checkpoints_req, num_requested, pg_walinspect, pg_get_wal_stats, pg_control_checkpoint, redo, redo_lsn, WalSync, WALWrite, fsync, iops, checkpointer, dirty pages, shared_buffers, torn page, hint bits, wal_log_hints, prune, recovery time, redo done, restartpoint, replica, pg_wal, uuid v7, alter system, pg_reload_conf, wal sizing, postgres 17, write performance, database',
+      es: 'checkpoint, checkpoint postgres, checkpoint frecuente, pico de latencia, p99 en oleadas, max_wal_size, min_wal_size, checkpoint_timeout, checkpoint_completion_target, checkpoint_warning, log_checkpoints, checkpoint starting wal, checkpoints are occurring too frequently, full_page_writes, full page image, imagen de página, fpi, wal_fpi, wal_compression, lz4, zstd, pglz, pg_stat_wal, pg_stat_checkpointer, pg_stat_bgwriter, checkpoints_req, num_requested, pg_walinspect, pg_get_wal_stats, pg_control_checkpoint, redo, redo_lsn, WalSync, WALWrite, fsync, iops, checkpointer, páginas sucias, shared_buffers, página rota, hint bits, wal_log_hints, prune, tiempo de recuperación, redo done, restartpoint, réplica, pg_wal, uuid v7, alter system, pg_reload_conf, dimensionar wal, postgres 17, rendimiento de escritura, base de datos',
+    },
+    content: {
+      pt: {
+        title: 'Checkpoint que derruba a latência: pico de escrita, full page writes e o max_wal_size pequeno demais',
+        excerpt:
+          'O p99 foi de 18 ms para 640 ms em ondas, sem consulta nova, sem lock e com CPU sobrando: um checkpoint começava a cada 48 segundos, quando a configuração dizia 5 minutos. Por que max_wal_size de 4 GB dispara com 2,1 GB, como a primeira escrita em cada página depois do checkpoint multiplica o WAL (4,9 vezes em um teste reproduzível), como provar a causa com pg_walinspect e pg_stat_checkpointer, como dimensionar em duas rodadas sem reiniciar e quanto isso custa em tempo de recuperação.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'The checkpoint that wrecks latency: write spikes, full page writes and a max_wal_size that is too small',
+        excerpt:
+          'The p99 went from 18 ms to 640 ms in waves, with no new query, no lock and CPU to spare: a checkpoint was starting every 48 seconds, when the configuration said 5 minutes. Why a max_wal_size of 4 GB fires at 2.1 GB, how the first write to each page after the checkpoint multiplies WAL (4.9 times in a reproducible test), how to prove the cause with pg_walinspect and pg_stat_checkpointer, how to size it in two rounds without restarting and what it costs in recovery time.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'El checkpoint que hunde la latencia: pico de escritura, full page writes y un max_wal_size demasiado pequeño',
+        excerpt:
+          'El p99 pasó de 18 ms a 640 ms en oleadas, sin consultas nuevas, sin locks y con CPU de sobra: un checkpoint empezaba cada 48 segundos, cuando la configuración decía 5 minutos. Por qué un max_wal_size de 4 GB se dispara con 2,1 GB, cómo la primera escritura en cada página después del checkpoint multiplica el WAL (4,9 veces en una prueba reproducible), cómo probar la causa con pg_walinspect y pg_stat_checkpointer, cómo dimensionar en dos rondas sin reiniciar y cuánto cuesta en tiempo de recuperación.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'upsert-com-on-conflict-que-desperdica-ids-e-trava-em-lote-sequence-consumida-indice-unico-parcial-e-a-ordem-das-linhas',
     date: '2026-11-29',
     readTime: '13 min',
@@ -4536,16 +4566,22 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Checkpoint que derruba a latência: pico de escrita, full page writes e o max_wal_size pequeno demais',
     'Índice criado com CONCURRENTLY que fica inválido: build que falha no meio, duplicata escondida e a constraint que nunca valeu',
+    'Wraparound de transação que para a escrita: age do datfrozenxid, autovacuum de emergência e o multixact esquecido',
+    'Subtransações que travam a réplica: savepoint em laço, cache de 64 e a consulta que fica lenta sob carga',
+    'JIT que deixa a consulta curta lenta: custo superestimado, compilação por execução e quando desligar',
   ],
   en: [
-    'The checkpoint that wrecks latency: write spikes, full page writes and a max_wal_size that is too small',
     'The index created with CONCURRENTLY that ends up invalid: a build that fails halfway, a hidden duplicate and the constraint that never applied',
+    'Transaction wraparound that stops writes: datfrozenxid age, emergency autovacuum and the forgotten multixact',
+    'Subtransactions that stall the replica: savepoints in a loop, the 64-entry cache and the query that slows down under load',
+    'JIT that makes the short query slow: overestimated cost, compilation on every execution and when to turn it off',
   ],
   es: [
-    'El checkpoint que hunde la latencia: pico de escritura, full page writes y un max_wal_size demasiado pequeño',
     'El índice creado con CONCURRENTLY que queda inválido: build que falla a la mitad, duplicado escondido y la constraint que nunca valió',
+    'Wraparound de transacciones que detiene la escritura: age del datfrozenxid, autovacuum de emergencia y el multixact olvidado',
+    'Subtransacciones que traban la réplica: savepoint en bucle, caché de 64 y la consulta que se vuelve lenta bajo carga',
+    'JIT que vuelve lenta la consulta corta: costo sobreestimado, compilación por ejecución y cuándo desactivarlo',
   ],
 };
 
