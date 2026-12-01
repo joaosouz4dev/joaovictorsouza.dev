@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'indice-criado-com-concurrently-que-fica-invalido-build-que-falha-no-meio-duplicata-escondida-e-a-constraint-que-nunca-valeu',
+    date: '2026-12-01',
+    readTime: '13 min',
+    keywords: {
+      pt: 'índice inválido, índice concorrente, índice único, duplicata, constraint única, garantia de unicidade, migração de banco, migração sem downtime, trava de migração, deduplicação, cobrança duplicada, tabela particionada, snapshot antigo, portão de deploy, banco de dados, create index concurrently, create unique index concurrently, invalid index, if not exists, indisvalid, indisready, indislive, pg_index, pg_stat_progress_create_index, waiting for old snapshots, waiting for writers before build, index validation, 23505, 42P10, 55P03, 40P01, 57014, could not create unique index, already exists skipping, deadlock detected, pg_advisory_lock, pg_try_advisory_lock, lock_timeout, statement_timeout, reindex index concurrently, reindex table concurrently, drop index concurrently, _ccnew, _ccold, add constraint using index, on conflict do nothing, nulls not distinct, attach partition, on only, hot update, amcheck, bt_index_check, checkunique, pg_dump, pg_read_all_stats, kubernetes job, backoffLimit, node-postgres, node.js, postgres 17, postgres',
+      en: 'invalid unique index, concurrent index build, unique index, duplicate rows, unique constraint, uniqueness guarantee, database migration, zero downtime migration, migration lock, deduplication, double charge, partitioned table, old snapshot, deploy gate, database, create index concurrently, create unique index concurrently, invalid index, if not exists, indisvalid, indisready, indislive, pg_index, pg_stat_progress_create_index, waiting for old snapshots, waiting for writers before build, index validation, 23505, 42P10, 55P03, 40P01, 57014, could not create unique index, already exists skipping, deadlock detected, pg_advisory_lock, pg_try_advisory_lock, lock_timeout, statement_timeout, reindex index concurrently, reindex table concurrently, drop index concurrently, _ccnew, _ccold, add constraint using index, on conflict do nothing, nulls not distinct, attach partition, on only, hot update, amcheck, bt_index_check, checkunique, pg_dump, pg_read_all_stats, kubernetes job, backoffLimit, node-postgres, node.js, postgres 17, postgres',
+      es: 'índice inválido, índice concurrente, índice único, duplicado, constraint única, garantía de unicidad, migración de base de datos, migración sin downtime, bloqueo de migración, deduplicación, cobro duplicado, tabla particionada, snapshot antiguo, barrera de despliegue, base de datos, create index concurrently, create unique index concurrently, invalid index, if not exists, indisvalid, indisready, indislive, pg_index, pg_stat_progress_create_index, waiting for old snapshots, waiting for writers before build, index validation, 23505, 42P10, 55P03, 40P01, 57014, could not create unique index, already exists skipping, deadlock detected, pg_advisory_lock, pg_try_advisory_lock, lock_timeout, statement_timeout, reindex index concurrently, reindex table concurrently, drop index concurrently, _ccnew, _ccold, add constraint using index, on conflict do nothing, nulls not distinct, attach partition, on only, hot update, amcheck, bt_index_check, checkunique, pg_dump, pg_read_all_stats, kubernetes job, backoffLimit, node-postgres, node.js, postgres 17, postgres',
+    },
+    content: {
+      pt: {
+        title: 'Índice criado com CONCURRENTLY que fica inválido: build que falha no meio, duplicata escondida e a constraint que nunca valeu',
+        excerpt:
+          'A migração com CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS terminou verde, e sete semanas depois 1.284 clientes foram cobrados duas vezes: o índice estava no catálogo, marcado como UNIQUE, com zero bytes. O que cada fase do build deixa quando falha, por que há dois tipos de índice inválido com efeitos opostos, como a trava entre pods causa um deadlock com o próprio build, como consertar sem perder a proteção que existe e um executor que só devolve sucesso depois de ler o catálogo.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'The index created with CONCURRENTLY that ends up invalid: a build that fails halfway, a hidden duplicate and the constraint that never applied',
+        excerpt:
+          'The migration with CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS finished green, and seven weeks later 1,284 customers were charged twice: the index was in the catalog, flagged as UNIQUE, with zero bytes. What each build phase leaves behind when it fails, why there are two kinds of invalid index with opposite effects, how the lock between pods deadlocks with the build itself, how to fix it without losing the protection that exists and a runner that only returns success after reading the catalog.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'El índice creado con CONCURRENTLY que queda inválido: build que falla a la mitad, duplicado escondido y la constraint que nunca valió',
+        excerpt:
+          'La migración con CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS terminó en verde, y siete semanas después 1.284 clientes fueron cobrados dos veces: el índice estaba en el catálogo, marcado como UNIQUE, con cero bytes. Qué deja cada fase del build cuando falla, por qué hay dos tipos de índice inválido con efectos opuestos, cómo el bloqueo entre pods causa un deadlock con el propio build, cómo corregir sin perder la protección que existe y un ejecutor que solo devuelve éxito después de leer el catálogo.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'checkpoint-que-derruba-a-latencia-pico-de-escrita-full-page-writes-e-o-max-wal-size-pequeno-demais',
     date: '2026-11-30',
     readTime: '13 min',
@@ -4566,19 +4596,16 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Índice criado com CONCURRENTLY que fica inválido: build que falha no meio, duplicata escondida e a constraint que nunca valeu',
     'Wraparound de transação que para a escrita: age do datfrozenxid, autovacuum de emergência e o multixact esquecido',
     'Subtransações que travam a réplica: savepoint em laço, cache de 64 e a consulta que fica lenta sob carga',
     'JIT que deixa a consulta curta lenta: custo superestimado, compilação por execução e quando desligar',
   ],
   en: [
-    'The index created with CONCURRENTLY that ends up invalid: a build that fails halfway, a hidden duplicate and the constraint that never applied',
     'Transaction wraparound that stops writes: datfrozenxid age, emergency autovacuum and the forgotten multixact',
     'Subtransactions that stall the replica: savepoints in a loop, the 64-entry cache and the query that slows down under load',
     'JIT that makes the short query slow: overestimated cost, compilation on every execution and when to turn it off',
   ],
   es: [
-    'El índice creado con CONCURRENTLY que queda inválido: build que falla a la mitad, duplicado escondido y la constraint que nunca valió',
     'Wraparound de transacciones que detiene la escritura: age del datfrozenxid, autovacuum de emergencia y el multixact olvidado',
     'Subtransacciones que traban la réplica: savepoint en bucle, caché de 64 y la consulta que se vuelve lenta bajo carga',
     'JIT que vuelve lenta la consulta corta: costo sobreestimado, compilación por ejecución y cuándo desactivarlo',
