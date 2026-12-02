@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'wraparound-de-transacao-que-para-a-escrita-age-do-datfrozenxid-autovacuum-de-emergencia-e-o-multixact-esquecido',
+    date: '2026-12-02',
+    readTime: '14 min',
+    keywords: {
+      pt: 'wraparound, wraparound de transação, txid wraparound, xid, multixact, multixactid, age, mxid_age, datfrozenxid, relfrozenxid, datminmxid, relminmxid, congelamento, freeze, vacuum freeze, autovacuum de emergência, to prevent wraparound, automatic aggressive vacuum to prevent wraparound, autovacuum_freeze_max_age, autovacuum_multixact_freeze_max_age, vacuum_freeze_min_age, vacuum_freeze_table_age, vacuum_failsafe_age, vacuum_multixact_failsafe_age, failsafe, bypassing nonessential maintenance, must be vacuumed within, database is not accepting commands that assign new transaction IDs, 54000, horizonte de limpeza, removable cutoff, backend_xmin, transação preparada, pg_prepared_xacts, rollback prepared, two-phase commit, max_prepared_transactions, slot de replicação, catalog_xmin, hot_standby_feedback, tabela temporária, idle in transaction, transaction_timeout, idle_in_transaction_session_timeout, pg_multixact/members, espaço de membros, for key share, chave estrangeira, vacuumdb, min-xid-age, no-index-cleanup, skip-locked, modo single-user, pg_stat_progress_vacuum, node-postgres, postgres 17, postgres, banco de dados',
+      en: 'wraparound, transaction id wraparound, txid wraparound, xid, multixact, multixactid, age, mxid_age, datfrozenxid, relfrozenxid, datminmxid, relminmxid, freezing, freeze, vacuum freeze, emergency autovacuum, to prevent wraparound, automatic aggressive vacuum to prevent wraparound, autovacuum_freeze_max_age, autovacuum_multixact_freeze_max_age, vacuum_freeze_min_age, vacuum_freeze_table_age, vacuum_failsafe_age, vacuum_multixact_failsafe_age, failsafe, bypassing nonessential maintenance, must be vacuumed within, database is not accepting commands that assign new transaction IDs, 54000, cleanup horizon, removable cutoff, backend_xmin, prepared transaction, pg_prepared_xacts, rollback prepared, two-phase commit, max_prepared_transactions, replication slot, catalog_xmin, hot_standby_feedback, temporary table, idle in transaction, transaction_timeout, idle_in_transaction_session_timeout, pg_multixact/members, member space, for key share, foreign key, vacuumdb, min-xid-age, no-index-cleanup, skip-locked, single-user mode, pg_stat_progress_vacuum, node-postgres, postgres 17, postgres, database',
+      es: 'wraparound, wraparound de transacciones, txid wraparound, xid, multixact, multixactid, age, mxid_age, datfrozenxid, relfrozenxid, datminmxid, relminmxid, congelamiento, freeze, vacuum freeze, autovacuum de emergencia, to prevent wraparound, automatic aggressive vacuum to prevent wraparound, autovacuum_freeze_max_age, autovacuum_multixact_freeze_max_age, vacuum_freeze_min_age, vacuum_freeze_table_age, vacuum_failsafe_age, vacuum_multixact_failsafe_age, failsafe, bypassing nonessential maintenance, must be vacuumed within, database is not accepting commands that assign new transaction IDs, 54000, horizonte de limpieza, removable cutoff, backend_xmin, transacción preparada, pg_prepared_xacts, rollback prepared, two-phase commit, max_prepared_transactions, slot de replicación, catalog_xmin, hot_standby_feedback, tabla temporal, idle in transaction, transaction_timeout, idle_in_transaction_session_timeout, pg_multixact/members, espacio de miembros, for key share, clave foránea, vacuumdb, min-xid-age, no-index-cleanup, skip-locked, modo single-user, pg_stat_progress_vacuum, node-postgres, postgres 17, postgres, base de datos',
+    },
+    content: {
+      pt: {
+        title: 'Wraparound de transação que para a escrita: age do datfrozenxid, autovacuum de emergência e o multixact esquecido',
+        excerpt:
+          'Às 3h40 toda escrita passou a falhar com o erro 54000 e só a leitura funcionava: uma transação preparada esquecida havia 23 dias segurava o horizonte, e o autovacuum de emergência rodou 41 vezes na tabela de 1,8 TB sem congelar uma linha. Como o contador de 32 bits obriga o congelamento, o que segura o horizonte e onde ver cada caso, o segundo relógio dos MultiXacts que a FK sob concorrência consome, a ordem que tira o banco da parada e um monitor que avisa semanas antes.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'Transaction wraparound that stops writes: datfrozenxid age, emergency autovacuum and the forgotten multixact',
+        excerpt:
+          'At 3:40 every write started failing with error 54000 and only reads worked: a prepared transaction forgotten for 23 days was holding the horizon, and the emergency autovacuum ran 41 times on the 1.8 TB table without freezing a single row. How the 32-bit counter forces freezing, what holds the horizon and where to see each case, the second MultiXact clock that FKs under concurrency consume, the order that gets the database out of the stop and a monitor that warns weeks ahead.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'Wraparound de transacciones que detiene la escritura: age del datfrozenxid, autovacuum de emergencia y el multixact olvidado',
+        excerpt:
+          'A las 3:40 toda escritura empezó a fallar con el error 54000 y solo funcionaba la lectura: una transacción preparada olvidada hacía 23 días retenía el horizonte, y el autovacuum de emergencia corrió 41 veces en la tabla de 1,8 TB sin congelar una fila. Cómo el contador de 32 bits obliga a congelar, qué retiene el horizonte y dónde ver cada caso, el segundo reloj de los MultiXacts que consume la FK con concurrencia, el orden que saca la base de la parada y un monitor que avisa con semanas de anticipación.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'indice-criado-com-concurrently-que-fica-invalido-build-que-falha-no-meio-duplicata-escondida-e-a-constraint-que-nunca-valeu',
     date: '2026-12-01',
     readTime: '13 min',
@@ -4596,17 +4626,14 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Wraparound de transação que para a escrita: age do datfrozenxid, autovacuum de emergência e o multixact esquecido',
     'Subtransações que travam a réplica: savepoint em laço, cache de 64 e a consulta que fica lenta sob carga',
     'JIT que deixa a consulta curta lenta: custo superestimado, compilação por execução e quando desligar',
   ],
   en: [
-    'Transaction wraparound that stops writes: datfrozenxid age, emergency autovacuum and the forgotten multixact',
     'Subtransactions that stall the replica: savepoints in a loop, the 64-entry cache and the query that slows down under load',
     'JIT that makes the short query slow: overestimated cost, compilation on every execution and when to turn it off',
   ],
   es: [
-    'Wraparound de transacciones que detiene la escritura: age del datfrozenxid, autovacuum de emergencia y el multixact olvidado',
     'Subtransacciones que traban la réplica: savepoint en bucle, caché de 64 y la consulta que se vuelve lenta bajo carga',
     'JIT que vuelve lenta la consulta corta: costo sobreestimado, compilación por ejecución y cuándo desactivarlo',
   ],
