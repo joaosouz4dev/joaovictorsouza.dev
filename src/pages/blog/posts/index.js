@@ -166,8 +166,11 @@ import upsertOnConflictLote from './upsert-com-on-conflict-que-desperdica-ids-e-
 import checkpointDerrubaLatencia from './checkpoint-que-derruba-a-latencia-pico-de-escrita-full-page-writes-e-o-max-wal-size-pequeno-demais.js';
 import indiceConcurrentlyInvalido from './indice-criado-com-concurrently-que-fica-invalido-build-que-falha-no-meio-duplicata-escondida-e-a-constraint-que-nunca-valeu.js';
 import wraparoundTransacao from './wraparound-de-transacao-que-para-a-escrita-age-do-datfrozenxid-autovacuum-de-emergencia-e-o-multixact-esquecido.js';
+import subtransacoesReplica from './subtransacoes-que-travam-a-replica-savepoint-em-laco-cache-de-64-e-a-consulta-que-fica-lenta-sob-carga.js';
 
 const postContentBySlug = {
+  'subtransacoes-que-travam-a-replica-savepoint-em-laco-cache-de-64-e-a-consulta-que-fica-lenta-sob-carga':
+    subtransacoesReplica,
   'wraparound-de-transacao-que-para-a-escrita-age-do-datfrozenxid-autovacuum-de-emergencia-e-o-multixact-esquecido':
     wraparoundTransacao,
   'indice-criado-com-concurrently-que-fica-invalido-build-que-falha-no-meio-duplicata-escondida-e-a-constraint-que-nunca-valeu':
