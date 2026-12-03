@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'subtransacoes-que-travam-a-replica-savepoint-em-laco-cache-de-64-e-a-consulta-que-fica-lenta-sob-carga',
+    date: '2026-12-03',
+    readTime: '13 min',
+    keywords: {
+      pt: 'subtransação, subtransações, savepoint, savepoint em laço, release savepoint, rollback to savepoint, subxid, subxact, cache de subxids, PGPROC_MAX_CACHED_SUBXIDS, overflowed, suboverflowed, snapshot suboverflowed, pg_subtrans, SLRU, SubtransSLRU, SubtransControlLock, SLRURead, SlruRead, pg_stat_slru, blks_read, subtransaction_buffers, pg_stat_get_backend_subxact, subxact_count, subxact_overflowed, lastOverflowedXid, KnownAssignedXids, registro de atribuição, xmin, backend_xid, janela de XIDs, réplica de leitura, hot standby, réplica lenta, atraso de replicação, transação longa, transação preparada, pg_prepared_xacts, transaction_timeout, idle_in_transaction_session_timeout, bloco exception, pl/pgsql, transação aninhada, requires_new, atomic, begin_nested, autosave, ON_ERROR_ROLLBACK, on conflict do nothing, unnest, importação em lote, multixact, wraparound, pg_stat_statements, pg_stat_activity, wait event, node-postgres, node.js, postgres 16, postgres 17, postgres, banco de dados',
+      en: 'subtransaction, subtransactions, savepoint, savepoint in a loop, release savepoint, rollback to savepoint, subxid, subxact, subxid cache, PGPROC_MAX_CACHED_SUBXIDS, overflowed, suboverflowed, suboverflowed snapshot, pg_subtrans, SLRU, SubtransSLRU, SubtransControlLock, SLRURead, SlruRead, pg_stat_slru, blks_read, subtransaction_buffers, pg_stat_get_backend_subxact, subxact_count, subxact_overflowed, lastOverflowedXid, KnownAssignedXids, assignment record, xmin, backend_xid, XID window, read replica, hot standby, slow replica, replication lag, long transaction, prepared transaction, pg_prepared_xacts, transaction_timeout, idle_in_transaction_session_timeout, exception block, pl/pgsql, nested transaction, requires_new, atomic, begin_nested, autosave, ON_ERROR_ROLLBACK, on conflict do nothing, unnest, bulk import, multixact, wraparound, pg_stat_statements, pg_stat_activity, wait event, node-postgres, node.js, postgres 16, postgres 17, postgres, database',
+      es: 'subtransacción, subtransacciones, savepoint, savepoint en bucle, release savepoint, rollback to savepoint, subxid, subxact, caché de subxids, PGPROC_MAX_CACHED_SUBXIDS, overflowed, suboverflowed, snapshot suboverflowed, pg_subtrans, SLRU, SubtransSLRU, SubtransControlLock, SLRURead, SlruRead, pg_stat_slru, blks_read, subtransaction_buffers, pg_stat_get_backend_subxact, subxact_count, subxact_overflowed, lastOverflowedXid, KnownAssignedXids, registro de asignación, xmin, backend_xid, ventana de XIDs, réplica de lectura, hot standby, réplica lenta, atraso de replicación, transacción larga, transacción preparada, pg_prepared_xacts, transaction_timeout, idle_in_transaction_session_timeout, bloque exception, pl/pgsql, transacción anidada, requires_new, atomic, begin_nested, autosave, ON_ERROR_ROLLBACK, on conflict do nothing, unnest, importación por lotes, multixact, wraparound, pg_stat_statements, pg_stat_activity, wait event, node-postgres, node.js, postgres 16, postgres 17, postgres, base de datos',
+    },
+    content: {
+      pt: {
+        title: 'Subtransações que travam a réplica: savepoint em laço, cache de 64 e a consulta que fica lenta sob carga',
+        excerpt:
+          'Às 14h02 as réplicas de leitura passaram de 22 ms para 3,8 s com 171 conexões paradas em SubtransSLRU, e continuaram assim por 34 minutos depois que o importador foi pausado. Um SAVEPOINT por linha estourava o cache de 64 subxids e uma exportação com transação de escrita aberta alargava a janela. O que é uma subtransação e onde ela nasce sem ninguém pedir, por que a marca do estouro dura mais na réplica, a ordem para sair do incidente e como trocar o savepoint por um comando por lote.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'Subtransactions that stall the replica: savepoints in a loop, the 64-entry cache and the query that slows down under load',
+        excerpt:
+          'At 14:02 the read replicas went from 22 ms to 3.8 s with 171 connections stuck on SubtransSLRU, and stayed that way for 34 minutes after the importer was paused. One SAVEPOINT per row overflowed the 64-subxid cache and an export holding a write transaction open widened the window. What a subtransaction is and where it is born without anyone asking, why the overflow mark lasts longer on the replica, the order to get out of the incident and how to replace the savepoint with one statement per batch.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'Subtransacciones que traban la réplica: savepoint en bucle, caché de 64 y la consulta que se vuelve lenta bajo carga',
+        excerpt:
+          'A las 14:02 las réplicas de lectura pasaron de 22 ms a 3,8 s con 171 conexiones detenidas en SubtransSLRU, y siguieron así 34 minutos después de pausar el importador. Un SAVEPOINT por fila desbordaba la caché de 64 subxids y una exportación con una transacción de escritura abierta agrandaba la ventana. Qué es una subtransacción y dónde nace sin que nadie la pida, por qué la marca del desborde dura más en la réplica, el orden para salir del incidente y cómo cambiar el savepoint por una sentencia por lote.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'wraparound-de-transacao-que-para-a-escrita-age-do-datfrozenxid-autovacuum-de-emergencia-e-o-multixact-esquecido',
     date: '2026-12-02',
     readTime: '14 min',
@@ -4626,16 +4656,22 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Subtransações que travam a réplica: savepoint em laço, cache de 64 e a consulta que fica lenta sob carga',
     'JIT que deixa a consulta curta lenta: custo superestimado, compilação por execução e quando desligar',
+    'HOT update que para de acontecer: fillfactor, coluna indexada e o índice que incha a cada UPDATE',
+    'Replicação síncrona que trava o commit: synchronous_commit, réplica fora do ar e a escrita que espera para sempre',
+    'Parallel query que deixa tudo mais lento: workers disputados, max_parallel_workers e a consulta que perde para si mesma',
   ],
   en: [
-    'Subtransactions that stall the replica: savepoints in a loop, the 64-entry cache and the query that slows down under load',
     'JIT that makes the short query slow: overestimated cost, compilation on every execution and when to turn it off',
+    'HOT updates that stop happening: fillfactor, the indexed column and the index that bloats on every UPDATE',
+    'Synchronous replication that blocks the commit: synchronous_commit, the replica that went down and the write that waits forever',
+    'Parallel query that makes everything slower: contended workers, max_parallel_workers and the query that loses to itself',
   ],
   es: [
-    'Subtransacciones que traban la réplica: savepoint en bucle, caché de 64 y la consulta que se vuelve lenta bajo carga',
     'JIT que vuelve lenta la consulta corta: costo sobreestimado, compilación por ejecución y cuándo desactivarlo',
+    'HOT update que deja de ocurrir: fillfactor, columna indexada y el índice que se hincha con cada UPDATE',
+    'Replicación síncrona que traba el commit: synchronous_commit, réplica caída y la escritura que espera para siempre',
+    'Parallel query que lo vuelve todo más lento: workers disputados, max_parallel_workers y la consulta que pierde contra sí misma',
   ],
 };
 
