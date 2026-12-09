@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
-  DEFAULT_LANGUAGE,
   SUPPORTED_LANGUAGES,
   languageFromPath,
   toRouteLanguage,
@@ -45,22 +45,6 @@ const ensureAbsoluteUrl = (value) => {
   if (!value) return SITE_URL;
   if (value.startsWith('http://') || value.startsWith('https://')) return value;
   return `${SITE_URL}${value.startsWith('/') ? '' : '/'}${value}`;
-};
-
-// O caminho manda no idioma: quem esta em /about esta lendo em ingles,
-// independente do que o localStorage guardou. So caminhos sem marca de idioma
-// (home, /blog) caem na deteccao normal.
-const getCurrentLanguage = () => {
-  if (typeof window === 'undefined') return DEFAULT_LANGUAGE;
-
-  const pathLanguage = languageFromPath(window.location.pathname);
-  if (pathLanguage) return pathLanguage;
-
-  const queryLanguage = new URLSearchParams(window.location.search).get('lng');
-  const storedLanguage = window.localStorage.getItem('i18nextLng');
-  const browserLanguage = window.navigator.language;
-
-  return toRouteLanguage(queryLanguage || storedLanguage || browserLanguage);
 };
 
 const upsertMeta = (selector, attributes) => {
@@ -153,8 +137,10 @@ const Seo = ({
   robots = 'index,follow,max-image-preview:large',
   schema = null,
 }) => {
+  const { i18n } = useTranslation();
+  const detectedLanguage = toRouteLanguage(i18n.resolvedLanguage);
   useEffect(() => {
-    const language = getCurrentLanguage();
+    const language = languageFromPath(window.location.pathname) || detectedLanguage;
     const locale = LANGUAGE_CONFIG[language] || LANGUAGE_CONFIG.pt;
     // As paginas passam o canonical em portugues (/sobre). Traduzir aqui deixa
     // o canonical na mesma URL que o visitante esta lendo (/about em ingles).
@@ -245,7 +231,7 @@ const Seo = ({
     upsertAlternateLanguageLinks(absoluteUrl);
     upsertOpenGraphLocaleAlternates(language);
     upsertSchema(schemaPayload);
-  }, [canonical, description, image, robots, schema, title, type]);
+  }, [canonical, description, detectedLanguage, image, robots, schema, title, type]);
 
   return null;
 };

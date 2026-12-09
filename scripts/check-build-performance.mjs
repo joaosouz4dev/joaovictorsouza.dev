@@ -6,6 +6,10 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const buildDir = path.join(rootDir, 'build');
 const html = await readFile(path.join(buildDir, 'index.html'), 'utf8');
 
+if (!/<h1\b[^>]*>\s*João Victor Souza\s*<\/h1>/i.test(html) || !/href="https:\/\/wa\.me\/\d+">[^<]+<\/a>/.test(html)) {
+  throw new Error('A home precisa apresentar o nome e um link de WhatsApp antes de carregar o JavaScript.');
+}
+
 if (html.includes('UA-137534207-1') || html.includes('googletagmanager.com/gtag')) {
   throw new Error('O build voltou a carregar o Google Universal Analytics descontinuado.');
 }

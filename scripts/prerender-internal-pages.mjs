@@ -400,7 +400,7 @@ const renderCasesPage = (language) => {
 
 const writePage = async (baseHtml, page) => {
   const html = updateHead(baseHtml, page).replace(
-    '<div id="root"></div>',
+    /<div id="root"><noscript>[^<]*<\/noscript><\/div>/,
     `<div id="root">${page.body}</div>`,
   );
   const routeName = page.path.replace(/^\//, '');
@@ -408,7 +408,9 @@ const writePage = async (baseHtml, page) => {
 
   await mkdir(routeDir, { recursive: true });
   await writeFile(path.join(routeDir, 'index.html'), html, 'utf8');
-  await writeFile(path.join(buildDir, `${routeName}.html`), html, 'utf8');
+  if (routeName) {
+    await writeFile(path.join(buildDir, `${routeName}.html`), html, 'utf8');
+  }
 };
 
 // Rotas estaticas publicas do site (fora das listagens dinamicas), por chave
@@ -545,6 +547,21 @@ const pages = SUPPORTED_LANGUAGES.flatMap((language) => [
 });
 
 pages.push({
+  path: '/',
+  language: 'pt',
+  title: translatePt.seo.homeTitle,
+  description: translatePt.seo.homeDescription,
+  body: renderShell({
+    eyebrow: translatePt.homeExtra.heroBadge,
+    title: 'João Victor Souza',
+    description: translatePt.homeExtra.heroProfessionSuffix,
+    content: `
+      <nav class="mx-auto flex max-w-6xl flex-wrap gap-4 px-4 sm:px-6 lg:px-8">
+        <a class="rounded-full bg-foreground px-5 py-3 text-background" href="https://wa.me/5531998587817">${escapeHtml(translatePt.contactPage.finalCtaButton)}</a>
+        <a class="rounded-full border px-5 py-3" href="${localizedPath('services', 'pt')}">${escapeHtml(translatePt.menu.services)}</a>
+      </nav>`,
+  }),
+}, {
   path: '/piano', language: 'pt',
   title: 'Lume Piano - piano virtual gratuito e sem anúncios',
   description: 'Toque piano pelo teclado, mouse ou celular. Três timbres, sustain, metrônomo e gravação local, sem anúncios.',

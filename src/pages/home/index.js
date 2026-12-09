@@ -1,9 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import {
   motion,
-  useScroll,
   useTransform,
   useMotionValue,
   useSpring,
@@ -66,13 +65,20 @@ function Hero() {
   const path = useLocalizedPath();
   const ref = useRef(null);
   const reduce = useReducedMotion();
+  const animateHero = !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const sx = useSpring(mouseX, { stiffness: 60, damping: 18 });
   const sy = useSpring(mouseY, { stiffness: 60, damping: 18 });
+  const purpleX = useTransform(sx, [-0.5, 0.5], [-30, 30]);
+  const purpleY = useTransform(sy, [-0.5, 0.5], [-30, 30]);
+  const pinkX = useTransform(sx, [-0.5, 0.5], [40, -40]);
+  const pinkY = useTransform(sy, [-0.5, 0.5], [20, -20]);
+  const cyanX = useTransform(sx, [-0.5, 0.5], [-20, 20]);
+  const cyanY = useTransform(sy, [-0.5, 0.5], [40, -40]);
 
   const handleMove = (e) => {
-    if (reduce || !ref.current) return;
+    if (!ref.current) return;
     const r = ref.current.getBoundingClientRect();
     mouseX.set((e.clientX - r.left) / r.width - 0.5);
     mouseY.set((e.clientY - r.top) / r.height - 0.5);
@@ -81,26 +87,28 @@ function Hero() {
   return (
     <section
       ref={ref}
-      onMouseMove={handleMove}
+      onMouseMove={animateHero ? handleMove : undefined}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-32 pb-16"
     >
-      <Spotlight />
-      <NoiseTexture />
-      {!reduce && (
+      {animateHero ? (
         <>
+          <Spotlight />
+          <NoiseTexture />
           <motion.div
-            style={{ x: useTransform(sx, [-0.5, 0.5], [-30, 30]), y: useTransform(sy, [-0.5, 0.5], [-30, 30]) }}
+            style={{ x: purpleX, y: purpleY }}
             className="pointer-events-none absolute left-[10%] top-[20%] h-72 w-72 rounded-full bg-primary-500/30 blur-[120px]"
           />
           <motion.div
-            style={{ x: useTransform(sx, [-0.5, 0.5], [40, -40]), y: useTransform(sy, [-0.5, 0.5], [20, -20]) }}
+            style={{ x: pinkX, y: pinkY }}
             className="pointer-events-none absolute right-[5%] top-[10%] h-96 w-96 rounded-full bg-fuchsia-500/25 blur-[140px]"
           />
           <motion.div
-            style={{ x: useTransform(sx, [-0.5, 0.5], [-20, 20]), y: useTransform(sy, [-0.5, 0.5], [40, -40]) }}
+            style={{ x: cyanX, y: cyanY }}
             className="pointer-events-none absolute bottom-[10%] left-[40%] h-80 w-80 rounded-full bg-cyan-400/20 blur-[120px]"
           />
         </>
+      ) : (
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(168,85,247,0.18),transparent_65%)]" />
       )}
 
       <Container size="lg" className="relative">
@@ -123,6 +131,7 @@ function Hero() {
                 <GlitchText
                   text="JOÃO VICTOR SOUZA"
                   pixel
+                  layerClassName={animateHero ? undefined : 'hidden'}
                   className="block leading-none text-[clamp(2.25rem,6vw,4.5rem)] text-foreground"
                 />
               </h1>
@@ -148,12 +157,14 @@ function Hero() {
 
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              <motion.div
-                aria-hidden
-                animate={reduce ? undefined : { opacity: [0.4, 0.7, 0.4] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -inset-6 rounded-[2.5rem] bg-gradient-accent opacity-50 blur-3xl"
-              />
+              {animateHero && (
+                <motion.div
+                  aria-hidden
+                  animate={{ opacity: [0.4, 0.7, 0.4] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute -inset-6 rounded-[2.5rem] bg-gradient-accent opacity-50 blur-3xl"
+                />
+              )}
               <div className="relative overflow-hidden rounded-[2rem] border border-border/60 bg-surface/60 backdrop-blur-xl">
                 <div
                   aria-hidden
@@ -194,7 +205,7 @@ function Hero() {
           </div>
         </div>
 
-        {!reduce && (
+        {animateHero && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -344,10 +355,6 @@ function ExperienceSection() {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
   const anos = year - ANO_INICIAL;
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], [40, -40]);
 
   const timeline = [
     {
@@ -374,7 +381,7 @@ function ExperienceSection() {
 
   return (
     <Section bordered id="experience" innerClassName="relative">
-      <div ref={ref} className="grid grid-cols-1 gap-12 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-32">
             <RevealOnScroll>

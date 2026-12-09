@@ -5,12 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../lib/cn';
 
 const getInitialTheme = () => {
-  if (typeof window === 'undefined') return 'dark';
-  const stored = localStorage.getItem('theme');
-  if (stored) return stored;
-  const legacy = localStorage.getItem('darkmode');
-  if (legacy === 'false') return 'light';
-  return 'dark';
+  // O script no head já aplicou a preferência salva ou o tema padrão.
+  return typeof document === 'undefined' || document.documentElement.classList.contains('dark')
+    ? 'dark'
+    : 'light';
 };
 
 export function ThemeToggle({ className }) {
@@ -20,8 +18,12 @@ export function ThemeToggle({ className }) {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('theme', theme);
-    localStorage.setItem('darkmode', theme === 'dark' ? 'true' : 'false');
+    try {
+      localStorage.setItem('theme', theme);
+      localStorage.setItem('darkmode', theme === 'dark' ? 'true' : 'false');
+    } catch {
+      // Em WebViews com armazenamento restrito, o tema vale para esta sessão.
+    }
   }, [theme]);
 
   const toggle = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
