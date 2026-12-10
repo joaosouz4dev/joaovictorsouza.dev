@@ -129,3 +129,20 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-width: 63.999rem) {
+  .site-header { padding-top: max(0.5rem, env(safe-area-inset-top)); }
+  .mobile-nav {
+    padding: max(0.75rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+             max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+    overscroll-behavior: contain;
+  }
+}
+
+@media (min-width: 36rem) and (max-width: 63.999rem) and (max-height: 32rem) {
+  .portfolio-hero { padding-block: 5rem 1.5rem; }
+  .portfolio-hero .grid { grid-template-columns: 1.3fr 1fr; gap: 1.5rem; }
+  .portfolio-hero h1 { margin-block: 0.65rem; }
+  .portfolio-hero h1 > span:first-child { font-size: 2.75rem; }
+  .portfolio-hero h1 > span:first-child > span { display: inline; }
+}

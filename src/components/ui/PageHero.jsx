@@ -11,7 +11,7 @@ export function PageHero({ eyebrow, title, gradient, description, children, clas
   return (
     <header
       className={cn(
-        'relative pt-28 pb-12 md:pt-40 md:pb-24',
+        'relative pt-8 pb-8 md:pt-40 md:pb-24',
         className,
       )}
     >

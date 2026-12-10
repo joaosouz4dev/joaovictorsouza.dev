@@ -551,16 +551,18 @@ pages.push({
   language: 'pt',
   title: translatePt.seo.homeTitle,
   description: translatePt.seo.homeDescription,
-  body: renderShell({
-    eyebrow: translatePt.homeExtra.heroBadge,
-    title: 'João Victor Souza',
-    description: translatePt.homeExtra.heroProfessionSuffix,
-    content: `
-      <nav class="mx-auto flex max-w-6xl flex-wrap gap-4 px-4 sm:px-6 lg:px-8">
-        <a class="rounded-full bg-foreground px-5 py-3 text-background" href="https://wa.me/5531998587817">${escapeHtml(translatePt.contactPage.finalCtaButton)}</a>
-        <a class="rounded-full border px-5 py-3" href="${localizedPath('services', 'pt')}">${escapeHtml(translatePt.menu.services)}</a>
-      </nav>`,
-  }),
+  body: `
+    <main class="container-px mx-auto max-w-7xl pt-24 pb-9 md:pt-32">
+      <p class="flex items-center gap-3 font-mono text-xs tracking-wide text-muted-foreground">
+        <span aria-hidden="true" class="h-px w-7 bg-primary-500 dark:bg-primary-300"></span>${escapeHtml(translatePt.banner.profession)}
+      </p>
+      <h1 class="my-4 max-w-[5.8em] font-display text-[clamp(3.25rem,14vw,6rem)] font-medium leading-[0.97] tracking-[-0.065em]">João Victor Souza</h1>
+      <p class="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">${escapeHtml(translatePt.homeExtra.heroIntro)}</p>
+      <nav class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a class="inline-flex min-h-12 items-center rounded-full bg-primary-700 px-5 py-3 text-sm font-medium text-white dark:bg-primary-200 dark:text-primary-950" href="https://wa.me/5531998587817">${escapeHtml(translatePt.homeExtra.talkWhatsApp)}</a>
+        <a class="inline-flex min-h-12 items-center text-sm font-medium" href="${localizedPath('services', 'pt')}">${escapeHtml(translatePt.menu.services)}</a>
+      </nav>
+    </main>`,
 }, {
   path: '/piano', language: 'pt',
   title: 'Lume Piano - piano virtual gratuito e sem anúncios',

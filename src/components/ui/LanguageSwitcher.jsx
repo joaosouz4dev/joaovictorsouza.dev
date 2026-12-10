@@ -36,7 +36,7 @@ export function LanguageSwitcher({ className, align = 'right' }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t('a11y.selectLanguage')}
-        className="inline-flex h-10 items-center gap-2 rounded-full border border-border/60 bg-surface/60 px-3 text-xs font-mono uppercase tracking-[0.16em] text-foreground/80 backdrop-blur-xl transition-colors hover:text-foreground hover:border-foreground/30"
+        className="inline-flex h-12 md:h-10 items-center gap-2 rounded-full border border-border/60 bg-surface/60 px-3 text-xs font-mono uppercase tracking-[0.16em] text-foreground/80 backdrop-blur-xl transition-colors hover:text-foreground hover:border-foreground/30"
       >
         <Languages size={14} />
         <span>{current.short}</span>
@@ -72,7 +72,7 @@ export function LanguageSwitcher({ className, align = 'right' }) {
                       }
                     }}
                     className={cn(
-                      'flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm transition-colors',
+                      'flex min-h-12 md:min-h-0 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm transition-colors',
                       active ? 'bg-foreground/5 text-foreground' : 'text-foreground/70 hover:bg-foreground/5 hover:text-foreground',
                     )}
                   >

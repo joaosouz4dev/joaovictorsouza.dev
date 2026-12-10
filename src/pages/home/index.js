@@ -30,7 +30,6 @@ import GradientText from '../../components/ui/GradientText';
 import Spotlight from '../../components/ui/Spotlight';
 import GlowEffect from '../../components/ui/GlowEffect';
 import NoiseTexture from '../../components/ui/NoiseTexture';
-import AnimatedText from '../../components/ui/AnimatedText';
 import { RevealOnScroll, RevealGroup, RevealItem } from '../../components/ui/RevealOnScroll';
 import TiltCard from '../../components/ui/TiltCard';
 import MarqueeRow from '../../components/ui/MarqueeRow';
@@ -88,7 +87,7 @@ function Hero() {
     <section
       ref={ref}
       onMouseMove={animateHero ? handleMove : undefined}
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-32 pb-16"
+      className="portfolio-hero relative isolate flex items-center overflow-hidden pt-24 pb-9 md:pt-32 md:pb-16 lg:min-h-[100svh]"
     >
       {animateHero ? (
         <>
@@ -112,46 +111,34 @@ function Hero() {
       )}
 
       <Container size="lg" className="relative">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-16 items-center">
           <div className="lg:col-span-7">
-            <RevealOnScroll preset="fade">
-              <Badge variant="gradient" withDot>
-                {t('homeExtra.heroBadge')}
-              </Badge>
-            </RevealOnScroll>
-
-            <div className="mt-8">
-              <AnimatedText
-                as="span"
-                text={t('banner.title')}
-                split="words"
-                className="font-mono text-sm uppercase tracking-[0.2em] text-muted-foreground"
+            <p className="flex items-center gap-3 font-mono text-xs tracking-wide text-muted-foreground">
+              <span aria-hidden="true" className="h-px w-7 bg-primary-500 dark:bg-primary-300" />
+              {t('banner.profession')}
+            </p>
+            <h1 className="my-4 font-display font-medium tracking-tight lg:my-6">
+              <span className="block text-[clamp(3.25rem,14vw,6rem)] leading-[0.97] tracking-[-0.065em] lg:hidden">
+                João Victor <span className="block">Souza</span>
+              </span>
+              <GlitchText
+                text="JOÃO VICTOR SOUZA"
+                pixel
+                layerClassName={animateHero ? undefined : 'hidden'}
+                className="hidden text-[clamp(2.25rem,6vw,4.5rem)] leading-none lg:block"
               />
-              <h1 className="mt-6 tracking-tight">
-                <GlitchText
-                  text="JOÃO VICTOR SOUZA"
-                  pixel
-                  layerClassName={animateHero ? undefined : 'hidden'}
-                  className="block leading-none text-[clamp(2.25rem,6vw,4.5rem)] text-foreground"
-                />
-              </h1>
-              <RevealOnScroll delay={0.6} className="mt-8 max-w-xl">
-                <p className="text-lg text-muted-foreground text-balance">
-                  {t('banner.profession')}. {t('homeExtra.heroProfessionSuffix')}{' '}
-                  <span className="text-foreground">{t('banner.location')}.</span>
-                </p>
-              </RevealOnScroll>
-
-              <RevealOnScroll delay={0.75} className="mt-10 flex flex-wrap items-center gap-3">
-                <MagneticCursor>
-                  <Button to={path('contact')} size="lg" rightIcon={<ArrowUpRight size={18} />}>
-                    {t('quates.title')}
-                  </Button>
-                </MagneticCursor>
-                <Button to={path('projects')} variant="outline" size="lg">
-                  {t('menu.projects')}
-                </Button>
-              </RevealOnScroll>
+            </h1>
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              {t('homeExtra.heroIntro')}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-8">
+              <Button href="https://wa.me/5531998587817" variant="secondary" leftIcon={<MessageSquare size={17} aria-hidden="true" />}
+                className="min-h-12 h-auto px-5 py-3 bg-primary-700 text-white hover:bg-primary-600 dark:bg-primary-200 dark:text-primary-950 dark:hover:bg-primary-100">
+                {t('homeExtra.talkWhatsApp')}
+              </Button>
+              <Link to={path('services')} className="inline-flex min-h-12 items-center gap-2 text-sm font-medium hover:underline">
+                {t('menu.services')} <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
@@ -165,7 +152,7 @@ function Hero() {
                   className="absolute -inset-6 rounded-[2.5rem] bg-gradient-accent opacity-50 blur-3xl"
                 />
               )}
-              <div className="relative overflow-hidden rounded-[2rem] border border-border/60 bg-surface/60 backdrop-blur-xl">
+              <div className="relative overflow-hidden rounded-2xl lg:rounded-[2rem] border border-border/60 bg-surface/60 backdrop-blur-xl">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-0 z-10 mix-blend-overlay opacity-30"
@@ -174,7 +161,7 @@ function Hero() {
                       'repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 4px)',
                   }}
                 />
-                <div className="relative aspect-[9/16] overflow-hidden">
+                <div className="relative aspect-[3/2] overflow-hidden lg:aspect-[9/16]">
                   <img
                     src="/assets/images/new/hero-portrait.webp"
                     alt="João Victor Souza"
@@ -183,22 +170,14 @@ function Hero() {
                     fetchPriority="high"
                     width="1200"
                     height="2150"
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-[50%_22%] lg:object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
                   <div className="absolute inset-0 ring-1 ring-inset ring-foreground/10" />
                 </div>
-                <div className="absolute inset-x-5 bottom-5 flex items-center justify-between">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60">
-                    JV · {new Date().getFullYear()}
-                  </div>
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/60">
-                    <span className="relative inline-flex h-1.5 w-1.5">
-                      <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-60" />
-                      <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    </span>
-                    {t('homeExtra.available')}
-                  </div>
+                <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-black/75 px-3 py-1.5 text-xs font-medium text-white">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  {t('homeExtra.available')}
                 </div>
               </div>
             </div>
@@ -272,13 +251,13 @@ function AboutSection() {
           <RevealOnScroll delay={0.2}>
             <p className="mt-6 text-lg text-muted-foreground text-balance">{t('about.description')}</p>
           </RevealOnScroll>
-          <RevealGroup className="mt-10 grid grid-cols-3 gap-4" stagger={0.08}>
+          <RevealGroup className="mt-10 grid grid-cols-3 gap-2 sm:gap-4" stagger={0.08}>
             {stats.map((s) => (
-              <RevealItem key={s.label} className="rounded-2xl border border-border/60 bg-surface/40 p-5 backdrop-blur">
+              <RevealItem key={s.label} className="rounded-2xl border border-border/60 bg-surface/40 p-2.5 sm:p-5 backdrop-blur">
                 <div className="font-display text-3xl font-medium tracking-tight">
                   <GradientText>{s.value}</GradientText>
                 </div>
-                <div className="mt-1 text-xs text-muted-foreground">{s.label}</div>
+                <div className="mt-1 break-words text-xs text-muted-foreground">{s.label}</div>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -577,11 +556,11 @@ const Home = () => {
         schema={homeSchema}
       />
       <Hero />
+      <PortfolioGrid />
       <AboutSection />
       <SkillsSection />
       <StacksMarquee />
       <ExperienceSection />
-      <PortfolioGrid />
       <CtaSection />
       <HomeSeoCards />
       <ContactSection />

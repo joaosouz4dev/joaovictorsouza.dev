@@ -331,6 +331,8 @@ const pt = {
       'Cole o número com DDI/DDD e escreva uma mensagem inicial. Geramos um link de WhatsApp pronto para abrir.',
   },
   homeExtra: {
+    heroIntro: 'Integro WhatsApp, anúncios da Meta e chatbots com IA para equipes de vendas e atendimento.',
+    talkWhatsApp: 'Falar no WhatsApp',
     heroBadge: 'Builder · WhatsApp API · IA',
     heroProfessionSuffix:
       'Engenharia de integrações WhatsApp Cloud API, Meta CAPI e chatbots com IA.',

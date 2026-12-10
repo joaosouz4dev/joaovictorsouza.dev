@@ -331,6 +331,8 @@ const es = {
       'Pega el número con código de país y área y escribe un mensaje inicial. Generamos un enlace de WhatsApp listo para abrir.',
   },
   homeExtra: {
+    heroIntro: 'Integro WhatsApp, anuncios de Meta y chatbots con IA para equipos de ventas y atención al cliente.',
+    talkWhatsApp: 'Hablar por WhatsApp',
     heroBadge: 'Builder · WhatsApp API · IA',
     heroProfessionSuffix:
       'Ingeniería de integraciones WhatsApp Cloud API, Meta CAPI y chatbots con IA.',

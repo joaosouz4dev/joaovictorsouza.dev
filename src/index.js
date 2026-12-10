@@ -15,6 +15,7 @@ import pressStart2pWoff2 from '@fontsource/press-start-2p/files/press-start-2p-l
 const fontPreload = document.createElement('link');
 fontPreload.rel = 'preload';
 fontPreload.as = 'font';
+fontPreload.media = '(min-width: 64rem)';
 fontPreload.type = 'font/woff2';
 fontPreload.crossOrigin = 'anonymous';
 fontPreload.href = pressStart2pWoff2;

@@ -65,12 +65,12 @@ const SiteLayout = ({ children }) => {
       <div className="relative isolate min-h-screen flex flex-col">
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-50 grid-bg opacity-30" />
 
-        <header className="fixed inset-x-0 top-4 md:top-6 z-50 px-4">
+        <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background px-5 py-2 lg:top-6 lg:border-0 lg:bg-transparent lg:px-4 lg:py-0">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
             <Link
               to="/"
               aria-label="João Victor Souza"
-              className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-surface/70 px-3 py-2 text-sm font-display font-medium tracking-tight backdrop-blur-2xl"
+              className="inline-flex min-h-12 items-center gap-2 text-sm font-display font-medium tracking-tight lg:min-h-0 lg:rounded-full lg:border lg:border-border/60 lg:bg-surface/70 lg:px-3 lg:py-2 lg:backdrop-blur-2xl"
             >
               <img
                 src="/assets/images/Logo.svg"
@@ -80,25 +80,25 @@ const SiteLayout = ({ children }) => {
                 height="28"
                 className="h-7 w-7 object-contain"
               />
-              <span className="hidden md:inline">joaovictorsouza.dev</span>
+              <span>joaovictorsouza.dev</span>
             </Link>
 
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <Dock items={navItems} />
             </div>
 
             <div className="flex items-center gap-2">
-              <LanguageSwitcher className="hidden md:block" />
-              <ThemeToggle />
-              <MobileMenu items={navItems} className="md:hidden" ctaLabel={t('layout.footer.cta')} ctaHref={path('contact')} />
+              <LanguageSwitcher className="hidden lg:block" />
+              <ThemeToggle className="size-12 lg:size-10" />
+              <MobileMenu items={navItems} className="lg:hidden" />
             </div>
           </div>
         </header>
 
         <main className="relative flex-1">
           {pathname !== '/' && breadcrumbItems.length > 0 && (
-            <Container size="lg" className="pt-28 md:pt-32">
-              <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-muted-foreground">
+            <Container size="lg" className="pt-20 md:pt-32">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 break-words text-xs font-mono uppercase tracking-[0.16em] text-muted-foreground">
                 <Link to="/" className="hover:text-foreground transition-colors">
                   {t('menu.home')}
                 </Link>

@@ -330,6 +330,8 @@ const en = {
       'Paste the number with country and area code and write an initial message. We generate a ready-to-open WhatsApp link.',
   },
   homeExtra: {
+    heroIntro: 'I connect WhatsApp, Meta ads and AI chatbots for sales and customer support teams.',
+    talkWhatsApp: 'Chat on WhatsApp',
     heroBadge: 'Builder · WhatsApp API · AI',
     heroProfessionSuffix:
       'Engineering WhatsApp Cloud API, Meta CAPI and AI chatbot integrations.',

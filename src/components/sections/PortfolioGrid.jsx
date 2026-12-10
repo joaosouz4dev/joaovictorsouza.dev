@@ -1,7 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
+import Modal from '../ui/Modal';
+import { ArrowUpRight, ChevronRight, ExternalLink, X } from 'lucide-react';
 import Container from '../ui/Container';
 import { RevealOnScroll } from '../ui/RevealOnScroll';
 import { cn } from '../../lib/cn';
@@ -78,6 +78,7 @@ const PROJECTS = (t) => [
 export function PortfolioGrid() {
   const { t } = useTranslation();
   const [filter, setFilter] = useState('all');
+  const trigger = useRef(null);
   const [selected, setSelected] = useState(null);
 
   const items = useMemo(() => PROJECTS(t), [t]);
@@ -90,21 +91,12 @@ export function PortfolioGrid() {
   ];
   const filtered = filter === 'all' ? items : items.filter((i) => i.categories.includes(filter));
 
-  React.useEffect(() => {
-    const onEsc = (e) => e.key === 'Escape' && setSelected(null);
-    document.addEventListener('keydown', onEsc);
-    return () => document.removeEventListener('keydown', onEsc);
-  }, []);
-
   return (
-    <section id="portfolio" className="relative py-20 md:py-28">
+    <section id="portfolio" className="relative border-y border-border/70 py-10 md:py-28">
       <Container size="lg">
         <RevealOnScroll>
           <div className="mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-3">
-                {t('menu.portfolio')}
-              </p>
               <h2 className="font-display text-h1 font-medium tracking-tight text-balance">
                 {t('portfolio.title')}
               </h2>
@@ -120,7 +112,7 @@ export function PortfolioGrid() {
                     aria-pressed={isActive}
                     onClick={() => setFilter(f.key)}
                     className={cn(
-                      'rounded-full border px-4 py-2 text-xs font-mono uppercase tracking-[0.16em] transition-colors',
+                      'min-h-11 rounded-full border px-3 py-2 text-xs font-mono uppercase tracking-[0.16em] transition-colors',
                       isActive
                         ? 'border-foreground/20 bg-foreground/[0.07] text-foreground'
                         : 'border-border/60 text-muted-foreground hover:border-foreground/20 hover:text-foreground',
@@ -134,24 +126,24 @@ export function PortfolioGrid() {
           </div>
         </RevealOnScroll>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => (
             <button
               key={item.title}
               type="button"
-              onClick={() => setSelected(item)}
-              className="group relative isolate overflow-hidden rounded-3xl border border-border/60 bg-surface/40 text-left backdrop-blur-xl transition-colors hover:border-foreground/30"
+              onClick={(event) => { trigger.current = event.currentTarget; setSelected(item); }}
+              className="group relative isolate grid grid-cols-[4.5rem_minmax(0,1fr)_1rem] items-center gap-3 overflow-hidden rounded-2xl border border-border/60 bg-surface/40 p-3 text-left transition-colors hover:border-foreground/30 sm:block sm:rounded-3xl sm:p-0"
             >
-              <div className="relative aspect-[4/5] overflow-hidden">
+              <div className="relative aspect-square overflow-hidden rounded-lg sm:aspect-[4/5] sm:rounded-none">
                 <img
                   src={item.img}
-                  alt={item.title}
+                  alt="" width="1200" height="900"
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/0" />
-                <div className="absolute inset-x-0 top-0 p-5 flex items-start justify-between">
+                <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-background via-background/70 to-background/0" />
+                <div className="absolute inset-x-0 top-0 p-5 hidden sm:flex items-start justify-between">
                   <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/60 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.18em] text-foreground/80 backdrop-blur">
                     {item.subTitle}
                   </span>
@@ -161,88 +153,69 @@ export function PortfolioGrid() {
                 </div>
               </div>
 
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">
+              <div className="sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-6 md:p-7">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1.5">
                   {item.title}
                 </p>
-                <h3 className="font-display text-xl md:text-2xl font-medium tracking-tight text-balance leading-[1.15]">
+                <h3 className="font-display text-base sm:text-xl md:text-2xl font-medium tracking-tight text-balance leading-[1.15]">
                   {item.headline}
                 </h3>
-                <p className="mt-3 text-sm text-muted-foreground text-balance line-clamp-2">
+                <p className="mt-3 hidden text-sm text-muted-foreground text-balance sm:line-clamp-2">
                   {item.pitch}
                 </p>
               </div>
+              <ChevronRight size={16} aria-hidden="true" className="text-muted-foreground sm:hidden" />
             </button>
           ))}
         </div>
       </Container>
 
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+      {selected && (
+        <Modal returnFocusRef={trigger} label={selected.title} onClose={() => setSelected(null)}
+          className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-border bg-elevated text-foreground shadow-elevated backdrop:bg-black/70">
+          <button
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[90] grid place-items-center bg-background/80 backdrop-blur-xl p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label={selected.title}
+            aria-label={t('a11y.close')}
+            className="absolute right-3 top-3 z-10 inline-flex h-12 w-12 items-center justify-center rounded-full border border-border/80 bg-surface/80 text-foreground backdrop-blur-xl transition-colors hover:border-foreground/30"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 16 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full overflow-hidden rounded-3xl border border-border/60 bg-elevated shadow-elevated"
-            >
-              <button
-                onClick={() => setSelected(null)}
-                aria-label={t('a11y.close')}
-                className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/80 bg-surface/80 text-foreground backdrop-blur-xl transition-colors hover:border-foreground/30"
-              >
-                <X size={16} />
-              </button>
-              <div className="relative aspect-[16/9] overflow-hidden">
-                <img src={selected.img} alt={selected.title} className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-elevated via-elevated/30 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-8">
-                  <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-2">
-                    {selected.title} · {selected.subTitle}
-                  </p>
-                  <h3 className="font-display text-h2 font-medium tracking-tight text-balance">
-                    {selected.headline}
-                  </h3>
-                </div>
-              </div>
-              <div className="p-8">
-                <p className="text-base text-foreground/90">{selected.pitch}</p>
-                <p className="mt-4 text-muted-foreground">{selected.descricao}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {selected.tecnologias.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-border/60 bg-surface/40 px-3 py-1 text-xs text-foreground/70"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  href={selected.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-accent px-6 py-3 text-sm font-medium text-white shadow-glow"
+            <X size={16} />
+          </button>
+          <div className="relative isolate flex min-h-48 items-end overflow-hidden sm:aspect-[16/9]">
+            <img src={selected.img} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-elevated via-elevated/30 to-transparent" />
+            <div className="relative px-5 pb-4 pt-16 sm:p-8">
+              <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-2">
+                {selected.title} · {selected.subTitle}
+              </p>
+              <h3 className="font-display text-h2 font-medium tracking-tight text-balance">
+                {selected.headline}
+              </h3>
+            </div>
+          </div>
+          <div className="p-5 sm:p-8">
+            <p className="text-base text-foreground/90">{selected.pitch}</p>
+            <p className="mt-4 text-muted-foreground">{selected.descricao}</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {selected.tecnologias.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-border/60 bg-surface/40 px-3 py-1 text-xs text-foreground/70"
                 >
-                  {t('portfolio.btn')} <ExternalLink size={14} />
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  {tech}
+                </span>
+              ))}
+            </div>
+            <a
+              href={selected.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-accent px-6 py-3 text-sm font-medium text-white shadow-glow"
+            >
+              {t('portfolio.btn')} <ExternalLink size={14} />
+            </a>
+          </div>
+        </Modal>
+      )}
     </section>
   );
 }
