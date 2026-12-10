@@ -1,14 +1,34 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "headers": [
+  "routes": [
     {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate, no-transform"
-        }
-      ]
+      "src": "^/(?!assets/|_vercel/|api/)(?:[^.]*|.*\\.html)$",
+      "headers": {
+        "Cache-Control": "public, no-cache, no-transform"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/assets/(404-D8msE76x\\.js|PageHero-DTT1REcp\\.js|avatar-lab-BvSXhsCM\\.js|blog-DE0CAL2K\\.js|blog-post-C3Kco0hI\\.js|case-CWIgLU_q\\.js|cases-BNnGJ4I-\\.js|cn-CTX76Hdc\\.js|contato-Ciu13L-t\\.js|data-AkNMjrxO\\.js|data-BDrDPKnR\\.js|data-BFqIqDQP\\.js|data-DMva7aOZ\\.js|i18n-BvI3BGpu\\.js|icons-D47QQvgF\\.js|index-B4XD6n34\\.js|index-BmGkIjjO\\.css|lenis-CQ7TeTob\\.js|matrix-316-CAdB\\.js|motion-CjoQLbcn\\.js|piano-BDsWafGI\\.js|piano-CEcQf0-B\\.css|preload-helper-B6XmO43D\\.js|privacidade-CMw-STcB\\.js|projeto-BrCBshoV\\.js|projetos-D2i3cLKk\\.js|rolldown-runtime-CXHxssQy\\.js|seo-CbIgFuWi\\.js|servico-DoV8B5LG\\.js|servicos-DdPJnEGC\\.js|sobre-Bs_6C2so\\.js|useLocalizedPath-C6H9hle9\\.js|vendor-DnuWwp8m\\.js|web-vitals-CHNmvR84\\.js|wpp-CMoGwuFA\\.js|wpp-new-CVB8FnDc\\.js)$",
+      "dest": "https://joaovictorsouzadev-otas1csyl-joaosouz4dev.vercel.app/assets/$1"
+    },
+    {
+      "src": "^/assets/(404-__PKDFCS\\.js|PageHero-DEBheyRw\\.js|blog-DDNTNvos\\.js|blog-post-ClQa92yf\\.js|case-DwYbD5X0\\.js|cases-XYNroxzL\\.js|contato-B_2tdiHM\\.js|data-BgDOWv1X\\.js|data-CDfaAmDz\\.js|data-CMUrKmbf\\.js|data-CPWbX3MP\\.js|index-DbKBlBu_\\.css|index-Zq8DZGWU\\.js|privacidade-CFWfB15x\\.js|projeto-CX3ve5AW\\.js|projetos-B8QvwoJ0\\.js|servico-8m1GYa6Z\\.js|servicos-CCIt0Cd0\\.js|sobre-CSeNi01K\\.js|wpp-BT9p_Yer\\.js|wpp-new-CbD0TDdZ\\.js)$",
+      "dest": "https://joaovictorsouzadev-1h51wo9en-joaosouz4dev.vercel.app/assets/$1"
+    },
+    {
+      "src": "^/assets/.*$",
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      }
+    },
+    {
+      "src": "^/(?!_vercel/|api/).*$",
+      "dest": "/index.html"
     }
   ]
 }

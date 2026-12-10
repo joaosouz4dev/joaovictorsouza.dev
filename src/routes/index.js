@@ -22,6 +22,7 @@ import '@fontsource/vt323/latin-400.css';
 import '../styles/globals.css';
 
 import Home from '../pages/home';
+import RouteLoadBoundary from './RouteLoadBoundary';
 import { Analytics } from '@vercel/analytics/react';
 
 const Matrix = lazy(() => import('../pages/matrix'));
@@ -76,31 +77,35 @@ const LanguageFromRoute = () => {
 };
 
 const AppRoutes = () => {
+  const location = useLocation();
+  const { t } = useTranslation();
   return (
-    <Suspense fallback={<PageLoader />}>
-      <LanguageFromRoute />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        {localizedRoutes('about', <Sobre />)}
-        {localizedRoutes('services', <Servicos />)}
-        {localizedRoutes('service', <Servico />, ':slug')}
-        {localizedRoutes('cases', <Cases />)}
-        {localizedRoutes('case', <Case />, ':slug')}
-        {localizedRoutes('blog', <Blog />)}
-        {localizedRoutes('post', <BlogPost />, ':slug')}
-        {localizedRoutes('projects', <Projetos />)}
-        {localizedRoutes('project', <Projeto />, ':slug')}
-        {localizedRoutes('contact', <Contato />)}
-        {localizedRoutes('privacy', <Privacidade />, ':title')}
-        <Route path="/zap" element={<Navigate to="/whatsapp" replace />} />
-        {localizedRoutes('whatsapp', <Wpp />)}
-        {localizedRoutes('wpp', <WhatsAppPage />)}
-        {localizedRoutes('matrix', <Matrix />)}
-        <Route path="/avatar-lab" element={<AvatarLab />} />
-        {localizedRoutes('piano', <Piano />)}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Suspense>
+    <RouteLoadBoundary navigationKey={location.key} t={t}>
+      <Suspense fallback={<PageLoader />}>
+        <LanguageFromRoute />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {localizedRoutes('about', <Sobre />)}
+          {localizedRoutes('services', <Servicos />)}
+          {localizedRoutes('service', <Servico />, ':slug')}
+          {localizedRoutes('cases', <Cases />)}
+          {localizedRoutes('case', <Case />, ':slug')}
+          {localizedRoutes('blog', <Blog />)}
+          {localizedRoutes('post', <BlogPost />, ':slug')}
+          {localizedRoutes('projects', <Projetos />)}
+          {localizedRoutes('project', <Projeto />, ':slug')}
+          {localizedRoutes('contact', <Contato />)}
+          {localizedRoutes('privacy', <Privacidade />, ':title')}
+          <Route path="/zap" element={<Navigate to="/whatsapp" replace />} />
+          {localizedRoutes('whatsapp', <Wpp />)}
+          {localizedRoutes('wpp', <WhatsAppPage />)}
+          {localizedRoutes('matrix', <Matrix />)}
+          <Route path="/avatar-lab" element={<AvatarLab />} />
+          {localizedRoutes('piano', <Piano />)}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </RouteLoadBoundary>
   );
 };
 

@@ -1,4 +1,9 @@
 const en = {
+  routeLoad: {
+    title: 'This page could not be opened.',
+    description: 'Check your connection and try loading the page again.',
+    retry: 'Try again',
+  },
   menu: {
     home: 'Home',
     about: 'About',

@@ -21,7 +21,8 @@ if (polyfillPosition === -1 || !entryMatch || polyfillPosition > html.indexOf(en
   throw new Error('O polyfill de Array.prototype.at precisa preceder o bundle principal.');
 }
 
-const entryPath = path.join(buildDir, entryMatch[1].replace(/^\//, ''));
+const entryUrl = new URL(entryMatch[1], 'https://joaovictorsouza.dev');
+const entryPath = path.join(buildDir, entryUrl.pathname.slice(1));
 const { size } = await stat(entryPath);
 const maxEntryBytes = 320_000;
 

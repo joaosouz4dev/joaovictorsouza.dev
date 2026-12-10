@@ -55,6 +55,11 @@ function jsxInJsPlugin() {
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // A URL da publicação é imutável. Abas abertas antes de um deploy continuam
+  // buscando inclusive os módulos de rotas que ainda não visitaram.
+  base: process.env.VERCEL_ENV === 'production' && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}/`
+    : '/',
   plugins: [
     jsxInJsPlugin(),
     react({

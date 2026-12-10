@@ -1,4 +1,9 @@
 const pt = {
+  routeLoad: {
+    title: 'Não foi possível abrir esta página.',
+    description: 'Confira sua conexão e tente carregar a página novamente.',
+    retry: 'Tentar novamente',
+  },
   menu: {
     home: 'Início',
     about: 'Sobre',
