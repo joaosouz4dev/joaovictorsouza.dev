@@ -31,7 +31,6 @@ export function GlitchText({
         fontClass,
         className,
       )}
-      style={{ textShadow: reduce ? 'none' : '0 0 30px rgba(168,85,247,0.35)' }}
     >
       <span className="relative z-10">{text}</span>
       {!reduce && (

@@ -107,25 +107,19 @@ function Hero() {
           />
         </>
       ) : (
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(168,85,247,0.18),transparent_65%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
       )}
 
       <Container size="lg" className="relative">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-16 items-center">
           <div className="lg:col-span-7">
-            <p className="flex items-center gap-3 font-mono text-xs tracking-wide text-muted-foreground">
-              <span aria-hidden="true" className="h-px w-7 bg-primary-500 dark:bg-primary-300" />
-              {t('banner.profession')}
-            </p>
-            <h1 className="my-4 font-display font-medium tracking-tight lg:my-6">
-              <span className="block text-[clamp(3.25rem,14vw,6rem)] leading-[0.97] tracking-[-0.065em] lg:hidden">
-                João Victor <span className="block">Souza</span>
-              </span>
+            <p className="hero-specialty">{t('homeExtra.heroBadge')}</p>
+            <h1 className="hero-name">
               <GlitchText
-                text="JOÃO VICTOR SOUZA"
+                text="João Victor Souza"
                 pixel
                 layerClassName={animateHero ? undefined : 'hidden'}
-                className="hidden text-[clamp(2.25rem,6vw,4.5rem)] leading-none lg:block"
+                className="block"
               />
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -133,7 +127,7 @@ function Hero() {
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-8">
               <Button href="https://wa.me/5531998587817" variant="secondary" leftIcon={<MessageSquare size={17} aria-hidden="true" />}
-                className="min-h-12 h-auto px-5 py-3 bg-primary-700 text-white hover:bg-primary-600 dark:bg-primary-200 dark:text-primary-950 dark:hover:bg-primary-100">
+                className="spectrum-action min-h-12 h-auto px-5 py-3">
                 {t('homeExtra.talkWhatsApp')}
               </Button>
               <Link to={path('services')} className="inline-flex min-h-12 items-center gap-2 text-sm font-medium hover:underline">
@@ -152,7 +146,7 @@ function Hero() {
                   className="absolute -inset-6 rounded-[2.5rem] bg-gradient-accent opacity-50 blur-3xl"
                 />
               )}
-              <div className="relative overflow-hidden rounded-2xl lg:rounded-[2rem] border border-border/60 bg-surface/60 backdrop-blur-xl">
+              <div className="hero-portrait relative overflow-hidden rounded-2xl border border-border/60 lg:rounded-[2rem]">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-0 z-10 mix-blend-overlay opacity-30"
@@ -172,12 +166,12 @@ function Hero() {
                     height="2150"
                     className="h-full w-full object-cover object-[50%_22%] lg:object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute inset-0 ring-1 ring-inset ring-foreground/10" />
                 </div>
-                <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-black/75 px-3 py-1.5 text-xs font-medium text-white">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  {t('homeExtra.available')}
+                <div className="hero-caption">
+                  <span>{t('banner.location')}</span>
+                  <span className="flex items-center gap-2"><i aria-hidden="true" />{t('homeExtra.available')}</span>
                 </div>
               </div>
             </div>

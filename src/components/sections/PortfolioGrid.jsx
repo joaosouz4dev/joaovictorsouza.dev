@@ -114,7 +114,7 @@ export function PortfolioGrid() {
                     className={cn(
                       'min-h-11 rounded-full border px-3 py-2 text-xs font-mono uppercase tracking-[0.16em] transition-colors',
                       isActive
-                        ? 'border-foreground/20 bg-foreground/[0.07] text-foreground'
+                        ? 'border-primary-400/60 bg-gradient-accent-soft text-foreground'
                         : 'border-border/60 text-muted-foreground hover:border-foreground/20 hover:text-foreground',
                     )}
                   >
@@ -132,9 +132,9 @@ export function PortfolioGrid() {
               key={item.title}
               type="button"
               onClick={(event) => { trigger.current = event.currentTarget; setSelected(item); }}
-              className="group relative isolate grid grid-cols-[4.5rem_minmax(0,1fr)_1rem] items-center gap-3 overflow-hidden rounded-2xl border border-border/60 bg-surface/40 p-3 text-left transition-colors hover:border-foreground/30 sm:block sm:rounded-3xl sm:p-0"
+              className="project-tile group relative isolate grid grid-cols-[28%_minmax(0,1fr)_1rem] items-center gap-3 overflow-hidden rounded-2xl border border-border/60 bg-surface/40 pr-3 text-left transition-colors hover:border-foreground/30 sm:block sm:rounded-3xl sm:p-0"
             >
-              <div className="relative aspect-square overflow-hidden rounded-lg sm:aspect-[4/5] sm:rounded-none">
+              <div className="project-art relative min-h-24 self-stretch overflow-hidden sm:min-h-0 sm:aspect-[4/5]">
                 <img
                   src={item.img}
                   alt="" width="1200" height="900"
@@ -153,7 +153,7 @@ export function PortfolioGrid() {
                 </div>
               </div>
 
-              <div className="sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-6 md:p-7">
+              <div className="project-copy py-3 sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-6 md:p-7">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1.5">
                   {item.title}
                 </p>

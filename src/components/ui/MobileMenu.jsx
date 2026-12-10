@@ -49,13 +49,13 @@ export function MobileMenu({ items, className }) {
               {items.map(({ to, label, icon }) => (
                 <Link key={to} to={to} onClick={() => setOpen(false)}
                   aria-current={(to === '/' ? pathname === '/' : pathname.startsWith(to)) ? 'page' : undefined}
-                  className="flex min-h-12 items-center gap-4 rounded-xl px-3 py-2 text-lg aria-[current=page]:bg-muted aria-[current=page]:font-semibold">
+                  className="flex min-h-12 items-center gap-4 rounded-xl px-3 py-2 text-lg aria-[current=page]:bg-gradient-accent-soft aria-[current=page]:font-semibold">
                   <span aria-hidden="true" className="text-muted-foreground">{icon}</span>
                   {label}
                 </Link>
               ))}
             </nav>
-            <a href="https://wa.me/5531998587817" className="flex min-h-12 items-center gap-3 rounded-xl bg-foreground px-4 py-3 font-medium text-background">
+            <a href="https://wa.me/5531998587817" className="flex min-h-12 items-center gap-3 spectrum-action rounded-xl px-4 py-3 font-medium">
               <MessageSquare size={18} aria-hidden="true" />{t('homeExtra.talkWhatsApp')}<ArrowUpRight size={18} aria-hidden="true" className="ml-auto" />
             </a>
           </div>

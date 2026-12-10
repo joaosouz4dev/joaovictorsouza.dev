@@ -143,6 +143,107 @@
   .portfolio-hero { padding-block: 5rem 1.5rem; }
   .portfolio-hero .grid { grid-template-columns: 1.3fr 1fr; gap: 1.5rem; }
   .portfolio-hero h1 { margin-block: 0.65rem; }
-  .portfolio-hero h1 > span:first-child { font-size: 2.75rem; }
-  .portfolio-hero h1 > span:first-child > span { display: inline; }
+  .portfolio-hero .hero-name { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+}
+
+.hero-ambient {
+  background:
+    radial-gradient(ellipse at 8% 2%, rgb(143 72 227 / 0.18), transparent 55%),
+    radial-gradient(ellipse at 98% 72%, rgb(48 180 216 / 0.1), transparent 50%);
+}
+
+.hero-specialty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.4em 0.9em;
+  border: 1px solid hsl(var(--foreground) / 0.13);
+  border-radius: 2rem;
+  background: linear-gradient(110deg, rgb(151 118 255 / 0.17), rgb(34 211 238 / 0.09));
+  font: 500 0.7rem/1.3 'Geist Mono Variable', monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.hero-specialty::before {
+  content: '';
+  width: 0.5em;
+  height: 0.5em;
+  background: #9a68ed;
+  box-shadow: 0 0 7px #a56af0;
+}
+
+.hero-name {
+  margin-block: 1.1rem;
+  max-inline-size: 12em;
+  font: 400 clamp(1.5rem, calc(1rem + 3.65vw), 3rem)/1.32 'Press Start 2P', monospace;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-shadow: 1px 1px hsl(var(--accent) / 0.45), -1px -1px rgb(34 211 238 / 0.38);
+}
+
+@media (min-width: 64rem) {
+  .hero-name { margin-block: 1.5rem; font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1.15; }
+}
+
+.spectrum-action {
+  color: #20102f;
+  background: linear-gradient(110deg, #b997ff, #e192f0 57%, #6cdcee);
+  box-shadow: 0 4px 22px -10px rgb(162 82 231 / 0.65);
+}
+
+.spectrum-action:hover { filter: brightness(1.06); }
+
+.hero-portrait {
+  background: #22162e;
+  box-shadow: 0 8px 32px -22px #bb64d2;
+}
+
+.hero-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(transparent, rgb(16 10 24 / 0.8));
+  color: white;
+  font: 500 0.7rem/1.4 'Geist Mono Variable', monospace;
+}
+
+.hero-caption i {
+  width: 0.45rem;
+  height: 0.45rem;
+  background: #7ff1bf;
+}
+
+@media (max-width: 39.999rem) {
+  .project-tile:first-child {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 0;
+    color: white;
+    background: #131319;
+  }
+  .project-tile:first-child .project-art,
+  .project-tile:first-child .project-copy {
+    grid-area: 1 / 1;
+  }
+  .project-tile:first-child .project-art { min-height: 12.5rem; }
+  .project-tile:first-child .project-copy {
+    position: relative;
+    align-self: end;
+    padding: 3rem 3.25rem 1.1rem 1.1rem;
+    background: linear-gradient(transparent, rgb(10 10 16 / 0.94) 65%);
+  }
+  .project-tile:first-child .project-copy p { color: #d4cbe4; }
+  .project-tile:first-child h3 { font-size: 1.25rem; }
+  .project-tile:first-child > svg {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.3rem;
+    color: white;
+  }
 }
