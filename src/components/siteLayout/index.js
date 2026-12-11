@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Home, User, Briefcase, FolderKanban, BookOpen, Mail, Sparkles, ChevronRight } from 'lucide-react';
 import Container from '../ui/Container';
+import BrandLogo from '../ui/BrandLogo';
 import LenisProvider from '../ui/LenisProvider';
 import ScrollProgress from '../ui/ScrollProgress';
 import Dock from '../ui/Dock';
@@ -70,17 +71,9 @@ const SiteLayout = ({ children }) => {
             <Link
               to="/"
               aria-label="João Victor Souza"
-              className="inline-flex min-h-12 items-center gap-2 text-sm font-display font-medium tracking-tight lg:min-h-0 lg:rounded-full lg:border lg:border-border/60 lg:bg-surface/70 lg:px-3 lg:py-2 lg:backdrop-blur-2xl"
+              className="inline-flex min-h-12 items-center lg:px-3 lg:py-2"
             >
-              <img
-                src="/assets/images/Logo.svg"
-                alt=""
-                aria-hidden="true"
-                width="28"
-                height="28"
-                className="h-7 w-7 object-contain"
-              />
-              <span>joaovictorsouza.dev</span>
+              <BrandLogo className="h-10 w-20 shrink-0" />
             </Link>
 
             <div className="hidden lg:block">

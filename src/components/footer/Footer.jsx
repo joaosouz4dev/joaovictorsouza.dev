@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowUpRight } from 'lucide-react';
 import { GitHub, LinkedIn, Instagram } from '../ui/SocialIcons';
 import Container from '../ui/Container';
+import BrandLogo from '../ui/BrandLogo';
 import GradientText from '../ui/GradientText';
 import GlowEffect from '../ui/GlowEffect';
 import LanguageSwitcher from '../ui/LanguageSwitcher';
@@ -26,18 +27,8 @@ const Footer = () => {
       <Container size="lg" className="relative py-16 md:py-24">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
-            <Link to="/" className="inline-flex items-center gap-3" aria-label="João Victor Souza">
-              <img
-                src="/assets/images/Logo.svg"
-                alt=""
-                aria-hidden="true"
-                width="40"
-                height="40"
-                className="h-10 w-10 object-contain"
-              />
-              <span className="font-display text-lg font-medium tracking-tight">
-                joaovictorsouza.dev
-              </span>
+            <Link to="/" className="inline-flex items-center" aria-label="João Victor Souza">
+              <BrandLogo className="h-12 w-24 shrink-0" />
             </Link>
             <p className="mt-6 max-w-md text-muted-foreground text-balance">
               {t('layout.footer.description')}
