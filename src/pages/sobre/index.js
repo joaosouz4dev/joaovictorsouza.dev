@@ -75,7 +75,7 @@ const Sobre = () => {
           {blocks(t).map(({ icon: Icon, title, items, ordered }) => (
             <RevealItem key={title}>
               <TiltCard intensity={5}>
-                <Card spotlight className="h-full p-8">
+                <Card spotlight className="h-full p-5 sm:p-8">
                   <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-border/80 bg-surface/60 text-foreground">
                     <Icon size={20} />
                   </div>
@@ -84,7 +84,7 @@ const Sobre = () => {
                     <ol className="mt-5 space-y-3">
                       {items.map((it, i) => (
                         <li key={i} className="flex gap-3 text-muted-foreground">
-                          <span className="font-mono text-eyebrow text-foreground/40 mt-1">
+                          <span className="font-mono text-eyebrow text-muted-foreground mt-1">
                             {String(i + 1).padStart(2, '0')}
                           </span>
                           <span>{it}</span>
@@ -108,7 +108,7 @@ const Sobre = () => {
         </RevealGroup>
       </Section>
 
-      <section className="relative isolate overflow-hidden py-24 md:py-32 border-t border-border/40">
+      <section className="relative isolate overflow-hidden py-16 md:py-24 border-t border-border/40">
         <Spotlight fill="rgba(34,211,238,0.18)" />
         <Container size="default" className="text-center">
           <RevealOnScroll>

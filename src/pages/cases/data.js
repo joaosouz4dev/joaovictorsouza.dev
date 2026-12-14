@@ -291,8 +291,7 @@ const caseDefinitions = [
   {
     slug: 'portfolio-react-sem-jquery',
     stack: ['React', 'Hooks', 'CSS'],
-    coverImage: '/assets/images/portfolio/g8.webp',
-    demoUrl: '/#jv-portfolio',
+    demoUrl: '/#portfolio',
     repoUrl: 'https://github.com/joaosouz4dev',
     content: {
       pt: {
@@ -361,7 +360,6 @@ const caseDefinitions = [
   {
     slug: 'lazy-routes-vite',
     stack: ['React', 'Vite', 'React Router'],
-    coverImage: '/assets/images/new/hero.webp',
     demoUrl: '/',
     repoUrl: 'https://github.com/joaosouz4dev',
     content: {
@@ -512,6 +510,7 @@ const localizeCase = (caseItem, language = 'pt') => {
     challenge: localized.challenge || fallback.challenge,
     solution: localized.solution || fallback.solution,
     results: localized.results || fallback.results,
+    categoryId: fallback.category,
     category: localized.category || fallback.category,
     stack: caseItem.stack,
     coverImage: caseItem.coverImage,

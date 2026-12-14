@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import { cn } from '../../lib/cn';
 
 const base =
-  'group relative inline-flex items-center justify-center gap-2 font-medium tracking-tight rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:pointer-events-none will-change-transform';
+  'group relative inline-flex max-w-full text-center [overflow-wrap:anywhere] items-center justify-center gap-2 font-medium tracking-tight rounded-full transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none';
 
 const variants = {
   primary:
-    'text-white bg-gradient-accent shadow-glow hover:shadow-[0_0_80px_-10px_rgba(168,85,247,0.6)] hover:-translate-y-0.5',
+    'spectrum-action hover:-translate-y-0.5',
   secondary:
     'bg-foreground text-background hover:bg-foreground/90 hover:-translate-y-0.5',
   outline:
@@ -17,9 +17,9 @@ const variants = {
 };
 
 const sizes = {
-  sm: 'h-9 px-4 text-sm',
-  md: 'h-11 px-6 text-sm',
-  lg: 'h-14 px-8 text-base',
+  sm: 'min-h-10 py-2 px-4 text-sm',
+  md: 'min-h-11 py-2 px-6 text-sm',
+  lg: 'min-h-14 py-3 px-8 text-base',
 };
 
 export const Button = React.forwardRef(function Button(

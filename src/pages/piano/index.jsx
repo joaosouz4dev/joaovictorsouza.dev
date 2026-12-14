@@ -20,18 +20,32 @@ function TempoInput({ value, onChange }) {
 }
 
 export default function Piano() {
-  const piano = usePiano();
+  const [shortcuts, setShortcuts] = useState(true);
+  const piano = usePiano(shortcuts);
+  const settingsButton = useRef(null);
   const path = useLocalizedPath();
   const studio = useRef(null);
   const keyboardScroll = useRef(null);
   const [labels, setLabels] = useState(true);
-  const [shortcuts, setShortcuts] = useState(true);
   const [letters, setLetters] = useState(false);
   const [settings, setSettings] = useState(false);
   const [screenError, setScreenError] = useState('');
   const selectedTimbre = TIMBRES.find((item) => item.id === piano.timbre);
   const currentNote = piano.active.at(-1);
+  const closeSettings = () => {
+    setSettings(false);
+    settingsButton.current?.focus();
+  };
+  useEffect(() => {
+    if (!settings) return undefined;
+    const escape = (event) => {
+      if (event.key === 'Escape') closeSettings();
+    };
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [settings]);
   const fullscreen = async () => {
+    setScreenError('');
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else if (studio.current.requestFullscreen) await studio.current.requestFullscreen();
@@ -85,11 +99,11 @@ export default function Piano() {
             <div className="lume-toolbar-group">
               <button className="lume-tool" aria-pressed={piano.sustain} onClick={() => piano.setSustain(!piano.sustain)}><AudioLines size={16} aria-hidden="true" /> Sustain <span className={`lume-toggle ${piano.sustain || piano.pedal ? 'is-on' : ''}`} aria-hidden="true" /></button>
               <button className="lume-tool" aria-pressed={labels} onClick={() => setLabels(!labels)}><Music2 size={16} aria-hidden="true" /> Notas {labels && <Check size={12} aria-hidden="true" />}</button>
-              <button className="lume-tool lume-shortcuts-control" aria-pressed={shortcuts} onClick={() => setShortcuts(!shortcuts)}><Keyboard size={16} aria-hidden="true" /> Atalhos</button>
+              <button className="lume-tool lume-shortcuts-control" aria-pressed={shortcuts} onClick={() => setShortcuts(!shortcuts)}><Keyboard size={16} aria-hidden="true" /> Atalhos {shortcuts && <Check size={12} aria-hidden="true" />}</button>
             </div>
             <div className="lume-toolbar-group">
               <div className="lume-octave"><span>OITAVA</span><button aria-label="Diminuir oitava" disabled={piano.octave <= 1} onClick={() => piano.setOctave(piano.octave - 1)}><ChevronLeft size={16} aria-hidden="true" /></button><output>{piano.octave}</output><button aria-label="Aumentar oitava" disabled={piano.octave >= 5} onClick={() => piano.setOctave(piano.octave + 1)}><ChevronRight size={16} aria-hidden="true" /></button></div>
-              <button className="lume-icon-button" aria-label="Ajustes do piano" aria-expanded={settings} aria-controls="lume-settings" onClick={() => setSettings(!settings)}><SlidersHorizontal size={17} aria-hidden="true" /></button>
+              <button className="lume-icon-button" ref={settingsButton} aria-label="Ajustes do piano" aria-expanded={settings} aria-controls={settings ? "lume-settings" : undefined} onClick={() => setSettings(!settings)}><SlidersHorizontal size={17} aria-hidden="true" /></button>
               <button className="lume-icon-button" aria-label="Alternar tela cheia" onClick={fullscreen}><Maximize size={17} aria-hidden="true" /></button>
             </div>
           </div>
@@ -98,12 +112,12 @@ export default function Piano() {
             <label>Nome das notas<select value={letters ? 'letters' : 'solfege'} onChange={(event) => setLetters(event.target.value === 'letters')}><option value="solfege">Dó, Ré, Mi</option><option value="letters">C, D, E</option></select></label>
             <label>Transposição<select value={piano.transpose} onChange={(event) => piano.setTranspose(Number(event.target.value))}>{Array.from({ length: 25 }, (_, i) => i - 12).map((value) => <option key={value} value={value}>{value > 0 ? '+' : ''}{value} semitons</option>)}</select></label>
             <button className="lume-tool" onClick={piano.silence}><Square size={14} aria-hidden="true" /> Silenciar notas</button>
-            <button className="lume-icon-button" aria-label="Fechar ajustes" onClick={() => setSettings(false)}><X size={16} aria-hidden="true" /></button>
+            <button className="lume-icon-button" aria-label="Fechar ajustes" onClick={closeSettings}><X size={16} aria-hidden="true" /></button>
           </div>}
 
           <div className="lume-keyboard-scroll" ref={keyboardScroll} data-lenis-prevent>
             <div className="lume-keyboard" id="lume-keyboard" tabIndex={-1} role="group" aria-label="Piano de 37 teclas. Use o teclado do computador ou toque nas teclas.">
-              {piano.notes.map((note) => <button key={note.midi} type="button" className={`lume-key ${note.black ? 'lume-black' : 'lume-white'} ${piano.active.includes(note.midi) ? 'is-active' : ''}`} style={{ left: `${(note.whiteIndex + (note.black ? .69 : 0)) / 22 * 100}%`, width: `${(note.black ? .62 : 1) / 22 * 100}%` }} aria-label={`${noteName(note.midi + piano.transpose)}, atalho ${note.shortcut}`} aria-pressed={piano.active.includes(note.midi)}
+              {piano.notes.map((note) => <button key={note.midi} type="button" className={`lume-key ${note.black ? 'lume-black' : 'lume-white'} ${piano.active.includes(note.midi) ? 'is-active' : ''}`} style={{ left: `${(note.whiteIndex + (note.black ? .75 : 0)) / 22 * 100}%`, width: `${(note.black ? .5 : 1) / 22 * 100}%` }} aria-label={noteName(note.midi + piano.transpose, letters) + (shortcuts ? `, atalho ${note.shortcut}` : "")} aria-pressed={piano.active.includes(note.midi)}
                 onClick={(event) => { if (event.detail === 0) piano.tap(note.midi); }}
                 onPointerDown={(event) => { if (event.button !== 0) return; event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); piano.press(`pointer:${event.pointerId}`, note.midi); }}
                 onPointerUp={(event) => piano.release(`pointer:${event.pointerId}`)} onPointerCancel={(event) => piano.release(`pointer:${event.pointerId}`)} onLostPointerCapture={(event) => piano.release(`pointer:${event.pointerId}`)}
@@ -114,19 +128,19 @@ export default function Piano() {
               </button>)}
             </div>
           </div>
-          <div className="lume-keyboard-footer"><span><Keyboard size={14} aria-hidden="true" /> Toque com o teclado, mouse ou tela</span><span>Segure <kbd>espaço</kbd> para sustentar</span><span className="lume-mobile-hint"><button aria-label="Ver teclas mais graves" onClick={() => keyboardScroll.current.scrollBy({ left: -keyboardScroll.current.clientWidth * .7 })}><ChevronLeft size={15} aria-hidden="true" /></button><span>Mais teclas</span><button aria-label="Ver teclas mais agudas" onClick={() => keyboardScroll.current.scrollBy({ left: keyboardScroll.current.clientWidth * .7 })}><ChevronRight size={15} aria-hidden="true" /></button></span></div>
+          <div className="lume-keyboard-footer"><span><Keyboard size={14} aria-hidden="true" /> Toque com o teclado, mouse ou tela</span><span>{shortcuts ? <>Segure <kbd>espaço</kbd> para sustentar</> : 'Atalhos desativados'}</span><span className="lume-mobile-hint"><button aria-label="Ver teclas mais graves" onClick={() => keyboardScroll.current.scrollBy({ left: -keyboardScroll.current.clientWidth * .7 })}><ChevronLeft size={15} aria-hidden="true" /></button><span>Mais teclas</span><button aria-label="Ver teclas mais agudas" onClick={() => keyboardScroll.current.scrollBy({ left: keyboardScroll.current.clientWidth * .7 })}><ChevronRight size={15} aria-hidden="true" /></button></span></div>
           {(piano.error || screenError) && <p className="lume-error" role="alert">{piano.error || screenError}</p>}
 
           <div className="lume-practice-bar">
             <div className="lume-metronome">
               <button className={`lume-round-button ${piano.metronome ? 'is-on' : ''}`} aria-label={piano.metronome ? 'Parar metrônomo' : 'Iniciar metrônomo'} aria-pressed={piano.metronome} onClick={piano.toggleMetronome}>{piano.metronome ? <Square size={14} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}</button>
-              <div><strong>Metrônomo</strong><span className="lume-beats" aria-label="Compasso de quatro tempos">{[0,1,2,3].map((beat) => <i key={beat} className={beat === piano.beat ? 'is-active' : ''} />)}</span></div>
+              <div><strong>Metrônomo</strong><span className="lume-beats" role="img" aria-label="Compasso de quatro tempos">{[0,1,2,3].map((beat) => <i key={beat} className={beat === piano.beat ? 'is-active' : ''} />)}</span></div>
               <label className="lume-bpm"><TempoInput value={piano.bpm} onChange={piano.setBpm} /><span>BPM</span></label>
               <input className="lume-tempo-slider" aria-label="Ajustar andamento" type="range" min="40" max="220" value={piano.bpm} onChange={(event) => piano.setBpm(Number(event.target.value))} />
             </div>
             <div className="lume-recorder"><span className="lume-record-time">{timeLabel(piano.seconds)}</span><button className={`lume-record-button ${piano.recording ? 'is-recording' : ''}`} onClick={piano.recording ? piano.stopRecording : piano.startRecording}>{piano.recording ? <Square size={13} aria-hidden="true" /> : <Circle size={13} aria-hidden="true" />} {piano.recording ? 'Parar gravação' : 'Gravar'}<span className="lume-sr-only"> sua música</span></button></div>
           </div>
-          {piano.take && <div className="lume-take"><span>Sua última gravação</span><audio controls src={piano.take.url} aria-label="Ouvir sua gravação" /><a href={piano.take.url} download={`lume-piano.${piano.take.extension}`}><Download size={16} aria-hidden="true" /> Baixar áudio</a></div>}
+          {piano.take && <div className="lume-take"><span role="status">Sua última gravação</span><audio controls src={piano.take.url} aria-label="Ouvir sua gravação" /><a href={piano.take.url} download={`lume-piano.${piano.take.extension}`}><Download size={16} aria-hidden="true" /> Baixar áudio</a></div>}
         </section>
 
         <div className="lume-below">

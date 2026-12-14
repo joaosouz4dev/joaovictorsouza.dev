@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Menu, X, ArrowUpRight, MessageSquare } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import LanguageSwitcher from './LanguageSwitcher';
 import Modal from './Modal';
+import BrandLogo from './BrandLogo';
 
 export function MobileMenu({ items, className }) {
   const [open, setOpen] = useState(false);
@@ -36,7 +37,7 @@ export function MobileMenu({ items, className }) {
           className="mobile-nav fixed inset-0 m-0 h-full max-h-full w-full max-w-none overflow-y-auto bg-background text-foreground">
           <div className="mx-auto max-w-lg">
             <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
-              <span className="font-display font-medium">joaovictorsouza.dev</span>
+              <BrandLogo className="h-10 w-20" />
               <div className="flex items-center gap-2">
                 <LanguageSwitcher />
                 <button type="button" autoFocus onClick={() => setOpen(false)} aria-label={t('a11y.closeMenu')}
@@ -47,12 +48,11 @@ export function MobileMenu({ items, className }) {
             </div>
             <nav aria-label={t('a11y.mainNav')} className="my-4">
               {items.map(({ to, label, icon }) => (
-                <Link key={to} to={to} onClick={() => setOpen(false)}
-                  aria-current={(to === '/' ? pathname === '/' : pathname.startsWith(to)) ? 'page' : undefined}
+                <NavLink key={to} to={to} onClick={() => setOpen(false)}
                   className="flex min-h-12 items-center gap-4 rounded-xl px-3 py-2 text-lg aria-[current=page]:bg-gradient-accent-soft aria-[current=page]:font-semibold">
                   <span aria-hidden="true" className="text-muted-foreground">{icon}</span>
                   {label}
-                </Link>
+                </NavLink>
               ))}
             </nav>
             <a href="https://wa.me/5531998587817" className="flex min-h-12 items-center gap-3 spectrum-action rounded-xl px-4 py-3 font-medium">

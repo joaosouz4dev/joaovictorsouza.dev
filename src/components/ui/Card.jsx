@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion } from 'framer-motion';
 import { cn } from '../../lib/cn';
 
 export function Card({
@@ -11,6 +11,7 @@ export function Card({
   ...props
 }) {
   const ref = useRef(null);
+  const reduce = useReducedMotion();
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -28,16 +29,16 @@ export function Card({
   return (
     <MotionTag
       ref={ref}
-      onMouseMove={spotlight ? handleMouseMove : undefined}
+      onMouseMove={spotlight && !reduce ? handleMouseMove : undefined}
       className={cn(
         'group relative overflow-hidden rounded-3xl border border-border/60 bg-surface/40 backdrop-blur-xl',
         'transition-colors duration-300 hover:border-foreground/20',
-        interactive && 'transition-transform duration-300 hover:-translate-y-1',
+        interactive && !reduce && 'transition-transform duration-300 hover:-translate-y-1',
         className,
       )}
       {...props}
     >
-      {spotlight && (
+      {spotlight && !reduce && (
         <motion.div
           aria-hidden
           className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"

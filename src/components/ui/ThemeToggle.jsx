@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { cn } from '../../lib/cn';
 
 const getInitialTheme = () => {
@@ -13,6 +13,7 @@ const getInitialTheme = () => {
 
 export function ThemeToggle({ className }) {
   const [theme, setTheme] = useState(getInitialTheme);
+  const reduce = useReducedMotion();
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -44,7 +45,7 @@ export function ThemeToggle({ className }) {
           initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
           animate={{ opacity: 1, rotate: 0, scale: 1 }}
           exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
+          transition={{ duration: reduce ? 0 : 0.18, ease: 'easeOut' }}
           className="inline-flex"
         >
           {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}

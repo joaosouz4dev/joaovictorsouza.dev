@@ -1,5 +1,6 @@
 const pt = {
   routeLoad: {
+    loading: 'Carregando página…',
     title: 'Não foi possível abrir esta página.',
     description: 'Confira sua conexão e tente carregar a página novamente.',
     retry: 'Tentar novamente',
@@ -336,6 +337,9 @@ const pt = {
       'Cole o número com DDI/DDD e escreva uma mensagem inicial. Geramos um link de WhatsApp pronto para abrir.',
   },
   homeExtra: {
+    explore: 'Ver portfólio',
+    results: 'Projetos exibidos',
+    stack: 'Tecnologias',
     heroIntro: 'Integro WhatsApp, anúncios da Meta e chatbots com IA para equipes de vendas e atendimento.',
     talkWhatsApp: 'Falar no WhatsApp',
     heroBadge: 'Builder · WhatsApp API · IA',

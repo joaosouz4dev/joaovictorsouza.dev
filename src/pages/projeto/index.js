@@ -31,7 +31,7 @@ const Projeto = () => {
         <PageHero
           eyebrow="404"
           title={t('projectPage.notFoundTitle')}
-          description={t('projectPage.notFoundDescription')}
+          description={t('catalog.missing')}
         >
           <Button to={path('projects')} variant="outline">{t('menu.projects')}</Button>
         </PageHero>
@@ -70,7 +70,7 @@ const Projeto = () => {
       <Section bordered>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <RevealOnScroll>
-            <Card className="h-full p-8">
+            <Card className="h-full p-5 sm:p-8">
               <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
                 {t('projectPage.stackTitle')}
               </h2>
@@ -84,7 +84,7 @@ const Projeto = () => {
             </Card>
           </RevealOnScroll>
           <RevealOnScroll delay={0.1}>
-            <Card spotlight className="h-full p-8">
+            <Card spotlight className="h-full p-5 sm:p-8">
               <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
                 {t('projectPage.repositoryTitle')}
               </h2>
@@ -92,9 +92,9 @@ const Projeto = () => {
                 href={project.repository}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-foreground hover:text-primary-400 transition-colors break-all"
+                className="inline-flex items-center gap-2 text-foreground hover:underline [overflow-wrap:anywhere]"
               >
-                <GitHub size={16} />
+                <GitHub size={16} className="shrink-0" />
                 {project.repository}
               </a>
               <Button to={path('contact')} className="mt-6 w-full" rightIcon={<ArrowUpRight size={16} />}>

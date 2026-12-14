@@ -14,6 +14,7 @@ import {
   Sparkles,
   MessagesSquare,
 } from 'lucide-react';
+import { useLocalizedPath } from '../../utils/useLocalizedPath';
 import Seo from '../../components/seo';
 import SiteLayout from '../../components/siteLayout';
 import PageHero from '../../components/ui/PageHero';
@@ -38,6 +39,7 @@ const SERVICE_ICONS = {
 
 const Servicos = () => {
   const { t, i18n } = useTranslation();
+  const path = useLocalizedPath();
   const services = getServices(i18n.resolvedLanguage);
 
   const schema = {
@@ -45,7 +47,7 @@ const Servicos = () => {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: t('menu.home'), item: 'https://joaovictorsouza.dev/' },
-      { '@type': 'ListItem', position: 2, name: t('menu.services'), item: 'https://joaovictorsouza.dev/servicos' },
+      { '@type': 'ListItem', position: 2, name: t('menu.services'), item: `https://joaovictorsouza.dev${path('services')}` },
     ],
   };
 
@@ -68,14 +70,14 @@ const Servicos = () => {
         <RevealGroup className="grid grid-cols-1 gap-5 md:grid-cols-2" stagger={0.08}>
           {services.map((service) => {
             const Icon = SERVICE_ICONS[service.slug] || Sparkles;
-            const detailsHref = `/servicos/${service.slug}`;
+            const detailsHref = path('service', service.slug);
             const waHref = `${WHATSAPP_URL}?text=${encodeURIComponent(
               t('servicesPage.whatsappInterest', { service: service.title }),
             )}`;
 
             return (
               <RevealItem key={service.slug}>
-                <Card spotlight interactive className="group relative flex h-full flex-col p-8">
+                <Card spotlight interactive className="group relative flex h-full flex-col p-5 sm:p-8">
                   <div className="flex items-start justify-between gap-4">
                     <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-border/80 bg-surface/60 text-foreground">
                       <Icon size={20} />
@@ -93,7 +95,7 @@ const Servicos = () => {
                         sem aninhar links (o CTA de WhatsApp fica acima via z-10). */}
                     <Link
                       to={detailsHref}
-                      className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary-400"
+                      className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:ring-inset focus-visible:after:ring-2 focus-visible:after:ring-primary-400"
                     >
                       {service.title}
                     </Link>
@@ -110,7 +112,7 @@ const Servicos = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-foreground min-h-11 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                     >
                       <MessagesSquare size={13} />
                       {t('servicesPage.talkOnWhatsapp')}

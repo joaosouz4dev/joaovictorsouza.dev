@@ -1,5 +1,6 @@
 const en = {
   routeLoad: {
+    loading: 'Loading page…',
     title: 'This page could not be opened.',
     description: 'Check your connection and try loading the page again.',
     retry: 'Try again',
@@ -335,6 +336,9 @@ const en = {
       'Paste the number with country and area code and write an initial message. We generate a ready-to-open WhatsApp link.',
   },
   homeExtra: {
+    explore: 'View portfolio',
+    results: 'Projects shown',
+    stack: 'Technologies',
     heroIntro: 'I connect WhatsApp, Meta ads and AI chatbots for sales and customer support teams.',
     talkWhatsApp: 'Chat on WhatsApp',
     heroBadge: 'Builder · WhatsApp API · AI',

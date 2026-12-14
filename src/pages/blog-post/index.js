@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Calendar, Tag, Clock, ArrowUpRight } from 'lucide-react';
@@ -11,12 +11,12 @@ import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import { RevealOnScroll } from '../../components/ui/RevealOnScroll';
 import { getPostBySlug } from '../blog/data';
-import { getPostContent } from '../blog/content';
+import { translatePath } from '../../config/routes';
+import { toBaseLanguage } from '../../utils/i18n';
 import { useLocalizedPath } from '../../utils/useLocalizedPath';
+import { loadPost } from './loadPost';
 
-const Paragraph = ({ value }) => (
-  <p className="text-foreground/90 leading-relaxed">{value}</p>
-);
+const Paragraph = ({ value }) => <p className="text-foreground/90 leading-relaxed">{value}</p>;
 
 const BulletList = ({ items }) => (
   <ul className="space-y-2">
@@ -32,59 +32,74 @@ const BulletList = ({ items }) => (
 const OrderedList = ({ items }) => (
   <ol className="space-y-2 list-decimal pl-5">
     {items.map((item, i) => (
-      <li key={i} className="text-foreground/90 leading-relaxed">{item}</li>
+      <li key={i} className="text-foreground/90 leading-relaxed">
+        {item}
+      </li>
     ))}
   </ol>
 );
 
-const CodeBlock = ({ value }) => (
-  <pre className="overflow-x-auto rounded-2xl border border-border/60 bg-elevated/70 p-4 font-mono text-xs text-foreground/80 leading-relaxed">
-    <code>{value}</code>
-  </pre>
-);
+function Preformatted({ value, type }) {
+  const { t } = useTranslation();
+  return (
+    <pre
+      tabIndex={0}
+      role="region"
+      aria-label={t(`catalog.${type}`)}
+      data-lenis-prevent
+      className="overflow-x-auto rounded-2xl border border-border/60 bg-elevated/70 p-4 font-mono text-sm text-foreground leading-relaxed"
+    >
+      {type === 'code' ? <code>{value}</code> : value}
+    </pre>
+  );
+}
 
-const DiagramBlock = ({ value }) => (
-  <pre className="overflow-x-auto rounded-2xl border border-border/60 bg-elevated/70 p-4 font-mono text-xs text-foreground/80">
-    {value}
-  </pre>
-);
-
-const TableBlock = ({ columns, rows }) => (
-  <div className="overflow-hidden rounded-2xl border border-border/60">
-    <table className="w-full text-sm">
-      <thead className="bg-surface/60">
-        <tr>
-          {columns.map((col, i) => (
-            <th
-              key={i}
-              className="text-left p-4 font-mono text-eyebrow uppercase text-muted-foreground"
-            >
-              {col}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row, i) => (
-          <tr key={i} className="border-t border-border/40">
-            {row.map((cell, j) => (
-              <td
-                key={j}
-                className={
-                  j === 0
-                    ? 'p-4 font-medium text-foreground align-top'
-                    : 'p-4 text-muted-foreground align-top'
-                }
+function TableBlock({ columns, rows }) {
+  const { t } = useTranslation();
+  return (
+    <div
+      role="region"
+      aria-label={t('catalog.table')}
+      tabIndex={0}
+      data-lenis-prevent
+      className="overflow-x-auto rounded-2xl border border-border/60"
+    >
+      <table className="w-full min-w-[30rem] text-sm">
+        <thead className="bg-surface/60">
+          <tr>
+            {columns.map((col, i) => (
+              <th
+                scope="col"
+                key={i}
+                className="text-left p-4 font-mono text-eyebrow uppercase text-muted-foreground"
               >
-                {cell}
-              </td>
+                {col}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-);
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i} className="border-t border-border/40">
+              {row.map((cell, j) => (
+                <td
+                  key={j}
+                  className={
+                    j === 0
+                      ? 'p-4 font-medium text-foreground align-top'
+                      : 'p-4 text-muted-foreground align-top'
+                  }
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 const FaqBlock = ({ items }) => (
   <div className="space-y-4">
@@ -108,9 +123,8 @@ const Blocks = ({ blocks }) => (
         case 'ordered':
           return <OrderedList key={i} items={block.items} />;
         case 'code':
-          return <CodeBlock key={i} value={block.value} />;
         case 'diagram':
-          return <DiagramBlock key={i} value={block.value} />;
+          return <Preformatted key={i} value={block.value} type={block.type} />;
         case 'table':
           return <TableBlock key={i} columns={block.columns} rows={block.rows} />;
         case 'faq':
@@ -124,7 +138,7 @@ const Blocks = ({ blocks }) => (
 
 const RepoCallout = ({ repo, label }) => (
   <RevealOnScroll>
-    <Card className="mt-5 p-8">
+    <Card className="mt-5 p-5 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-5">
         <div className="max-w-xl">
           <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-3">{label}</p>
@@ -144,7 +158,6 @@ const BlogPost = () => {
   const path = useLocalizedPath();
   const { slug } = useParams();
   const post = getPostBySlug(slug, i18n.resolvedLanguage);
-  const content = getPostContent(slug, i18n.resolvedLanguage);
 
   if (!post) {
     return (
@@ -155,17 +168,17 @@ const BlogPost = () => {
           canonical="/blog"
           robots="noindex,follow"
         />
-        <PageHero
-          eyebrow="404"
-          title={t('blogPostPage.notFoundTitle')}
-          description={`${t('blogPostPage.notFoundDescription')} /blog ${t('blogPostPage.notFoundDescriptionEnd')}`}
-        >
-          <Button to={path('blog')} variant="outline">{t('menu.blog')}</Button>
+        <PageHero eyebrow="404" title={t('blogPostPage.notFoundTitle')} description={t('catalog.missing')}>
+          <Button to={path('blog')} variant="outline">
+            {t('menu.blog')}
+          </Button>
         </PageHero>
       </SiteLayout>
     );
   }
 
+  const translations = use(loadPost(post.slug));
+  const content = translations[toBaseLanguage(i18n.resolvedLanguage)] || translations.pt;
   const schema = [
     {
       '@context': 'https://schema.org',
@@ -207,11 +220,7 @@ const BlogPost = () => {
         schema={schema}
       />
 
-      <PageHero
-        eyebrow={t('blogPostPage.kicker')}
-        title={post.title}
-        description={intro}
-      >
+      <PageHero eyebrow={t('blogPostPage.kicker')} title={post.title} description={intro}>
         <div className="flex flex-wrap items-center gap-4 text-xs font-mono uppercase tracking-[0.16em] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <Calendar size={12} /> {post.date}
@@ -226,10 +235,10 @@ const BlogPost = () => {
       </PageHero>
 
       <Section bordered>
-        <article className="max-w-3xl mx-auto">
+        <article className="max-w-3xl mx-auto [overflow-wrap:anywhere]">
           {sections.map((section, i) => (
             <RevealOnScroll key={i}>
-              <Card className="mt-5 p-8">
+              <Card className="mt-5 p-5 sm:p-8">
                 <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-3">
                   {String(i + 1).padStart(2, '0')}
                 </p>
@@ -241,7 +250,7 @@ const BlogPost = () => {
 
           {faq.length > 0 && (
             <RevealOnScroll>
-              <Card className="mt-5 p-8">
+              <Card className="mt-5 p-5 sm:p-8">
                 <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-3">FAQ</p>
                 <h2 className="font-display text-h2 font-medium tracking-tight">
                   {t('blogPostPage.faqTitle')}
@@ -257,10 +266,8 @@ const BlogPost = () => {
 
           {conclusion && (
             <RevealOnScroll>
-              <Card spotlight className="mt-5 p-8">
-                <h2 className="font-display text-h2 font-medium tracking-tight">
-                  {conclusion.title}
-                </h2>
+              <Card spotlight className="mt-5 p-5 sm:p-8">
+                <h2 className="font-display text-h2 font-medium tracking-tight">{conclusion.title}</h2>
                 <p className="mt-5 text-foreground/90 leading-relaxed">{conclusion.description}</p>
                 <Button to={path('contact')} rightIcon={<ArrowUpRight size={16} />} className="mt-8">
                   {conclusion.cta}
@@ -271,16 +278,16 @@ const BlogPost = () => {
 
           {related.length > 0 && (
             <RevealOnScroll>
-              <Card className="mt-5 p-8">
-                <h3 className="font-mono text-eyebrow uppercase text-muted-foreground mb-4">
+              <Card className="mt-5 p-5 sm:p-8">
+                <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-4">
                   {t('blogPostPage.relatedLinksTitle')}
-                </h3>
+                </h2>
                 <ul className="space-y-3">
                   {related.map((link, i) => (
                     <li key={i}>
                       <Link
-                        to={link.to}
-                        className="inline-flex items-center gap-2 text-foreground/90 hover:text-foreground transition-colors"
+                        to={translatePath(link.to, i18n.resolvedLanguage)}
+                        className="inline-flex items-center gap-2 text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground transition-colors"
                       >
                         {link.label} <ArrowUpRight size={14} />
                       </Link>

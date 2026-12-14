@@ -1,9 +1,8 @@
 import React from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll } from 'framer-motion';
 
 export function ScrollProgress({ className }) {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 30, restDelta: 0.001 });
+  const { scrollYProgress: scaleX } = useScroll();
   return (
     <motion.div
       aria-hidden

@@ -1,68 +1,101 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Copy } from 'lucide-react';
 import Card from '../ui/Card';
 import Button from '../ui/Button';
+import { whatsappLink } from './link';
+
+const field = 'mt-2 w-full rounded-xl border border-foreground/40 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground aria-invalid:border-red-500';
 
 const WhatsAppForm = () => {
   const { t } = useTranslation();
-  const [phoneNumber, setPhoneNumber] = useState('');
+  const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
+  const [touched, setTouched] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [copyState, setCopyState] = useState(null);
+  const url = whatsappLink(phone, message);
+  const invalid = touched && !url;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const cleanPhone = phoneNumber.replace(/\D/g, '');
-    const encodedMessage = encodeURIComponent(message);
-    const isMobile = window.innerWidth < 768;
-    const whatsappUrl = isMobile
-      ? `whatsapp://send/?phone=${cleanPhone}&text=${encodedMessage}`
-      : `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopyState({ url, label: 'tools.copied' });
+    } catch {
+      setCopyState({ url, label: 'tools.manual' });
+    }
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!url) {
+      setTouched(true);
+      event.currentTarget.elements.namedItem('phone').focus();
+      return;
+    }
+    setSubmitted(true);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <Card spotlight className="mx-auto max-w-xl p-8">
-      <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-accent text-white shadow-glow">
-        <MessageCircle size={20} />
-      </div>
-      <h2 className="font-display text-h2 font-medium tracking-tight">
-        {t('whatsapp.title')}
-      </h2>
-      <p className="mt-2 text-muted-foreground">
-        {t('whatsapp.formIntroStart')} <code className="font-mono text-xs">wa.me</code>{' '}
-        {t('whatsapp.formIntroEnd')}
-      </p>
-      <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+    <Card className="mx-auto max-w-xl p-5 sm:p-8">
+      <form className="space-y-5" noValidate onSubmit={handleSubmit} onChange={() => { setSubmitted(false); setCopyState(null); }}>
         <div>
-          <label className="font-mono text-eyebrow uppercase text-muted-foreground" htmlFor="phone">
-            {t('whatsapp.phoneLabel')}
-          </label>
+          <label className="font-medium" htmlFor="phone">{t('whatsapp.phoneLabel')}</label>
           <input
             id="phone"
+            name="phone"
             type="tel"
-            value={phoneNumber}
-            onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, ''))}
-            placeholder={t('whatsapp.phonePlaceholder')}
+            autoComplete="off"
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            onBlur={() => setTouched(true)}
+            placeholder="+55 (11) 9XXXX-XXXX"
             required
-            className="mt-2 w-full rounded-2xl border border-border/60 bg-surface/40 px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none focus:ring-0"
+            aria-invalid={invalid}
+            aria-describedby="phone-hint"
+            className={field}
           />
+          <p id="phone-hint" role="status" className={invalid ? 'mt-2 text-sm font-medium' : 'mt-2 text-sm text-muted-foreground'}>
+            {t(invalid ? 'tools.invalid' : 'tools.phone')}
+          </p>
         </div>
         <div>
-          <label className="font-mono text-eyebrow uppercase text-muted-foreground" htmlFor="msg">
-            {t('whatsapp.messageLabel')}
+          <label className="font-medium" htmlFor="msg">
+            {t('whatsapp.messageLabel')} <span className="text-sm font-normal text-muted-foreground">({t('tools.optional')})</span>
           </label>
           <textarea
             id="msg"
-            rows={4}
+            rows={3}
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(event) => setMessage(event.target.value)}
             placeholder={t('whatsapp.messagePlaceholder')}
-            className="mt-2 w-full rounded-2xl border border-border/60 bg-surface/40 px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none focus:ring-0"
+            className={field}
           />
         </div>
-        <Button as="button" type="submit" disabled={!phoneNumber} size="lg" rightIcon={<ArrowUpRight size={18} />} className="w-full">
-          {t('whatsapp.sendButton')}
+        <Button type="submit" size="lg" rightIcon={<ArrowUpRight aria-hidden size={18} />} className="w-full">
+          {t('tools.open')}
         </Button>
+        {url && (
+          <Button type="button" variant="outline" onClick={copy} leftIcon={<Copy size={16} aria-hidden />} className="w-full">
+            {t('tools.copy')}
+          </Button>
+        )}
+        <div role="status" className="text-center text-sm empty:hidden">
+          {url && copyState?.url === url && (
+            <p>
+              {t(copyState.label)}
+              {copyState.label === 'tools.manual' && (
+                <input value={url} readOnly aria-label={t('tools.copy')} onFocus={(e) => e.target.select()} className={field} />
+              )}
+            </p>
+          )}
+          {submitted && url && (
+            <a href={url} rel="noreferrer" className="block py-2 text-center underline underline-offset-4">
+              {t('tools.retry')} · +{new URL(url).pathname.slice(1)}
+            </a>
+          )}
+        </div>
       </form>
     </Card>
   );

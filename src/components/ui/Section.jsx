@@ -12,11 +12,11 @@ const Section = React.forwardRef(function Section(
     title,
     description,
     align = 'left',
-    size = 'default',
+    size = 'lg',
     bordered = false,
     id,
     container = true,
-    containerSize = 'default',
+    containerSize = size,
     ...props
   },
   ref,
@@ -26,7 +26,7 @@ const Section = React.forwardRef(function Section(
       ref={ref}
       id={id}
       className={cn(
-        'relative py-12 md:py-28',
+        'relative py-9 md:py-16',
         bordered && 'border-t border-border/40',
         className,
       )}
@@ -37,7 +37,7 @@ const Section = React.forwardRef(function Section(
           {(eyebrow || title || description) && (
             <header
               className={cn(
-                'mb-6 md:mb-16 max-w-2xl',
+                'mb-6 md:mb-10 max-w-2xl',
                 align === 'center' && 'mx-auto text-center',
               )}
             >

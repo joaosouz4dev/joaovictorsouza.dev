@@ -1,0 +1,39 @@
+.portfolio-hero .hero-name {
+  font-size: clamp(1.5rem, 7.75vw, 3rem);
+  letter-spacing: -0.055em;
+}
+
+.portfolio-hero .hero-signature {
+  color: transparent;
+  background: linear-gradient(105deg, #7640b5, #a42ea3 56%, #087188);
+  background-clip: text;
+  text-shadow: none;
+}
+
+.dark .portfolio-hero .hero-signature {
+  background-image: linear-gradient(105deg, #b99aff, #ed9aff 56%, #75e3ff);
+}
+
+@media (forced-colors: active) {
+  .portfolio-hero .hero-signature { color: CanvasText; }
+}
+
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1rem;
+  background: radial-gradient(circle, hsl(var(--accent) / .45) 1.3px, transparent 1.5px) 0 0 / 10px 10px;
+  mask-image: linear-gradient(135deg, black, transparent 25% 75%, black);
+}
+
+@media (min-width: 48rem) {
+  .portfolio-hero .hero-name {
+    font-size: clamp(3rem, min(5.5vw, 8svh), 4.75rem);
+    line-height: 1.18;
+    max-inline-size: 8em;
+  }
+
+  .portfolio-hero .portrait-frame {
+    width: min(100%, max(22rem, 54svh));
+  }
+}

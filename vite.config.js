@@ -7,6 +7,8 @@ const manualChunkGroups = {
   motion: ['framer-motion'],
   lenis: ['lenis'],
   icons: ['lucide-react'],
+  'three-renderer': ['three'],
+  vision: ['@mediapipe/tasks-vision'],
 };
 
 function manualChunks(id) {
@@ -14,6 +16,11 @@ function manualChunks(id) {
 
   if (!normalizedId.includes('/node_modules/')) {
     return undefined;
+  }
+
+  // O núcleo do Three é independente do renderizador WebGL do Avatar Lab.
+  if (normalizedId.endsWith('/node_modules/three/build/three.core.js')) {
+    return 'three-core';
   }
 
   for (const [chunkName, dependencies] of Object.entries(manualChunkGroups)) {
@@ -75,6 +82,8 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
+    // O catálogo de auditoria e as propostas são documentos HTML independentes.
+    entries: ['index.html'],
     rolldownOptions: {
       moduleTypes: {
         '.js': 'jsx',

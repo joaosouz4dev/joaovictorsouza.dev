@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision';
+import { FaceLandmarker } from '@mediapipe/tasks-vision';
+import wasmLoaderPath from '@mediapipe/tasks-vision/vision_wasm_internal.js?url';
+import wasmBinaryPath from '@mediapipe/tasks-vision/vision_wasm_internal.wasm?url';
 
 // Nuvem de pontos do ROSTO REAL: o MediaPipe FaceLandmarker extrai 478 pontos
 // 3D do rosto na foto/webcam e a nuvem e construida sobre essa malha (pontos +
@@ -8,7 +10,6 @@ import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision';
 // landmarks conhecidos, entao a boca abre/fecha de verdade ao falar; no modo
 // webcam ao vivo a nuvem espelha o rosto (e a boca) do usuario em tempo real.
 // Mesma tecnica de projetos como spite/FaceMeshFaceGeometry.
-const WASM_BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.0.1/wasm';
 const MODEL_URL =
   'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 
@@ -18,25 +19,19 @@ const SAMPLE_SIZE = 192;
 const FACE_HEIGHT = 2.35;
 const LIVE_DETECT_INTERVAL = 0.05;
 
-let landmarkerPromise = null;
-async function getLandmarker() {
-  if (!landmarkerPromise) {
-    landmarkerPromise = (async () => {
-      const fileset = await FilesetResolver.forVisionTasks(WASM_BASE);
-      const options = {
-        baseOptions: { modelAssetPath: MODEL_URL, delegate: 'GPU' },
-        runningMode: 'IMAGE',
-        numFaces: 1,
-      };
-      try {
-        return await FaceLandmarker.createFromOptions(fileset, options);
-      } catch {
-        options.baseOptions.delegate = 'CPU';
-        return await FaceLandmarker.createFromOptions(fileset, options);
-      }
-    })();
+async function createLandmarker() {
+  const fileset = { wasmLoaderPath, wasmBinaryPath };
+  const options = {
+    baseOptions: { modelAssetPath: MODEL_URL, delegate: 'GPU' },
+    runningMode: 'IMAGE',
+    numFaces: 1,
+  };
+  try {
+    return await FaceLandmarker.createFromOptions(fileset, options);
+  } catch {
+    options.baseOptions.delegate = 'CPU';
+    return FaceLandmarker.createFromOptions(fileset, options);
   }
-  return landmarkerPromise;
 }
 
 const CLOUD_VERTEX = `
@@ -111,6 +106,7 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch {
+      setFaceStatus('graphics');
       return undefined;
     }
 
@@ -306,13 +302,21 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
 
     let landmarker = null;
     let currentMode = 'IMAGE';
-    const ensureMode = async (mode) => {
-      if (!landmarker) landmarker = await getLandmarker();
-      if (currentMode !== mode) {
-        await landmarker.setOptions({ runningMode: mode });
-        currentMode = mode;
-      }
-      return landmarker;
+    // Serializa trocas de modo e ignora fontes substituídas durante o download.
+    let generation = 0;
+    let pending = Promise.resolve();
+    const ensureMode = (mode, request) => {
+      const task = pending.then(async () => {
+        if (destroyed || request !== generation) return;
+        if (!landmarker) landmarker = await createLandmarker();
+        if (destroyed || request !== generation) return;
+        if (currentMode !== mode) {
+          await landmarker.setOptions({ runningMode: mode });
+          currentMode = mode;
+        }
+      });
+      pending = task.catch(() => {});
+      return task;
     };
 
     let videoEl = null;
@@ -321,6 +325,7 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
     let liveFaceSeen = false;
 
     controlRef.current.applyImage = async (src) => {
+      const request = ++generation;
       live = false;
       videoEl = null;
       if (!src) {
@@ -336,9 +341,9 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
           img.onerror = reject;
           img.src = src;
         });
-        const lm = await ensureMode('IMAGE');
-        if (destroyed) return;
-        const result = lm.detect(img);
+        await ensureMode('IMAGE', request);
+        if (destroyed || request !== generation) return;
+        const result = landmarker.detect(img);
         const face = result.faceLandmarks?.[0];
         if (face) {
           updateFromLandmarks(face, img, img.width, img.height, false);
@@ -348,7 +353,7 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
           setFaceStatus('notFound');
         }
       } catch {
-        if (!destroyed) {
+        if (!destroyed && request === generation) {
           applyProceduralHead();
           setFaceStatus('error');
         }
@@ -356,19 +361,21 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
     };
 
     controlRef.current.setVideo = async (video) => {
+      const request = ++generation;
       setFaceStatus('detecting');
       try {
-        await ensureMode('VIDEO');
-        if (destroyed) return;
+        await ensureMode('VIDEO', request);
+        if (destroyed || request !== generation) return;
         videoEl = video;
         live = true;
         liveFaceSeen = false;
       } catch {
-        if (!destroyed) setFaceStatus('error');
+        if (!destroyed && request === generation) setFaceStatus('error');
       }
     };
 
     controlRef.current.clear = () => {
+      generation++;
       live = false;
       videoEl = null;
       applyProceduralHead();
@@ -381,17 +388,19 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
       const height = Math.max(1, Math.floor(rect.height));
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+      camera.position.z = 5 * Math.max(1, 0.85 / camera.aspect);
       camera.updateProjectionMatrix();
     };
     resize();
     window.addEventListener('resize', resize);
 
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let t = 0;
     let rafId;
     const animate = () => {
       if (destroyed) return;
       t += 0.016;
-      material.uniforms.uTime.value = t;
+      material.uniforms.uTime.value = reduced.matches ? 0 : t;
 
       const { speaking: isSpeaking, level: audioLevel } = stateRef.current;
       const targetMouth = isSpeaking ? 0.25 + audioLevel * 0.75 : 0;
@@ -400,8 +409,8 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
 
       // deriva lenta e quase imperceptivel, falando ou nao; quem anima a fala
       // e a boca, nao a cabeca
-      const swayTarget = Math.sin(t * 0.22) * 0.045 + (isSpeaking ? Math.sin(t * 0.5) * 0.02 : 0);
-      const bobTarget = Math.sin(t * 0.3) * 0.012;
+      const swayTarget = reduced.matches ? 0 : Math.sin(t * 0.22) * 0.045 + (isSpeaking ? Math.sin(t * 0.5) * 0.02 : 0);
+      const bobTarget = reduced.matches ? 0 : Math.sin(t * 0.3) * 0.012;
       cloud.rotation.y += (swayTarget - cloud.rotation.y) * 0.04;
       cloud.rotation.x += (bobTarget - cloud.rotation.x) * 0.04;
 
@@ -429,6 +438,7 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
 
     return () => {
       destroyed = true;
+      pending.then(() => landmarker?.close());
       controlRef.current = {};
       window.removeEventListener('resize', resize);
       if (rafId) cancelAnimationFrame(rafId);
@@ -445,13 +455,8 @@ export function useFaceCloud(imageSrc, { speaking, level } = {}) {
     controlRef.current.applyImage?.(imageSrc);
   }, [imageSrc]);
 
-  const setVideoSource = (video) => {
-    controlRef.current.setVideo?.(video);
-  };
-
-  const clearVideo = () => {
-    controlRef.current.clear?.();
-  };
+  const setVideoSource = useCallback((video) => controlRef.current.setVideo?.(video), []);
+  const clearVideo = useCallback(() => controlRef.current.clear?.(), []);
 
   return { containerRef, canvasHostRef, setVideoSource, clearVideo, faceStatus };
 }

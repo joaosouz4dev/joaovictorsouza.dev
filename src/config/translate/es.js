@@ -1,5 +1,6 @@
 const es = {
   routeLoad: {
+    loading: 'Cargando página…',
     title: 'No se pudo abrir esta página.',
     description: 'Comprueba tu conexión e intenta cargar la página de nuevo.',
     retry: 'Volver a intentar',
@@ -336,6 +337,9 @@ const es = {
       'Pega el número con código de país y área y escribe un mensaje inicial. Generamos un enlace de WhatsApp listo para abrir.',
   },
   homeExtra: {
+    explore: 'Ver portafolio',
+    results: 'Proyectos mostrados',
+    stack: 'Tecnologías',
     heroIntro: 'Integro WhatsApp, anuncios de Meta y chatbots con IA para equipos de ventas y atención al cliente.',
     talkWhatsApp: 'Hablar por WhatsApp',
     heroBadge: 'Builder · WhatsApp API · IA',

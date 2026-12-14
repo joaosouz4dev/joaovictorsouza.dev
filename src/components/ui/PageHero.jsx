@@ -1,4 +1,9 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ChevronRight } from 'lucide-react';
+import { routeKeyFromPath } from '../../config/routes';
+import { useLocalizedPath } from '../../utils/useLocalizedPath';
 import Container from './Container';
 import { AnimatedText } from './AnimatedText';
 import { RevealOnScroll } from './RevealOnScroll';
@@ -7,39 +12,54 @@ import { Spotlight } from './Spotlight';
 import { GlowEffect } from './GlowEffect';
 import { cn } from '../../lib/cn';
 
+// O título curto vem da tela. Nunca exiba slugs longos nem decodifique URLs arbitrárias.
+const PARENTS = ['services', 'cases', 'blog', 'projects'];
+
+function Breadcrumb({ current }) {
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const path = useLocalizedPath();
+  const parent = routeKeyFromPath(pathname);
+  const detail = PARENTS.includes(parent) && pathname.split('/').filter(Boolean).length > 1;
+  return (
+    <nav aria-label={t('shell.breadcrumb')} className="mb-5 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground md:mb-8">
+      <Link to="/" className="py-1 hover:text-foreground hover:underline">{t('menu.home')}</Link>
+      <ChevronRight aria-hidden="true" size={14} />
+      {detail && (
+        <>
+          <Link to={path(parent)} className="py-1 hover:text-foreground hover:underline">
+            {t(`menu.${parent}`)}
+          </Link>
+          <ChevronRight aria-hidden="true" size={14} />
+        </>
+      )}
+      <span aria-current="page" className="font-medium text-foreground">{current}</span>
+    </nav>
+  );
+}
+
 export function PageHero({ eyebrow, title, gradient, description, children, className }) {
   return (
     <header
       className={cn(
-        'relative pt-8 pb-8 md:pt-40 md:pb-24',
+        'relative pt-1 pb-8 md:pt-3 md:pb-12',
         className,
       )}
     >
-      {/* O breadcrumb do SiteLayout fica acima deste header, entao o bloco decorativo
-          se estende para tras dele ate o topo da tela. O elipse do Spotlight e alargado
-          e sobe junto, de modo que a parte cheia do gradiente (nao a borda transparente)
-          cubra a faixa do breadcrumb. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -top-44 md:-top-48 -z-10 overflow-hidden">
-        <Spotlight className="z-0" glowClassName="h-[150%] w-[200%]" fill="rgba(168,85,247,0.38)" />
+        <Spotlight className="z-0" glowClassName="h-[150%] w-[200%]" fill="rgba(168,85,247,0.23)" />
         <GlowEffect
           intensity="xl"
           color="primary"
-          className="left-1/2 top-32 md:top-40 -translate-x-1/2 opacity-50"
+          className="left-1/2 top-32 md:top-40 -translate-x-1/2 opacity-30"
         />
       </div>
       <Container size="lg">
-        <div className="max-w-3xl">
-          {eyebrow && (
-            <RevealOnScroll>
-              <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-4 md:mb-6">
-                {eyebrow}
-              </p>
-            </RevealOnScroll>
-          )}
+        {eyebrow && <Breadcrumb current={eyebrow} />}
+        <div className="max-w-4xl">
           <AnimatedText
             as="h1"
             text={title}
-            split="words"
             className="font-display font-medium tracking-tight md:text-balance text-2xl sm:text-3xl md:text-5xl lg:text-6xl leading-[1.15] md:leading-[1.05] [overflow-wrap:break-word]"
           />
           {gradient && (
@@ -54,14 +74,14 @@ export function PageHero({ eyebrow, title, gradient, description, children, clas
           )}
           {description && (
             <RevealOnScroll delay={0.3}>
-              <p className="mt-6 md:mt-8 max-w-2xl text-base md:text-xl text-muted-foreground md:text-balance">
+              <p className="mt-5 max-w-3xl text-base text-muted-foreground leading-relaxed md:text-lg">
                 {description}
               </p>
             </RevealOnScroll>
           )}
           {children && (
             <RevealOnScroll delay={0.4}>
-              <div className="mt-8 md:mt-10 flex flex-wrap items-center gap-3">{children}</div>
+              <div className="mt-6 flex flex-wrap items-center gap-3">{children}</div>
             </RevealOnScroll>
           )}
         </div>

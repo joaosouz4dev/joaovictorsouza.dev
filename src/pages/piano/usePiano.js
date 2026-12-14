@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PianoAudio } from './audio';
 import { keyboardNotes } from './music';
 
-export function usePiano() {
+export function usePiano(shortcuts = true) {
   const audio = useRef(null);
   const owners = useRef(new Map());
   const timers = useRef([]);
@@ -93,6 +93,7 @@ export function usePiano() {
       const chunks = [];
       instance.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
       instance.onstop = () => {
+        if (recorder.current !== instance || !chunks.length) return;
         if (recordingUrl.current) URL.revokeObjectURL(recordingUrl.current);
         const mime = instance.mimeType || chunks[0]?.type || 'audio/webm';
         const url = URL.createObjectURL(new Blob(chunks, { type: mime }));
@@ -132,7 +133,7 @@ export function usePiano() {
 
   useEffect(() => {
     const keydown = (event) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.target.closest?.('input, select, textarea, audio, [contenteditable="true"]')) return;
+      if (!shortcuts || event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.target.closest?.('input, select, textarea, audio, [contenteditable="true"]')) return;
       if (event.code === 'Space') {
         if (event.target.closest?.('button, a')) return;
         event.preventDefault(); setPedal(true); return;
@@ -156,7 +157,7 @@ export function usePiano() {
       window.removeEventListener('blur', pause);
       document.removeEventListener('visibilitychange', visibility);
     };
-  }, [notes, press, release, silence, stopRecording]);
+  }, [notes, press, release, silence, stopRecording, shortcuts]);
 
   useEffect(() => {
     if (!metronome) { setBeat(-1); return undefined; }

@@ -16,15 +16,16 @@ const WhatsAppPage = () => {
         canonical="/wpp"
       />
 
-      <PageHero
-        eyebrow={t('whatsapp.pageEyebrow')}
-        title={t('whatsapp.pageTitle')}
-        description={t('whatsapp.pageDescription')}
-      />
-
-      <Section bordered>
-        <WhatsAppForm />
-      </Section>
+      <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
+        <PageHero
+          eyebrow={t('whatsapp.pageEyebrow')}
+          title={t('whatsapp.pageTitle')}
+          description={t('whatsapp.pageDescription')}
+        />
+        <Section className="pt-0 md:pt-0 lg:pt-3">
+          <WhatsAppForm />
+        </Section>
+      </div>
     </SiteLayout>
   );
 };

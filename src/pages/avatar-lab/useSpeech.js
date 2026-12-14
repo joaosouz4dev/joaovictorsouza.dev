@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 export function useSpeech() {
   const [voices, setVoices] = useState([]);
   const [voiceURI, setVoiceURI] = useState('');
+  const currentSpeech = useRef(null);
+  const [failed, setFailed] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [level, setLevel] = useState(0);
   const levelRafRef = useRef(null);
@@ -57,23 +59,27 @@ export function useSpeech() {
     (text) => {
       if (!supported || !text?.trim()) return;
 
+      currentSpeech.current = null;
       window.speechSynthesis.cancel();
+      stopLevelAnimation();
+      setFailed(false);
 
       const utterance = new SpeechSynthesisUtterance(text);
+      currentSpeech.current = utterance;
       const voice = voices.find((v) => v.voiceURI === voiceURI);
       if (voice) utterance.voice = voice;
       utterance.rate = 1;
       utterance.pitch = 1;
 
       utterance.onstart = () => {
+        if (currentSpeech.current !== utterance) return;
         setSpeaking(true);
         animateLevel();
       };
-      utterance.onend = () => {
-        setSpeaking(false);
-        stopLevelAnimation();
-      };
-      utterance.onerror = () => {
+      utterance.onend = utterance.onerror = (event) => {
+        if (currentSpeech.current !== utterance) return;
+        currentSpeech.current = null;
+        setFailed(event.type === 'error');
         setSpeaking(false);
         stopLevelAnimation();
       };
@@ -84,13 +90,14 @@ export function useSpeech() {
   );
 
   const cancel = useCallback(() => {
-    if (!supported) return;
+    if (!supported || !currentSpeech.current) return;
+    currentSpeech.current = null;
     window.speechSynthesis.cancel();
     setSpeaking(false);
     stopLevelAnimation();
   }, [supported, stopLevelAnimation]);
 
-  useEffect(() => () => stopLevelAnimation(), [stopLevelAnimation]);
+  useEffect(() => cancel, [cancel]);
 
-  return { supported, voices, voiceURI, setVoiceURI, speaking, level, speak, cancel };
+  return { supported, failed, voices, voiceURI, setVoiceURI, speaking, level, speak, cancel };
 }

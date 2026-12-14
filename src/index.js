@@ -5,6 +5,9 @@ import reportWebVitals from './reportWebVitals';
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
+import tools from './config/translate/tools';
+import catalog from './config/translate/catalog';
+import shell from './config/translate/shell';
 import translatePt from './config/translate/pt';
 import translateEn from './config/translate/en';
 import translateEs from './config/translate/es';
@@ -30,16 +33,25 @@ i18next
       en: {
         translation: {
           ...translateEn,
+          tools: tools.en,
+          catalog: catalog.en,
+          shell: shell.en,
         },
       },
       es: {
         translation: {
           ...translateEs,
+          tools: tools.es,
+          catalog: catalog.es,
+          shell: shell.es,
         },
       },
       pt: {
         translation: {
           ...translatePt,
+          tools: tools.pt,
+          catalog: catalog.pt,
+          shell: shell.pt,
         },
       },
     },

@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import Button from '../ui/Button';
 import Modal from '../ui/Modal';
 import { ArrowUpRight, ChevronRight, ExternalLink, X } from 'lucide-react';
 import Container from '../ui/Container';
@@ -92,16 +93,28 @@ export function PortfolioGrid() {
   const filtered = filter === 'all' ? items : items.filter((i) => i.categories.includes(filter));
 
   return (
-    <section id="portfolio" className="relative border-y border-border/70 py-10 md:py-28">
+    <section
+      id="portfolio"
+      tabIndex={-1}
+      aria-labelledby="portfolio-title"
+      className="relative border-y border-border/70 py-9 md:py-14"
+    >
       <Container size="lg">
         <RevealOnScroll>
-          <div className="mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div className="mb-5 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
             <div>
-              <h2 className="font-display text-h1 font-medium tracking-tight text-balance">
+              <h2
+                id="portfolio-title"
+                className="font-display text-h1 font-medium tracking-tight text-balance"
+              >
                 {t('portfolio.title')}
               </h2>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div
+              role="group"
+              aria-label={t('casesPage.filterTitle')}
+              className="flex flex-wrap gap-1 sm:gap-2"
+            >
               {filters.map((f) => {
                 const isActive = filter === f.key;
 
@@ -112,9 +125,9 @@ export function PortfolioGrid() {
                     aria-pressed={isActive}
                     onClick={() => setFilter(f.key)}
                     className={cn(
-                      'min-h-11 rounded-full border px-3 py-2 text-xs font-mono uppercase tracking-[0.16em] transition-colors',
+                      'min-h-11 rounded-full border px-2 py-2 text-xs font-medium sm:px-4 sm:text-sm transition-colors',
                       isActive
-                        ? 'border-primary-400/60 bg-gradient-accent-soft text-foreground'
+                        ? 'border-foreground bg-foreground text-background'
                         : 'border-border/60 text-muted-foreground hover:border-foreground/20 hover:text-foreground',
                     )}
                   >
@@ -126,23 +139,33 @@ export function PortfolioGrid() {
           </div>
         </RevealOnScroll>
 
+        <p className="sr-only" role="status" aria-atomic="true">
+          {t('homeExtra.results')} · {filtered.length} · {filters.find((f) => f.key === filter).label}
+        </p>
         <div className="grid grid-cols-1 gap-3 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => (
             <button
               key={item.title}
+              aria-haspopup="dialog"
+              aria-label={item.title + ' · ' + item.headline}
               type="button"
-              onClick={(event) => { trigger.current = event.currentTarget; setSelected(item); }}
+              onClick={(event) => {
+                trigger.current = event.currentTarget;
+                setSelected(item);
+              }}
               className="project-tile group relative isolate grid grid-cols-[28%_minmax(0,1fr)_1rem] items-center gap-3 overflow-hidden rounded-2xl border border-border/60 bg-surface/40 pr-3 text-left transition-colors hover:border-foreground/30 sm:block sm:rounded-3xl sm:p-0"
             >
-              <div className="project-art relative min-h-24 self-stretch overflow-hidden sm:min-h-0 sm:aspect-[4/5]">
+              <div className="project-art relative min-h-24 self-stretch overflow-hidden sm:min-h-0 sm:aspect-[1/1.1]">
                 <img
                   src={item.img}
-                  alt="" width="1200" height="900"
+                  alt=""
+                  width="1200"
+                  height="900"
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-background via-background/70 to-background/0" />
+                <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-background via-background/85 to-background/0" />
                 <div className="absolute inset-x-0 top-0 p-5 hidden sm:flex items-start justify-between">
                   <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/60 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.18em] text-foreground/80 backdrop-blur">
                     {item.subTitle}
@@ -153,11 +176,11 @@ export function PortfolioGrid() {
                 </div>
               </div>
 
-              <div className="project-copy py-3 sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-6 md:p-7">
+              <div className="project-copy py-3 sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-5 xl:p-7">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1.5">
                   {item.title}
                 </p>
-                <h3 className="font-display text-base sm:text-xl md:text-2xl font-medium tracking-tight text-balance leading-[1.15]">
+                <h3 className="font-display text-base sm:text-xl xl:text-2xl font-medium tracking-tight text-balance leading-[1.15]">
                   {item.headline}
                 </h3>
                 <p className="mt-3 hidden text-sm text-muted-foreground text-balance sm:line-clamp-2">
@@ -171,8 +194,12 @@ export function PortfolioGrid() {
       </Container>
 
       {selected && (
-        <Modal returnFocusRef={trigger} label={selected.title} onClose={() => setSelected(null)}
-          className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-border bg-elevated text-foreground shadow-elevated backdrop:bg-black/70">
+        <Modal
+          returnFocusRef={trigger}
+          label={selected.title}
+          onClose={() => setSelected(null)}
+          className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-border bg-elevated text-foreground shadow-elevated backdrop:bg-black/70"
+        >
           <button
             onClick={() => setSelected(null)}
             aria-label={t('a11y.close')}
@@ -180,9 +207,9 @@ export function PortfolioGrid() {
           >
             <X size={16} />
           </button>
-          <div className="relative isolate flex min-h-48 items-end overflow-hidden sm:aspect-[16/9]">
+          <div className="relative isolate flex min-h-48 items-end overflow-hidden sm:min-h-64">
             <img src={selected.img} alt="" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-elevated via-elevated/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-elevated via-elevated/80 to-transparent" />
             <div className="relative px-5 pb-4 pt-16 sm:p-8">
               <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-2">
                 {selected.title} · {selected.subTitle}
@@ -205,14 +232,9 @@ export function PortfolioGrid() {
                 </span>
               ))}
             </div>
-            <a
-              href={selected.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-accent px-6 py-3 text-sm font-medium text-white shadow-glow"
-            >
-              {t('portfolio.btn')} <ExternalLink size={14} />
-            </a>
+            <Button href={selected.link} className="mt-6" rightIcon={<ExternalLink size={14} aria-hidden />}>
+              {t('portfolio.btn')}
+            </Button>
           </div>
         </Modal>
       )}

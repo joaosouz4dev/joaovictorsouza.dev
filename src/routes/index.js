@@ -1,14 +1,8 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import {
-  BrowserRouter as Router,
-  Navigate,
-  Route,
-  Routes,
-  useLocation,
-} from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { languageFromPath, uniquePathsFor } from '../config/routes';
+import { languageFromPath, SUPPORTED_LANGUAGES, uniquePathsFor } from '../config/routes';
 
 // Fontes importadas via JS (nao via @import no CSS) para que o Vite resolva os
 // url() relativos e hasheie os woff2. Com o pipeline do Tailwind v4, o @import
@@ -43,35 +37,37 @@ const Projeto = lazy(() => import('../pages/projeto'));
 const Contato = lazy(() => import('../pages/contato'));
 const WhatsAppPage = lazy(() => import('../pages/wpp-new'));
 
-const PageLoader = () => (
-  <div className="section-loader">
-    <div className="loader">
-      <div />
-      <div />
-    </div>
-  </div>
-);
+function PageLoader() {
+  const { t } = useTranslation();
+  return (
+    <main className="flex min-h-[70svh] items-center justify-center">
+      <p role="status" className="flex items-center gap-3 font-mono text-sm text-muted-foreground">
+        <span aria-hidden className="h-3 w-3 bg-gradient-accent motion-safe:animate-pulse" />
+        {t('routeLoad.loading')}
+      </p>
+    </main>
+  );
+}
 
 // Registra a mesma pagina nas variantes de idioma do caminho (/sobre, /about,
 // /acerca-de). Rotas com segmento identico nos tres idiomas geram uma entrada so.
 const localizedRoutes = (routeKey, element, slugPattern) =>
-  uniquePathsFor(routeKey, slugPattern).map((path) => (
-    <Route key={path} path={path} element={element} />
-  ));
+  uniquePathsFor(routeKey, slugPattern).map((path) => <Route key={path} path={path} element={element} />);
 
 // O idioma vem do proprio caminho: quem abre /about espera o site em ingles,
 // mesmo que o localStorage tenha outro idioma salvo. Caminhos que nao
 // identificam idioma (home, /blog, /matrix) mantem o idioma detectado.
 const LanguageFromRoute = () => {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const { i18n } = useTranslation();
 
   useEffect(() => {
-    const language = languageFromPath(pathname);
+    const query = new URLSearchParams(search).get('lng')?.toLowerCase().split('-')[0];
+    const language = languageFromPath(pathname) ?? (SUPPORTED_LANGUAGES.includes(query) ? query : null);
     if (language && i18n.resolvedLanguage !== language) {
       i18n.changeLanguage(language);
     }
-  }, [i18n, pathname]);
+  }, [i18n, pathname, search]);
 
   return null;
 };
@@ -95,8 +91,16 @@ const AppRoutes = () => {
           {localizedRoutes('projects', <Projetos />)}
           {localizedRoutes('project', <Projeto />, ':slug')}
           {localizedRoutes('contact', <Contato />)}
-          {localizedRoutes('privacy', <Privacidade />, ':title')}
-          <Route path="/zap" element={<Navigate to="/whatsapp" replace />} />
+          {localizedRoutes('privacy', <Privacidade />, ':title?')}
+          <Route
+            path="/zap"
+            element={
+              <Navigate
+                to={{ pathname: '/whatsapp', search: location.search, hash: location.hash }}
+                replace
+              />
+            }
+          />
           {localizedRoutes('whatsapp', <Wpp />)}
           {localizedRoutes('wpp', <WhatsAppPage />)}
           {localizedRoutes('matrix', <Matrix />)}
@@ -121,4 +125,3 @@ const App = () => {
 };
 
 export default App;
-

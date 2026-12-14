@@ -34,7 +34,7 @@ export default class RouteLoadBoundary extends React.Component {
     return (
       <main className="container-px mx-auto max-w-xl py-24">
         <h1 className="font-display text-2xl font-medium">{t('routeLoad.title')}</h1>
-        <p className="mt-3 text-muted-foreground">{t('routeLoad.description')}</p>
+        <p role="alert" className="mt-3 text-muted-foreground">{t('routeLoad.description')}</p>
         <div className="mt-6 flex flex-wrap items-center gap-5">
           <button type="button" onClick={() => window.location.reload()} className="spectrum-action min-h-12 rounded-full px-5">
             {t('routeLoad.retry')}

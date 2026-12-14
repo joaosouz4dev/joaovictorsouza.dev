@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Mail, MessagesSquare, ArrowUpRight, Clock, CheckCircle2 } from 'lucide-react';
-import { LinkedIn } from '../../components/ui/SocialIcons';
+import { MessagesSquare, ArrowUpRight, Clock, CheckCircle2 } from 'lucide-react';
+import ContactChannels from '../../components/sections/ContactChannels';
 import Seo from '../../components/seo';
 import SiteLayout from '../../components/siteLayout';
 import PageHero from '../../components/ui/PageHero';
@@ -11,31 +11,10 @@ import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import GradientText from '../../components/ui/GradientText';
 import Spotlight from '../../components/ui/Spotlight';
-import { RevealGroup, RevealItem, RevealOnScroll } from '../../components/ui/RevealOnScroll';
+import { RevealOnScroll } from '../../components/ui/RevealOnScroll';
 
 const Contato = () => {
   const { t } = useTranslation();
-
-  const channels = [
-    {
-      icon: Mail,
-      title: t('contactPage.emailTitle'),
-      value: 'web@joaovictorsouza.dev',
-      href: 'mailto:web@joaovictorsouza.dev',
-    },
-    {
-      icon: LinkedIn,
-      title: t('contactPage.linkedinTitle'),
-      value: 'linkedin.com/in/joaosouz4dev',
-      href: 'https://www.linkedin.com/in/joaosouz4dev/',
-    },
-    {
-      icon: MessagesSquare,
-      title: t('contactPage.whatsappTitle'),
-      value: t('contactPage.whatsappCta'),
-      href: 'https://wa.me/5531998587817',
-    },
-  ];
 
   const schema = {
     '@context': 'https://schema.org',
@@ -60,37 +39,13 @@ const Contato = () => {
       />
 
       <Section bordered>
-        <RevealGroup className="grid grid-cols-1 gap-5 md:grid-cols-3" stagger={0.08}>
-          {channels.map(({ icon: Icon, title, value, href }) => (
-            <RevealItem key={href}>
-              <a
-                href={href}
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className="block h-full"
-              >
-                <Card spotlight interactive className="group h-full p-8">
-                  <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-accent text-white shadow-glow">
-                    <Icon size={20} />
-                  </div>
-                  <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-3">
-                    {title}
-                  </h2>
-                  <p className="font-display text-lg font-medium tracking-tight break-all">{value}</p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-foreground/80 transition-transform group-hover:translate-x-0.5">
-                    {t('homeExtra.open')} <ArrowUpRight size={12} />
-                  </span>
-                </Card>
-              </a>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        <ContactChannels />
       </Section>
 
       <Section bordered>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <RevealOnScroll>
-            <Card className="h-full p-8">
+            <Card className="h-full p-5 sm:p-8">
               <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-border/80 bg-surface/60 text-foreground">
                 <CheckCircle2 size={18} />
               </div>
@@ -108,7 +63,7 @@ const Contato = () => {
             </Card>
           </RevealOnScroll>
           <RevealOnScroll delay={0.1}>
-            <Card className="h-full p-8">
+            <Card className="h-full p-5 sm:p-8">
               <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-border/80 bg-surface/60 text-foreground">
                 <Clock size={18} />
               </div>

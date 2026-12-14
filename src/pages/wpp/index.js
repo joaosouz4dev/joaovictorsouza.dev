@@ -1,56 +1,43 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import Seo from '../../components/seo';
-import Spotlight from '../../components/ui/Spotlight';
-import NoiseTexture from '../../components/ui/NoiseTexture';
-import GradientText from '../../components/ui/GradientText';
+import Button from '../../components/ui/Button';
+import { whatsappLink } from '../../components/WhatsAppForm/link';
 
 const Wpp = () => {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const { search } = useLocation();
+  const params = new URLSearchParams(search);
+  const url = whatsappLink(params.get('phone') ?? '5531998587817', params.get('message'));
 
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const phone = urlParams.get('phone');
-    const message = urlParams.get('message');
-
-    const timer = setTimeout(() => {
-      window.location.href = `https://wa.me/${phone || '5531998587817'}${
-        message ? `?text=${message}` : ''
-      }`;
-    }, 300);
-    return () => clearTimeout(timer);
-  }, []);
+    if (!url) return undefined;
+    const timer = window.setTimeout(() => window.location.replace(url), 300);
+    return () => window.clearTimeout(timer);
+  }, [url]);
 
   return (
-    <>
+    <main>
       <Seo
         title={t('seo.whatsappRedirectTitle')}
         description={t('seo.whatsappRedirectDescription')}
         canonical="/whatsapp"
         robots="noindex,follow"
       />
-      <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-background">
-        <Spotlight />
-        <NoiseTexture />
-        <div className="relative text-center">
-          <motion.div
-            initial={{ scale: 0.6, opacity: 0 }}
-            animate={reduce ? { scale: 1, opacity: 1 } : { scale: [0.9, 1.1, 1], opacity: 1 }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], repeat: Infinity, repeatType: 'reverse' }}
-            className="mx-auto mb-8 inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-accent text-white shadow-glow"
-          >
-            <MessageCircle size={36} />
-          </motion.div>
-          <h1 className="font-display text-h1 font-medium tracking-tight">
-            <GradientText animate>{t('whatsapp.redirecting')}</GradientText>
-          </h1>
-          <p className="mt-4 text-muted-foreground">{t('whatsapp.redirectingHint')}</p>
-        </div>
+      <section className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background px-5 text-center">
+        <MessageCircle aria-hidden size={40} />
+        <h1 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
+          {url ? t('whatsapp.redirecting') : 'WhatsApp'}
+        </h1>
+        <p role="status" className="text-muted-foreground">
+          {url ? '+' + new URL(url).pathname.slice(1) : t('tools.invalid')}
+        </p>
+        {url && <Button href={url} target="_self">{t('tools.open')}</Button>}
+        <Button to="/wpp" variant="outline">{t('whatsapp.pageTitle')}</Button>
       </section>
-    </>
+    </main>
   );
 };
 

@@ -1,14 +1,12 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import { ExternalLink, ArrowUpRight } from 'lucide-react';
 import { GitHub } from '../../components/ui/SocialIcons';
 import Seo from '../../components/seo';
 import SiteLayout from '../../components/siteLayout';
 import PageHero from '../../components/ui/PageHero';
 import Section from '../../components/ui/Section';
-import Container from '../../components/ui/Container';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import { RevealOnScroll } from '../../components/ui/RevealOnScroll';
@@ -20,11 +18,6 @@ const Case = () => {
   const path = useLocalizedPath();
   const { slug } = useParams();
   const caseItem = getCaseBySlug(slug, i18n.resolvedLanguage);
-
-  const heroRef = React.useRef(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
 
   if (!caseItem) {
     return (
@@ -38,7 +31,7 @@ const Case = () => {
         <PageHero
           eyebrow="404"
           title={t('casePage.notFoundTitle')}
-          description={`${t('casePage.notFoundDescription')} /cases ${t('casePage.notFoundDescriptionEnd')}`}
+          description={t('catalog.missing')}
         >
           <Button to={path('cases')} variant="outline">
             {t('menu.cases')}
@@ -57,7 +50,7 @@ const Case = () => {
       author: { '@type': 'Person', name: 'João Victor Souza' },
       datePublished: '2026-03-03',
       dateModified: '2026-03-03',
-      mainEntityOfPage: `https://joaovictorsouza.dev/cases/${caseItem.slug}`,
+      mainEntityOfPage: `https://joaovictorsouza.dev${path('case', caseItem.slug)}`,
     },
   ];
 
@@ -77,24 +70,23 @@ const Case = () => {
       />
 
       {caseItem.coverImage && (
-        <section ref={heroRef} className="relative h-[50vh] md:h-[60vh] overflow-hidden border-y border-border/40">
-          <motion.img
+        <div className="relative h-[28svh] max-h-80 overflow-hidden border-y border-border/40">
+          <img
             src={caseItem.coverImage}
-            alt={caseItem.title}
+            alt=""
             loading="lazy"
             decoding="async"
-            style={{ y, scale }}
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background" />
-        </section>
+        </div>
       )}
 
       <Section bordered>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-8">
             <RevealOnScroll>
-              <Card className="p-8">
+              <Card className="p-5 sm:p-8">
                 <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
                   {t('casePage.scenarioTitle')}
                 </h2>
@@ -103,7 +95,7 @@ const Case = () => {
             </RevealOnScroll>
 
             <RevealOnScroll delay={0.1}>
-              <Card className="mt-5 p-8">
+              <Card className="mt-5 p-5 sm:p-8">
                 <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
                   {t('casePage.solutionTitle')}
                 </h2>
@@ -119,7 +111,7 @@ const Case = () => {
             </RevealOnScroll>
 
             <RevealOnScroll delay={0.2}>
-              <Card className="mt-5 p-8">
+              <Card className="mt-5 p-5 sm:p-8">
                 <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
                   {t('casePage.resultsTitle')}
                 </h2>
@@ -138,9 +130,9 @@ const Case = () => {
           <aside className="md:col-span-4">
             <div className="md:sticky md:top-32 space-y-5">
               <Card className="p-6">
-                <h3 className="font-mono text-eyebrow uppercase text-muted-foreground mb-4">
+                <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-4">
                   {t('casePage.stackTitle')}
-                </h3>
+                </h2>
                 <div className="flex flex-wrap gap-2">
                   {caseItem.stack.map((s) => (
                     <span

@@ -22,9 +22,9 @@ const Footer = () => {
   const path = useLocalizedPath();
   const latestPosts = getLatestPosts(i18n.language);
   return (
-    <footer className="relative isolate overflow-hidden border-t border-border/40 mt-20 md:mt-32">
+    <footer className="relative isolate overflow-hidden border-t border-border/40 mt-8 md:mt-12">
       <GlowEffect intensity="xl" color="primary" className="-bottom-40 left-1/2 -translate-x-1/2 opacity-40" />
-      <Container size="lg" className="relative py-16 md:py-24">
+      <Container size="lg" className="relative py-10 md:py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             <Link to="/" className="inline-flex items-center" aria-label="João Victor Souza">
@@ -43,9 +43,9 @@ const Footer = () => {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
+            <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
               {t('layout.footer.quickNav')}
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link to={path('service', 'whatsapp-cloud-api')} className="text-foreground/80 hover:text-foreground transition-colors">
@@ -70,10 +70,10 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="md:col-span-4">
-            <h4 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
+          <div className="md:col-span-4 min-w-0">
+            <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
               {t('layout.footer.latestPosts')}
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm">
               {latestPosts.map((post) => (
                 <li key={post.slug}>
@@ -87,13 +87,13 @@ const Footer = () => {
               ))}
             </ul>
 
-            <h4 className="font-mono text-eyebrow uppercase text-muted-foreground mt-10 mb-5">
+            <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mt-10 mb-5">
               {t('menu.contact')}
-            </h4>
+            </h2>
             <div className="space-y-3 text-sm">
               <a
                 href="mailto:web@joaovictorsouza.dev"
-                className="inline-flex items-center gap-2 text-foreground/80 hover:text-foreground transition-colors"
+                className="inline-flex max-w-full [overflow-wrap:anywhere] items-center gap-2 text-foreground/80 hover:text-foreground transition-colors"
               >
                 web@joaovictorsouza.dev
               </a>
@@ -107,7 +107,7 @@ const Footer = () => {
               </a>
             </div>
 
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               {SOCIAL.map(({ href, icon: Icon, key }) => (
                 <a
                   key={href}
@@ -115,12 +115,12 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t(key)}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-surface/40 text-foreground/70 backdrop-blur transition-all hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5"
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-border/60 bg-surface/40 text-foreground/70 backdrop-blur transition-all hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5"
                 >
                   <Icon size={16} />
                 </a>
               ))}
-              <LanguageSwitcher className="ml-auto" align="right" />
+              <LanguageSwitcher className="ml-auto" placement="above" />
             </div>
           </div>
         </div>

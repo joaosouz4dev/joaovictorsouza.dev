@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Upload, Mic, Square, RotateCcw, Camera, Video, VideoOff } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Upload, Mic, Square, RotateCcw, Camera, Video, VideoOff } from 'lucide-react';
 
 import Seo from '../../components/seo';
 import { cn } from '../../lib/cn';
@@ -92,20 +93,24 @@ const StatBar = ({ value, wide }) => (
 const MENU_ITEMS = ['SCAN', 'MESH', 'VOICE', 'SYNC', 'FEED', 'CORE'];
 
 const iconButtonClass =
-  'flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-cyan-400/25 bg-white/[0.02] text-cyan-200/80 transition hover:border-cyan-300/70 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-300';
+  'flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-cyan-400/25 bg-white/[0.02] text-cyan-200/80 transition hover:border-cyan-300/70 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-300';
 
 const AvatarLab = () => {
   const { t } = useTranslation();
   const [photoUrl, setPhotoUrl] = useState(null);
   const [text, setText] = useState('');
-  const [liveMode, setLiveMode] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const sourceVersion = useRef(0);
   const fileInputRef = useRef(null);
 
-  const { supported, voices, voiceURI, setVoiceURI, speaking, level, speak, cancel } =
+  const { supported, failed, voices, voiceURI, setVoiceURI, speaking, level, speak, cancel } =
     useSpeech();
   const { containerRef, canvasHostRef, setVideoSource, clearVideo, faceStatus } =
     useFaceCloud(photoUrl, { speaking, level });
   const camera = useCamera();
+  const { active: liveMode, error: cameraError, stop, videoRef } = camera;
+
+  useEffect(() => () => { sourceVersion.current++; }, []);
 
   useEffect(() => {
     return () => {
@@ -114,58 +119,63 @@ const AvatarLab = () => {
   }, [photoUrl]);
 
   useEffect(() => {
-    if (liveMode && camera.active) {
-      setVideoSource(camera.videoRef.current);
-    }
-  }, [liveMode, camera.active, setVideoSource]);
+    if (liveMode) setVideoSource(videoRef.current);
+    if (cameraError === 'ended') clearVideo();
+  }, [liveMode, cameraError, videoRef, setVideoSource, clearVideo]);
 
-  const swapToStaticSource = (url) => {
-    if (liveMode) {
-      camera.stop();
-      setLiveMode(false);
-    }
-    if (photoUrl) URL.revokeObjectURL(photoUrl);
-    setPhotoUrl(url);
-  };
+  useEffect(() => {
+    if (faceStatus === 'graphics' || (faceStatus === 'error' && liveMode)) stop();
+  }, [faceStatus, liveMode, stop]);
 
-  const handleFile = (event) => {
+  const graphicsUnavailable = faceStatus === 'graphics';
+
+  const handleFile = async (event) => {
     const file = event.target.files?.[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    swapToStaticSource(URL.createObjectURL(file));
+    event.target.value = '';
+    if (!file) return;
+    const request = ++sourceVersion.current;
+    if (!file.type.startsWith('image/')) {
+      setImageError(true);
+      return;
+    }
+    const image = new Image();
+    image.src = URL.createObjectURL(file);
+    try {
+      await image.decode();
+      if (request !== sourceVersion.current) {
+        URL.revokeObjectURL(image.src);
+        return;
+      }
+      stop();
+      setImageError(false);
+      setPhotoUrl(image.src);
+    } catch {
+      URL.revokeObjectURL(image.src);
+      if (request === sourceVersion.current) setImageError(true);
+    }
   };
 
   const handleReset = () => {
-    if (liveMode) {
-      camera.stop();
-      setLiveMode(false);
-    }
+    sourceVersion.current++;
+    stop();
     clearVideo();
-    if (photoUrl) URL.revokeObjectURL(photoUrl);
     setPhotoUrl(null);
-    if (fileInputRef.current) fileInputRef.current.value = '';
+    setImageError(false);
   };
 
   const handleStartLive = async () => {
-    const ok = await camera.start();
-    if (ok) {
-      if (photoUrl) URL.revokeObjectURL(photoUrl);
-      setPhotoUrl(null);
-      setLiveMode(true);
-    }
-  };
-
-  const handleStopLive = () => {
-    camera.stop();
-    setLiveMode(false);
-    clearVideo();
+    sourceVersion.current++;
+    setImageError(false);
+    if (await camera.start()) setPhotoUrl(null);
   };
 
   const handleCapturePhoto = async () => {
+    sourceVersion.current++;
     const url = await camera.capturePhoto();
     if (url) {
-      camera.stop();
-      setLiveMode(false);
-      swapToStaticSource(url);
+      stop();
+      setImageError(false);
+      setPhotoUrl(url);
     }
   };
 
@@ -189,6 +199,12 @@ const AvatarLab = () => {
 
   const hasSource = Boolean(photoUrl) || liveMode;
   const faceFound = faceStatus === 'found';
+  const error = faceStatus === 'graphics' ? t('tools.graphics')
+    : imageError ? t('tools.image')
+    : cameraError ? t('avatarLab.cameraDenied')
+    : failed ? t('tools.voice')
+    : !camera.supported && !photoUrl ? t('tools.noCamera')
+    : null;
   const statusText =
     faceStatus === 'detecting'
       ? t('avatarLab.statusScanning')
@@ -213,8 +229,9 @@ const AvatarLab = () => {
 
       <main
         ref={containerRef}
-        className="relative h-screen overflow-hidden bg-[#0b0518] font-terminal text-cyan-100"
+        className="relative h-dvh min-h-[36rem] overflow-hidden bg-[#0b0518] font-terminal text-cyan-100"
       >
+        <h1 className="sr-only">{t('avatarLab.title')}</h1>
         {/* fundo: brilhos roxos + grade + vinheta */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(88,40,190,0.32)_0%,rgba(20,8,44,0.1)_55%,transparent_75%)]" />
         <div className="pointer-events-none absolute -left-24 top-1/3 h-96 w-96 rounded-full bg-indigo-700/20 blur-[120px]" />
@@ -241,18 +258,9 @@ const AvatarLab = () => {
           <span className="absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-fuchsia-400/80" />
         </div>
 
-        {/* emblema superior esquerdo */}
-        <div className="pointer-events-none absolute left-8 top-8 hidden h-20 w-20 sm:block">
-          <div
-            className="absolute inset-0 rounded-full border border-dashed border-fuchsia-400/50 animate-[spin_16s_linear_infinite]"
-          />
-          <div className="absolute inset-2 rounded-full border border-cyan-400/20" />
-          <div className="absolute inset-0 flex items-center justify-center gap-[3px]">
-            <span className="h-2.5 w-2.5 bg-fuchsia-400/90 shadow-[0_0_6px_rgba(233,53,168,0.9)]" />
-            <span className="mb-2 h-2 w-2 bg-cyan-300/80" />
-            <span className="h-1.5 w-1.5 bg-fuchsia-300/70" />
-          </div>
-        </div>
+        <Link to="/" className="absolute left-6 top-6 z-10 inline-flex min-h-11 items-center gap-2 rounded-md border border-cyan-300/40 bg-[#160a2e] px-3 text-lg text-cyan-100 sm:left-8 sm:top-8">
+          <ArrowLeft size={17} aria-hidden />{t('menu.home')}
+        </Link>
 
         {/* codinome no topo direito */}
         <div className="pointer-events-none absolute right-8 top-8 select-none text-2xl tracking-[0.7em] text-fuchsia-400/90 drop-shadow-[0_0_10px_rgba(233,53,168,0.7)] sm:text-3xl">
@@ -286,24 +294,24 @@ const AvatarLab = () => {
         </div>
 
         {/* status no canto superior esquerdo interno */}
-        <div className="pointer-events-none absolute left-8 top-32 text-xs uppercase tracking-[0.35em] text-cyan-300/70 sm:left-32 sm:top-9">
-          {statusText}
+        <div role="status" className="pointer-events-none absolute left-7 top-20 text-base uppercase tracking-widest text-cyan-200 sm:left-40 sm:top-11">
+          {camera.pending ? t('tools.camera') : statusText}
           <span className="ml-1 inline-block h-3 w-[6px] translate-y-[2px] bg-cyan-300/80 animate-blink" />
         </div>
 
         {/* barras de status inferior esquerdo */}
-        <div className="pointer-events-none absolute bottom-24 left-8 hidden flex-col gap-2 sm:flex">
+        <div className="pointer-events-none absolute bottom-44 lg:bottom-28 left-8 hidden flex-col gap-2 sm:flex">
           <StatBar wide value={faceFound ? 100 : hasSource ? 55 : 8} />
           <StatBar value={speaking ? Math.round(level * 100) : 6} />
           <StatBar wide value={faceFound ? 92 : 15} />
-          <div className="mt-1 text-[10px] tracking-[0.4em] text-fuchsia-300/50">
+          <div className="mt-1 text-[10px] tracking-[0.4em] text-fuchsia-200">
             {CODENAME}.SYS {speaking ? `// ${t('avatarLab.statusSpeaking')}` : ''}
           </div>
         </div>
 
         {/* menu de pontos + orbe a direita */}
-        <div className="pointer-events-none absolute bottom-24 right-8 hidden items-end gap-6 sm:flex">
-          <div className="flex flex-col gap-1.5 text-[10px] tracking-[0.3em] text-cyan-300/50">
+        <div className="pointer-events-none absolute bottom-44 lg:bottom-28 right-8 hidden items-end gap-6 sm:flex">
+          <div className="flex flex-col gap-1.5 text-[10px] tracking-[0.3em] text-cyan-200">
             {MENU_ITEMS.map((item, i) => (
               <div key={item} className="flex items-center gap-2">
                 <span
@@ -323,9 +331,9 @@ const AvatarLab = () => {
         </div>
 
         {/* aviso quando nao ha fonte */}
-        {!hasSource && (
-          <div className="pointer-events-none absolute inset-x-0 top-[68%] flex justify-center px-6 text-center">
-            <p className="max-w-sm text-sm tracking-[0.15em] text-cyan-300/60">
+        {!hasSource && !error && !camera.pending && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-44 sm:bottom-36 lg:bottom-28 flex justify-center px-6 text-center">
+            <p className="max-w-md rounded-md bg-[#0b0518]/85 p-2 text-lg leading-snug text-cyan-100">
               {t('avatarLab.emptyState')}
             </p>
           </div>
@@ -340,36 +348,35 @@ const AvatarLab = () => {
         />
 
         {/* faixa de controles */}
-        <div className="absolute inset-x-0 bottom-4 z-20 flex justify-center px-3 sm:bottom-7">
+        <div className="absolute inset-x-0 bottom-4 z-20 flex flex-col items-center gap-2 px-4 sm:bottom-7">
+          {error && <p role="alert" className="max-w-md rounded-md bg-[#160a2e] px-4 py-2 text-center text-lg leading-tight text-pink-200">{error}</p>}
           <div className="flex w-full max-w-3xl flex-wrap items-center gap-2 rounded-xl border border-fuchsia-500/25 bg-[#160a2e]/85 p-2.5 backdrop-blur-md">
             <input
               ref={fileInputRef}
+              disabled={graphicsUnavailable}
               type="file"
               accept="image/*"
               onChange={handleFile}
               className="hidden"
               id="avatar-lab-file"
             />
-            <label htmlFor="avatar-lab-file" className={cn(iconButtonClass, 'cursor-pointer')} title={t('avatarLab.uploadButton')}>
-              <Upload className="h-4 w-4" />
-            </label>
+            <button disabled={graphicsUnavailable} type="button" className={cn(iconButtonClass, 'w-auto gap-2 px-3 disabled:cursor-not-allowed disabled:opacity-50')} onClick={() => fileInputRef.current?.click()} title={t('avatarLab.uploadButton')}>
+              <Upload className="h-4 w-4" aria-hidden />{t('avatarLab.uploadLabel')}
+            </button>
 
-            {camera.supported && !liveMode && (
-              <button type="button" onClick={handleStartLive} className={iconButtonClass} title={t('avatarLab.cameraButton')}>
-                <Video className="h-4 w-4" />
+            {camera.supported && (
+              <button type="button" disabled={graphicsUnavailable} onClick={liveMode || camera.pending ? handleReset : handleStartLive}
+                className={iconButtonClass}
+                title={t(liveMode || camera.pending ? 'avatarLab.stopCameraButton' : 'avatarLab.cameraButton')}>
+                {liveMode || camera.pending ? <VideoOff size={18} aria-hidden /> : <Video size={18} aria-hidden />}
               </button>
             )}
-            {liveMode && camera.active && (
-              <>
-                <button type="button" onClick={handleCapturePhoto} className={iconButtonClass} title={t('avatarLab.snapshotButton')}>
-                  <Camera className="h-4 w-4" />
-                </button>
-                <button type="button" onClick={handleStopLive} className={iconButtonClass} title={t('avatarLab.stopCameraButton')}>
-                  <VideoOff className="h-4 w-4" />
-                </button>
-              </>
+            {liveMode && (
+              <button type="button" onClick={handleCapturePhoto} className={iconButtonClass} title={t('avatarLab.snapshotButton')}>
+                <Camera className="h-4 w-4" aria-hidden />
+              </button>
             )}
-            {hasSource && (
+            {photoUrl && (
               <button type="button" onClick={handleReset} className={iconButtonClass} title={t('avatarLab.resetButton')}>
                 <RotateCcw className="h-4 w-4" />
               </button>
@@ -380,9 +387,10 @@ const AvatarLab = () => {
                 <select
                   value={voiceURI}
                   onChange={(event) => setVoiceURI(event.target.value)}
-                  className="h-9 max-w-[140px] rounded-md border border-cyan-400/25 bg-black/40 px-2 text-xs text-cyan-100 outline-none focus:border-cyan-300/70"
+                  className="h-11 min-w-0 flex-1 font-sans md:max-w-[140px] md:flex-none rounded-md border border-cyan-400/25 bg-black/40 px-2 text-xs text-cyan-100 outline-none focus:border-cyan-300/70"
                   aria-label={t('avatarLab.voiceLabel')}
                 >
+                  {!voices.length && <option value="">{t('avatarLab.voiceLabel')}</option>}
                   {ptVoices.length > 0 && (
                     <optgroup label="PT">
                       {ptVoices.map((v) => (
@@ -403,35 +411,26 @@ const AvatarLab = () => {
                   )}
                 </select>
 
-                <input
-                  type="text"
-                  value={text}
-                  onChange={(event) => setText(event.target.value)}
-                  onKeyDown={handleTextKeyDown}
-                  placeholder={t('avatarLab.textPlaceholder')}
-                  className="h-9 min-w-[160px] flex-1 rounded-md border border-cyan-400/25 bg-black/40 px-3 text-sm text-cyan-100 outline-none placeholder:text-cyan-300/30 focus:border-cyan-300/70"
-                />
-
-                {speaking ? (
+                <div className="flex w-full items-center gap-2 md:w-auto md:flex-1">
+                  <input
+                    type="text"
+                    value={text}
+                    onChange={(event) => setText(event.target.value)}
+                    onKeyDown={handleTextKeyDown}
+                    aria-label={t('avatarLab.textPlaceholder')}
+                    placeholder={t('avatarLab.textPlaceholder')}
+                    className="h-11 min-w-0 flex-1 rounded-md border border-cyan-400/25 bg-black/40 px-3 font-sans text-base text-cyan-100 outline-none placeholder:text-cyan-100/75 focus:border-cyan-300/70"
+                  />
                   <button
                     type="button"
-                    onClick={cancel}
-                    className={cn(iconButtonClass, 'border-fuchsia-400/50 text-fuchsia-200')}
-                    title={t('avatarLab.stopButton')}
+                    onClick={speaking ? cancel : handleSpeak}
+                    disabled={!speaking && !text.trim()}
+                    className="flex h-11 items-center gap-2 rounded-md bg-fuchsia-800 px-3 text-base uppercase tracking-wider text-white transition hover:brightness-110 disabled:opacity-50"
                   >
-                    <Square className="h-4 w-4" />
+                    {speaking ? <Square size={16} aria-hidden /> : <Mic size={16} aria-hidden />}
+                    {t(speaking ? 'avatarLab.stopButton' : 'avatarLab.speakButton')}
                   </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleSpeak}
-                    disabled={!text.trim()}
-                    className="flex h-9 items-center gap-2 rounded-md bg-gradient-to-r from-fuchsia-600 to-pink-500 px-4 text-xs uppercase tracking-[0.2em] text-white shadow-[0_0_16px_rgba(233,53,168,0.5)] transition hover:brightness-110 disabled:opacity-40"
-                  >
-                    <Mic className="h-4 w-4" />
-                    {t('avatarLab.speakButton')}
-                  </button>
-                )}
+                </div>
               </>
             ) : (
               <p className="px-2 text-xs text-fuchsia-300/70">{t('avatarLab.unsupported')}</p>

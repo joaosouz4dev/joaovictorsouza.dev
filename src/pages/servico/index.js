@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, ArrowUpRight } from 'lucide-react';
 import Seo from '../../components/seo';
 import SiteLayout from '../../components/siteLayout';
@@ -18,39 +17,32 @@ import { cn } from '../../lib/cn';
 import { useLocalizedPath } from '../../utils/useLocalizedPath';
 
 function FaqItem({ item, index }) {
+  const panelId = React.useId();
   const [open, setOpen] = useState(index === 0);
   return (
-    <div className="overflow-hidden rounded-3xl border border-border/60 bg-surface/40 backdrop-blur">
+    <div className="rounded-3xl border border-border/60 bg-surface/40 backdrop-blur">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between gap-4 p-6 text-left"
+        className="flex w-full items-center justify-between gap-4 rounded-3xl p-5 text-left"
         aria-expanded={open}
+        aria-controls={panelId}
       >
         <span className="font-display text-base md:text-lg font-medium tracking-tight">
           {item.question}
         </span>
-        <motion.span
-          animate={{ rotate: open ? 45 : 0 }}
-          transition={{ duration: 0.2 }}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border/80 bg-surface/60 text-foreground"
+        <span
+          className={cn(
+            'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border/80 bg-surface/60 text-foreground motion-safe:transition-transform',
+            open && 'rotate-45',
+          )}
         >
-          <Plus size={16} />
-        </motion.span>
+          <Plus size={16} aria-hidden />
+        </span>
       </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="px-6 pb-6 text-muted-foreground">{item.answer}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div id={panelId} hidden={!open} className="px-5 pb-5 text-muted-foreground">
+        {item.answer}
+      </div>
     </div>
   );
 }
@@ -73,7 +65,7 @@ const Servico = () => {
         <PageHero
           eyebrow="404"
           title={t('servicePage.notFoundTitle')}
-          description={t('servicePage.notFoundDescription')}
+          description={t('catalog.missing')}
         >
           <Button to={path('services')} variant="outline">
             {t('menu.services')}
@@ -97,7 +89,7 @@ const Servico = () => {
       serviceType: service.title,
       provider: { '@type': 'Person', name: 'João Victor Souza', url: 'https://joaovictorsouza.dev/' },
       areaServed: 'BR',
-      url: `https://joaovictorsouza.dev/servicos/${service.slug}`,
+      url: `https://joaovictorsouza.dev${path('service', service.slug)}`,
       description: service.summary,
     },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqEntities },
@@ -121,7 +113,7 @@ const Servico = () => {
       <Section bordered>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <RevealOnScroll>
-            <Card spotlight className="h-full p-8">
+            <Card spotlight className="h-full p-5 sm:p-8">
               <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
                 {t('servicePage.howItWorks')}
               </h2>
@@ -130,7 +122,7 @@ const Servico = () => {
                   <li key={i} className="flex gap-4">
                     <span className={cn(
                       'mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs',
-                      'bg-gradient-accent text-white',
+                      'bg-foreground text-background',
                     )}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -141,7 +133,7 @@ const Servico = () => {
             </Card>
           </RevealOnScroll>
           <RevealOnScroll delay={0.1}>
-            <Card spotlight className="h-full p-8">
+            <Card spotlight className="h-full p-5 sm:p-8">
               <h2 className="font-mono text-eyebrow uppercase text-muted-foreground mb-5">
                 {t('servicePage.deliverables')}
               </h2>

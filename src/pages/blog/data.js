@@ -4682,6 +4682,7 @@ const buildPublishedPosts = (language) =>
     readTime: post.readTime,
     title: post.content[language]?.title || post.content.pt.title,
     excerpt: post.content[language]?.excerpt || post.content.pt.excerpt,
+    categoryId: post.content.pt.category,
     category: post.content[language]?.category || post.content.pt.category,
     keywords: post.keywords[language] || post.keywords.pt,
   }));

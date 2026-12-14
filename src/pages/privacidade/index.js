@@ -12,14 +12,8 @@ const CONTACT_EMAIL = 'web@joaovictorsouza.dev';
 
 // O segmento opcional da URL nomeia o app (/politica-de-privacidade/Nubi).
 // A politica e a mesma para todos os apps; o nome so personaliza o texto.
-const appNameFrom = (param) => {
-  if (!param) return '';
-  try {
-    return decodeURIComponent(param).replace(/[-_]+/g, ' ').trim();
-  } catch {
-    return param;
-  }
-};
+// useParams já entrega o segmento decodificado.
+const appNameFrom = (param = '') => param.replace(/[-_]+/g, ' ').trim();
 
 const Privacidade = () => {
   const { title } = useParams();
@@ -33,7 +27,7 @@ const Privacidade = () => {
       <Seo
         title={`${t('privacy.seoTitle')}${displayTitle}`}
         description={t('privacy.seoDescription')}
-        canonical={`/politica-de-privacidade/${title || ''}`}
+        canonical={`/politica-de-privacidade/${encodeURIComponent(title || '')}`}
         robots="noindex,follow"
       />
 
@@ -46,7 +40,7 @@ const Privacidade = () => {
       <Section bordered>
         <Container size="sm">
           <RevealOnScroll>
-            <article className="prose prose-invert max-w-none">
+            <article className="prose max-w-none text-muted-foreground prose-headings:text-foreground prose-strong:text-foreground prose-a:text-foreground [overflow-wrap:anywhere]">
               <p>
                 {t('privacy.updatedLabel')} <strong>{t('privacy.updatedDate')}</strong>
               </p>

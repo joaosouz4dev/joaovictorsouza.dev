@@ -1,20 +1,14 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import {
-  motion,
-  useTransform,
-  useMotionValue,
-  useSpring,
-  useReducedMotion,
-} from 'framer-motion';
+import ContactChannels from '../../components/sections/ContactChannels';
+import './hero.css';
 import {
   MessageSquare,
   BrainCircuit,
   Network,
   Sparkles,
   ArrowUpRight,
-  Mail,
   MessagesSquare,
   ChevronDown,
 } from 'lucide-react';
@@ -32,7 +26,6 @@ import GlowEffect from '../../components/ui/GlowEffect';
 import NoiseTexture from '../../components/ui/NoiseTexture';
 import { RevealOnScroll, RevealGroup, RevealItem } from '../../components/ui/RevealOnScroll';
 import TiltCard from '../../components/ui/TiltCard';
-import MarqueeRow from '../../components/ui/MarqueeRow';
 import MagneticCursor from '../../components/ui/MagneticCursor';
 import GlitchText from '../../components/ui/GlitchText';
 import PortfolioGrid from '../../components/sections/PortfolioGrid';
@@ -62,139 +55,78 @@ const homeSchema = [
 function Hero() {
   const { t } = useTranslation();
   const path = useLocalizedPath();
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const animateHero = !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const sx = useSpring(mouseX, { stiffness: 60, damping: 18 });
-  const sy = useSpring(mouseY, { stiffness: 60, damping: 18 });
-  const purpleX = useTransform(sx, [-0.5, 0.5], [-30, 30]);
-  const purpleY = useTransform(sy, [-0.5, 0.5], [-30, 30]);
-  const pinkX = useTransform(sx, [-0.5, 0.5], [40, -40]);
-  const pinkY = useTransform(sy, [-0.5, 0.5], [20, -20]);
-  const cyanX = useTransform(sx, [-0.5, 0.5], [-20, 20]);
-  const cyanY = useTransform(sy, [-0.5, 0.5], [40, -40]);
-
-  const handleMove = (e) => {
-    if (!ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    mouseX.set((e.clientX - r.left) / r.width - 0.5);
-    mouseY.set((e.clientY - r.top) / r.height - 0.5);
-  };
-
   return (
-    <section
-      ref={ref}
-      onMouseMove={animateHero ? handleMove : undefined}
-      className="portfolio-hero relative isolate flex items-center overflow-hidden pt-24 pb-9 md:pt-32 md:pb-16 lg:min-h-[100svh]"
-    >
-      {animateHero ? (
-        <>
-          <Spotlight />
-          <NoiseTexture />
-          <motion.div
-            style={{ x: purpleX, y: purpleY }}
-            className="pointer-events-none absolute left-[10%] top-[20%] h-72 w-72 rounded-full bg-primary-500/30 blur-[120px]"
-          />
-          <motion.div
-            style={{ x: pinkX, y: pinkY }}
-            className="pointer-events-none absolute right-[5%] top-[10%] h-96 w-96 rounded-full bg-fuchsia-500/25 blur-[140px]"
-          />
-          <motion.div
-            style={{ x: cyanX, y: cyanY }}
-            className="pointer-events-none absolute bottom-[10%] left-[40%] h-80 w-80 rounded-full bg-cyan-400/20 blur-[120px]"
-          />
-        </>
-      ) : (
-        <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
-      )}
-
+    <section className="portfolio-hero relative isolate flex items-center overflow-hidden pt-24 pb-10 md:pt-28 md:pb-14 lg:pt-32 lg:pb-16">
+      <div aria-hidden className="pointer-events-none absolute inset-0 hero-ambient" />
       <Container size="lg" className="relative">
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-16 items-center">
-          <div className="lg:col-span-7">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.12fr_1fr] lg:gap-16 items-center">
+          <div className="min-w-0">
             <p className="hero-specialty">{t('homeExtra.heroBadge')}</p>
             <h1 className="hero-name">
-              <GlitchText
-                text="João Victor Souza"
-                pixel
-                layerClassName={animateHero ? undefined : 'hidden'}
-                className="block"
-              />
+              <GlitchText text="João Victor" pixel trigger="hover" className="block" />{' '}
+              <span className="hero-signature font-pixel">Souza</span>
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p className="max-w-[52ch] text-base leading-relaxed text-foreground/80 lg:text-lg">
               {t('homeExtra.heroIntro')}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-8">
-              <Button href="https://wa.me/5531998587817" variant="secondary" leftIcon={<MessageSquare size={17} aria-hidden="true" />}
-                className="spectrum-action min-h-12 h-auto px-5 py-3">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 md:mt-8">
+              <Button
+                href="https://wa.me/5531998587817"
+                variant="secondary"
+                leftIcon={<MessageSquare size={17} aria-hidden="true" />}
+                className="spectrum-action min-h-12 h-auto px-5 py-3"
+              >
                 {t('homeExtra.talkWhatsApp')}
               </Button>
-              <Link to={path('services')} className="inline-flex min-h-12 items-center gap-2 text-sm font-medium hover:underline">
+              <Link
+                to={path('services')}
+                className="inline-flex min-h-12 items-center gap-2 text-sm font-medium hover:underline"
+              >
                 {t('menu.services')} <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
+            <a
+              href="#portfolio"
+              className="mt-5 hidden min-h-11 items-center gap-2 rounded-md font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground md:inline-flex lg:mt-8"
+            >
+              <ChevronDown size={16} aria-hidden />
+              {t('homeExtra.explore')}
+            </a>
           </div>
-
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {animateHero && (
-                <motion.div
-                  aria-hidden
-                  animate={{ opacity: [0.4, 0.7, 0.4] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute -inset-6 rounded-[2.5rem] bg-gradient-accent opacity-50 blur-3xl"
+          <div className="portrait-frame relative mx-auto w-full max-w-md md:mr-0 md:max-w-none">
+            <div className="hero-portrait relative overflow-hidden rounded-2xl border border-border/60 lg:rounded-[2rem]">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 z-10 mix-blend-overlay opacity-30"
+                style={{
+                  backgroundImage:
+                    'repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 4px)',
+                }}
+              />
+              <div className="relative aspect-[3/2] overflow-hidden md:aspect-[4/5]">
+                <img
+                  src="/assets/images/new/hero-portrait.webp"
+                  alt="João Victor Souza"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  width="1200"
+                  height="2150"
+                  className="h-full w-full object-cover object-[50%_13%] md:object-[50%_18%]"
                 />
-              )}
-              <div className="hero-portrait relative overflow-hidden rounded-2xl border border-border/60 lg:rounded-[2rem]">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 z-10 mix-blend-overlay opacity-30"
-                  style={{
-                    backgroundImage:
-                      'repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 4px)',
-                  }}
-                />
-                <div className="relative aspect-[3/2] overflow-hidden lg:aspect-[9/16]">
-                  <img
-                    src="/assets/images/new/hero-portrait.webp"
-                    alt="João Victor Souza"
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                    width="1200"
-                    height="2150"
-                    className="h-full w-full object-cover object-[50%_22%] lg:object-center"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <div className="absolute inset-0 ring-1 ring-inset ring-foreground/10" />
-                </div>
-                <div className="hero-caption">
-                  <span>{t('banner.location')}</span>
-                  <span className="flex items-center gap-2"><i aria-hidden="true" />{t('homeExtra.available')}</span>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 ring-1 ring-inset ring-foreground/10" />
+              </div>
+              <div className="hero-caption">
+                <span>{t('banner.location')}</span>
+                <span className="flex items-center gap-2">
+                  <i aria-hidden="true" />
+                  {t('homeExtra.available')}
+                </span>
               </div>
             </div>
           </div>
         </div>
-
-        {animateHero && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.6, duration: 0.6 }}
-            className="absolute bottom-10 left-1/2 -translate-x-1/2"
-          >
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-              className="flex flex-col items-center gap-2 text-muted-foreground"
-            >
-              <span className="font-mono text-eyebrow uppercase">{t('homeExtra.scroll')}</span>
-              <ChevronDown size={16} />
-            </motion.div>
-          </motion.div>
-        )}
       </Container>
     </section>
   );
@@ -232,9 +164,7 @@ function AboutSection() {
         </div>
         <div className="md:col-span-7 flex flex-col justify-center">
           <RevealOnScroll>
-            <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-4">
-              {t('about.title')}
-            </p>
+            <p className="font-mono text-eyebrow uppercase text-muted-foreground mb-4">{t('about.title')}</p>
           </RevealOnScroll>
           <RevealOnScroll delay={0.1}>
             <h2 className="font-display text-h1 font-medium tracking-tight text-balance">
@@ -247,7 +177,10 @@ function AboutSection() {
           </RevealOnScroll>
           <RevealGroup className="mt-10 grid grid-cols-3 gap-2 sm:gap-4" stagger={0.08}>
             {stats.map((s) => (
-              <RevealItem key={s.label} className="rounded-2xl border border-border/60 bg-surface/40 p-2.5 sm:p-5 backdrop-blur">
+              <RevealItem
+                key={s.label}
+                className="rounded-2xl border border-border/60 bg-surface/40 p-2.5 sm:p-5 backdrop-blur"
+              >
                 <div className="font-display text-3xl font-medium tracking-tight">
                   <GradientText>{s.value}</GradientText>
                 </div>
@@ -274,17 +207,20 @@ function SkillsSection() {
       eyebrow={t('skills.title')}
       title={
         <>
-          {t('homeExtra.skillsTitle')}<GradientText>.</GradientText>
+          {t('homeExtra.skillsTitle')}
+          <GradientText>.</GradientText>
         </>
       }
       bordered
     >
-      <RevealGroup className="grid grid-cols-1 gap-5 md:grid-cols-3" stagger={0.1}>
+      <RevealGroup className="grid grid-cols-1 gap-5 lg:grid-cols-3" stagger={0.1}>
         {cards.map(({ Icon, key, accent }) => (
           <RevealItem key={key}>
             <TiltCard>
               <Card spotlight className="h-full p-8">
-                <div className={`mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${accent} text-white shadow-glow`}>
+                <div
+                  className={`mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${accent} text-white shadow-glow`}
+                >
                   <Icon size={20} />
                 </div>
                 <h3 className="font-display text-xl font-medium tracking-tight">
@@ -300,25 +236,38 @@ function SkillsSection() {
   );
 }
 
-// ----------------- Marquee de stacks -----------------
-function StacksMarquee() {
+// ----------------- Tecnologias -----------------
+function Technologies() {
+  const { t } = useTranslation();
   const stacks = [
-    { label: 'TypeScript' },
-    { label: 'React' },
-    { label: 'Next.js' },
-    { label: 'React Native' },
-    { label: 'Node.js' },
-    { label: 'PHP' },
-    { label: 'MongoDB' },
-    { label: 'WhatsApp Cloud API' },
-    { label: 'Meta CAPI' },
-    { label: 'OpenAI' },
-    { label: 'AWS' },
-    { label: 'Webhooks' },
+    'TypeScript',
+    'React',
+    'Next.js',
+    'React Native',
+    'Node.js',
+    'PHP',
+    'MongoDB',
+    'WhatsApp Cloud API',
+    'Meta CAPI',
+    'OpenAI',
+    'AWS',
+    'Webhooks',
   ];
   return (
-    <section className="py-12 md:py-16 border-t border-border/40">
-      <MarqueeRow items={stacks} speed={40} />
+    <section className="py-8 md:py-10 border-t border-border/40">
+      <Container>
+        <h2 className="mb-6 text-center font-display text-xl font-medium">{t('homeExtra.stack')}</h2>
+        <ul className="flex flex-wrap justify-center gap-2">
+          {stacks.map((name) => (
+            <li
+              key={name}
+              className="rounded-lg border border-border bg-surface px-3 py-2 font-mono text-sm text-muted-foreground"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
+      </Container>
     </section>
   );
 }
@@ -371,9 +320,7 @@ function ExperienceSection() {
               </h2>
             </RevealOnScroll>
             <RevealOnScroll delay={0.2}>
-              <p className="mt-6 text-muted-foreground text-balance">
-                {t('experiences.description')}
-              </p>
+              <p className="mt-6 text-muted-foreground text-balance">{t('experiences.description')}</p>
             </RevealOnScroll>
             <RevealOnScroll delay={0.3}>
               <Button
@@ -392,7 +339,7 @@ function ExperienceSection() {
           {timeline.map((it, i) => (
             <RevealOnScroll key={it.year} delay={i * 0.05} preset="up">
               <Card spotlight className="p-6 md:p-8">
-                <div className="flex items-start gap-6">
+                <div className="flex flex-col items-start gap-2 sm:flex-row sm:gap-6">
                   <div className="font-mono text-eyebrow uppercase text-muted-foreground">{it.year}</div>
                   <div className="flex-1">
                     <h3 className="font-display text-xl font-medium tracking-tight">{it.title}</h3>
@@ -415,7 +362,7 @@ function CtaSection() {
   const year = new Date().getFullYear();
   const anos = year - ANO_INICIAL;
   return (
-    <section className="relative isolate overflow-hidden py-24 md:py-32 border-t border-border/40">
+    <section className="relative isolate overflow-hidden py-16 md:py-24 border-t border-border/40">
       <Spotlight fill="rgba(217,70,239,0.25)" />
       <NoiseTexture />
       <Container size="default" className="relative text-center">
@@ -427,7 +374,7 @@ function CtaSection() {
         <RevealOnScroll delay={0.1}>
           <h2 className="mt-6 font-display text-hero font-medium tracking-tight text-balance">
             {t('quates.title').split('?')[0]}
-            <GradientText animate>?</GradientText>
+            <GradientText>?</GradientText>
           </h2>
         </RevealOnScroll>
         <RevealOnScroll delay={0.2}>
@@ -468,11 +415,7 @@ function HomeSeoCards() {
     { key: 'cases', to: path('cases'), icon: <Network size={20} /> },
   ];
   return (
-    <Section
-      eyebrow={t('homeSeo.title')}
-      title={t('homeSeo.description')}
-      bordered
-    >
+    <Section eyebrow={t('homeSeo.title')} title={t('homeSeo.description')} bordered>
       <RevealGroup className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
         {cards.map(({ key, to, icon }) => (
           <RevealItem key={key}>
@@ -484,9 +427,7 @@ function HomeSeoCards() {
                 <h3 className="font-display text-lg font-medium tracking-tight">
                   {t(`homeSeo.cards.${key}.title`)}
                 </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {t(`homeSeo.cards.${key}.description`)}
-                </p>
+                <p className="mt-2 text-sm text-muted-foreground">{t(`homeSeo.cards.${key}.description`)}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-foreground/80">
                   {t(`homeSeo.cards.${key}.cta`)}
                   <ArrowUpRight size={12} />
@@ -503,38 +444,9 @@ function HomeSeoCards() {
 // ----------------- Contato compacto -----------------
 function ContactSection() {
   const { t } = useTranslation();
-  const items = [
-    { icon: Mail, label: 'web@joaovictorsouza.dev', href: 'mailto:web@joaovictorsouza.dev' },
-    { icon: LinkedIn, label: '@joaosouz4dev', href: 'https://www.linkedin.com/in/joaosouz4dev' },
-    { icon: MessagesSquare, label: '+55 31 9 9858-7817', href: 'https://wa.me/5531998587817' },
-  ];
   return (
-    <Section
-      eyebrow={t('menu.contact')}
-      title={t('homeExtra.contactTitle')}
-      align="center"
-      bordered
-    >
-      <RevealGroup className="grid grid-cols-1 gap-5 md:grid-cols-3" stagger={0.08}>
-        {items.map(({ icon: Icon, label, href }) => (
-          <RevealItem key={href}>
-            <a
-              href={href}
-              target={href.startsWith('http') ? '_blank' : undefined}
-              rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              className="block h-full"
-            >
-              <Card spotlight interactive className="h-full p-8 text-center">
-                <Icon size={24} className="mx-auto text-foreground" />
-                <p className="mt-5 font-display text-base font-medium tracking-tight">{label}</p>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                  {t('homeExtra.open')} <ArrowUpRight size={12} />
-                </span>
-              </Card>
-            </a>
-          </RevealItem>
-        ))}
-      </RevealGroup>
+    <Section eyebrow={t('menu.contact')} title={t('homeExtra.contactTitle')} align="center" bordered>
+      <ContactChannels />
     </Section>
   );
 }
@@ -553,7 +465,7 @@ const Home = () => {
       <PortfolioGrid />
       <AboutSection />
       <SkillsSection />
-      <StacksMarquee />
+      <Technologies />
       <ExperienceSection />
       <CtaSection />
       <HomeSeoCards />

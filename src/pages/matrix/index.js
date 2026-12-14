@@ -1,86 +1,100 @@
-import React from "react";
-import { useTranslation } from "react-i18next";
-import * as datGui from "dat.gui";
-import Seo from "../../components/seo";
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ArrowLeft, Pause, Play } from 'lucide-react';
+import Seo from '../../components/seo';
 
 const Matrix = () => {
   const { t } = useTranslation();
-  React.useEffect(() => {
-    const state = {
-      fps: 60,
-      color: "#0f0",
-      charset: "0123456789ABCDEF",
-    };
+  const canvasRef = useRef(null);
+  const [fps, setFps] = useState(60);
+  const [color, setColor] = useState('#00ff00');
+  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [hidden, setHidden] = useState(false);
+  const columns = useRef([]);
 
-    const gui = new datGui.GUI();
-    const fpsCtrl = gui
-      .add(state, "fps")
-      .min(1)
-      .max(120)
-      .step(1);
-    gui.addColor(state, "color");
-    gui.hide();
-
-    const canvas = document.getElementById("canvas");
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) {
-      gui.destroy();
-      return undefined;
-    }
-
-    let intervalId;
-    let w, h, p;
-    const resize = () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      p = Array(Math.ceil(w / 10)).fill(0);
-    };
-
-    window.addEventListener("resize", resize);
-    resize();
-    document.querySelector("body")?.classList.add("matrix");
-    const random = (items) => items[Math.floor(Math.random() * items.length)];
-
-    const draw = () => {
-      ctx.fillStyle = "rgba(0,0,0,.05)";
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = state.color;
-
-      for (let i = 0; i < p.length; i++) {
-        const v = p[i];
-        ctx.fillText(random(state.charset), i * 10, v);
-        p[i] = v >= h || v >= 10000 * Math.random() ? 0 : v + 10;
+  useEffect(() => {
+    const toggle = (event) => {
+      if (event.key === 'h' && !event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        setHidden((current) => !current);
       }
+      if (event.key === 'Escape') setHidden(false);
     };
-
-    intervalId = window.setInterval(draw, 1000 / state.fps);
-    fpsCtrl.onFinishChange((fps) => {
-      if (intervalId) {
-        window.clearInterval(intervalId);
-      }
-      intervalId = window.setInterval(draw, 1000 / fps);
-    });
-
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const stopMotion = () => { if (preference.matches) setPaused(true); };
+    window.addEventListener('keydown', toggle);
+    preference.addEventListener('change', stopMotion);
     return () => {
-      document.querySelector("body")?.classList.remove("matrix");
-      window.removeEventListener("resize", resize);
-      if (intervalId) {
-        window.clearInterval(intervalId);
-      }
-      gui.destroy();
+      window.removeEventListener('keydown', toggle);
+      preference.removeEventListener('change', stopMotion);
     };
   }, []);
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+
+    const draw = () => {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = color;
+      columns.current.forEach((y, i) => {
+        ctx.fillText('0123456789ABCDEF'[Math.floor(Math.random() * 16)], i * 10, y);
+        columns.current[i] = y >= canvas.height || y >= 10000 * Math.random() ? 0 : y + 10;
+      });
+    };
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      columns.current = Array.from({ length: Math.ceil(canvas.width / 10) }, () => Math.random() * canvas.height);
+      for (let i = 0; i < 24; i++) draw();
+    };
+    if (!columns.current.length) resize();
+    // Recolor the existing trails without moving them while paused.
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = 'source-over';
+
+    let timer;
+    const sync = () => {
+      window.clearInterval(timer);
+      if (!paused && !document.hidden) timer = window.setInterval(draw, 1000 / fps);
+    };
+    sync();
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [color, fps, paused]);
+
   return (
-    <>
-      <Seo
-        title={t('seo.matrixTitle')}
-        description={t('seo.matrixDescription')}
-        canonical="/matrix"
-        robots="noindex,follow"
-      />
-      <canvas id="canvas"></canvas>
-    </>
+    <main className="fixed inset-0 bg-black font-mono text-sm text-green-100">
+      <Seo title={t('seo.matrixTitle')} description={t('seo.matrixDescription')} canonical="/matrix" robots="noindex,follow" />
+      <h1 className="sr-only">Matrix</h1>
+      <canvas id="canvas" ref={canvasRef} aria-hidden="true" className="absolute inset-0" onClick={() => setHidden(false)} />
+      {!hidden && (
+        <div className="relative mx-auto mt-4 flex w-fit max-w-[96vw] flex-wrap items-center justify-center gap-3 rounded-xl border border-green-300/40 bg-black/95 px-3 py-1">
+          <Link className="flex min-h-11 items-center gap-2" to="/"><ArrowLeft size={16} aria-hidden />{t('menu.home')}</Link>
+          <button className="flex min-h-11 items-center gap-2 text-green-300" onClick={() => setPaused(!paused)}>
+            {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
+            {t(paused ? 'tools.play' : 'tools.pause')}
+          </button>
+          <label className="flex min-h-11 items-center gap-2">
+            <input className="h-8 w-28 accent-green-300" type="range" min="1" max="120" value={fps} onChange={(e) => setFps(Number(e.target.value))} />
+            <span className="w-[7ch] text-right">{fps} FPS</span>
+          </label>
+          <input type="color" aria-label={t('tools.color')} className="h-10 w-10 cursor-pointer" value={color} onChange={(e) => setColor(e.target.value)} />
+        </div>
+      )}
+    </main>
   );
 };
 

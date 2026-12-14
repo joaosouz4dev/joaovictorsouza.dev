@@ -5,7 +5,7 @@ export function GradientText({ as: Tag = 'span', className, children, animate = 
   return (
     <Tag
       className={cn(
-        'bg-gradient-accent bg-clip-text text-transparent',
+        'text-gradient',
         animate && 'bg-[length:200%_200%] animate-gradient-shift',
         className,
       )}

@@ -1,6 +1,140 @@
 @import 'tailwindcss';
 
 @config '../../tailwind.config.js';
+@source not '../../docs';
+
+@theme {
+  --animate-aurora: aurora 16s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-gradient-shift: gradient-shift 8s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-fade-up: fade-up 0.6s ease-out forwards;
+  --animate-blink: blink 1s steps(2) infinite;
+  --animate-glitch-1: glitch-1 3.2s infinite linear alternate-reverse;
+  --animate-glitch-2: glitch-2 2.6s infinite linear alternate-reverse;
+  --animate-scanlines: scanlines 0.4s steps(2) infinite;
+
+  @keyframes aurora {
+    0%, 100% {
+      transform: translate3d(0,0,0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0,-12%,0) rotate(8deg);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fade-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes blink {
+    0%, 49% {
+      opacity: 1;
+    }
+    50%, 100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes glitch-1 {
+    0%, 100% {
+      clip-path: inset(0 0 0 0);
+      transform: translate(0);
+    }
+    20% {
+      clip-path: inset(20% 0 60% 0);
+      transform: translate(-2px, 1px);
+    }
+    40% {
+      clip-path: inset(45% 0 30% 0);
+      transform: translate(2px, -1px);
+    }
+    60% {
+      clip-path: inset(70% 0 5% 0);
+      transform: translate(-1px, 1px);
+    }
+    80% {
+      clip-path: inset(10% 0 80% 0);
+      transform: translate(1px, -2px);
+    }
+  }
+
+  @keyframes glitch-2 {
+    0%, 100% {
+      clip-path: inset(0 0 0 0);
+      transform: translate(0);
+    }
+    15% {
+      clip-path: inset(60% 0 25% 0);
+      transform: translate(2px, -1px);
+    }
+    35% {
+      clip-path: inset(15% 0 65% 0);
+      transform: translate(-2px, 1px);
+    }
+    55% {
+      clip-path: inset(80% 0 5% 0);
+      transform: translate(1px, 2px);
+    }
+    75% {
+      clip-path: inset(30% 0 50% 0);
+      transform: translate(-1px, -2px);
+    }
+  }
+
+  @keyframes scanlines {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 0 8px;
+    }
+  }
+}
 
 @layer base {
   :root {
@@ -10,7 +144,10 @@
     --elevated: 0 0% 100%;
     --border: 240 6% 90%;
     --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
+    --muted-foreground: 245 7% 34%;
+    --focus: #5931c8;
+    --ink-gradient: linear-gradient(115deg, #5627b3, #902090 56%, #005969);
+    color-scheme: light;
     --accent: 271 91% 65%;
     --accent-foreground: 0 0% 100%;
   }
@@ -22,7 +159,10 @@
     --elevated: 240 5% 10%;
     --border: 240 5% 14%;
     --muted: 240 4% 16%;
-    --muted-foreground: 240 5% 65%;
+    --muted-foreground: 246 8% 74%;
+    --focus: #c0a5ff;
+    --ink-gradient: linear-gradient(115deg, #bfabff, #f7a5f0 56%, #71e5fa);
+    color-scheme: dark;
     --accent: 271 91% 65%;
     --accent-foreground: 0 0% 100%;
   }
@@ -39,6 +179,10 @@
 
   body {
     overflow-x: clip;
+  }
+
+  html:has(.site-header) {
+    scroll-padding-top: calc(5.5rem + env(safe-area-inset-top));
   }
 
   html.lenis,
@@ -69,13 +213,20 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-primary-400 ring-offset-2 ring-offset-background rounded-sm;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 
-  /* Hide legacy classes that may still appear during transition */
-  .dark-vertion,
-  .white-vertion {
-    /* no-op: handled by .dark class */
+  #main-content:focus {
+    outline: none;
+  }
+
+  dialog[data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  dialog[data-lenis-prevent]::backdrop {
+    background: rgb(8 5 18 / 0.72);
   }
 }
 
@@ -89,7 +240,16 @@
   }
 
   .text-gradient {
-    @apply bg-gradient-accent bg-clip-text text-transparent;
+    background-image: var(--ink-gradient);
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .text-gradient {
+      background: none;
+      color: CanvasText;
+    }
   }
 
   .surface-card {
