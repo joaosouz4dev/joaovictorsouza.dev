@@ -306,6 +306,15 @@
   .portfolio-hero .hero-name { font-size: clamp(1.5rem, 3.5vw, 2rem); }
 }
 
+.brand-logo {
+  display: block;
+  background: center / contain no-repeat url('/assets/images/jvs-light-200.webp');
+}
+
+.dark .brand-logo {
+  background-image: url('/assets/images/jvs-dark-200.webp');
+}
+
 .hero-ambient {
   background:
     radial-gradient(ellipse at 8% 2%, rgb(143 72 227 / 0.18), transparent 55%),

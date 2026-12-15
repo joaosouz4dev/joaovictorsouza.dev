@@ -6,8 +6,19 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const buildDir = path.join(rootDir, 'build');
 const html = await readFile(path.join(buildDir, 'index.html'), 'utf8');
 
-if (!/<h1\b[^>]*>\s*João Victor Souza\s*<\/h1>/i.test(html) || !/href="https:\/\/wa\.me\/\d+">[^<]+<\/a>/.test(html)) {
+const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]*>/g, '').trim();
+if (heading !== 'João Victor Souza' || !/href="https:\/\/wa\.me\/\d+">[^<]+<\/a>/.test(html)) {
   throw new Error('A home precisa apresentar o nome e um link de WhatsApp antes de carregar o JavaScript.');
+}
+
+const portrait = html.match(/<img\b[^>]*hero-portrait\.webp[^>]*>/)?.[0];
+const candidates = portrait?.match(/srcset="([^"]+)"/)?.[1].split(',') ?? [];
+if (!portrait?.includes('fetchpriority="high"') || !portrait.includes('sizes=') || candidates.length < 2) {
+  throw new Error('A foto da home precisa estar no HTML inicial com alta prioridade e tamanhos responsivos.');
+}
+for (const candidate of candidates) {
+  const [url] = candidate.trim().split(/\s+/);
+  await stat(path.join(buildDir, url));
 }
 
 if (html.includes('UA-137534207-1') || html.includes('googletagmanager.com/gtag')) {

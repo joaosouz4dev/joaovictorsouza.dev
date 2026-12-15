@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import ContactChannels from '../../components/sections/ContactChannels';
 import './hero.css';
+import { portrait } from './portrait';
 import {
   MessageSquare,
   BrainCircuit,
@@ -105,13 +106,11 @@ function Hero() {
               />
               <div className="relative aspect-[3/2] overflow-hidden md:aspect-[4/5]">
                 <img
-                  src="/assets/images/new/hero-portrait.webp"
+                  {...portrait}
                   alt="João Victor Souza"
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
-                  width="1200"
-                  height="2150"
                   className="h-full w-full object-cover object-[50%_13%] md:object-[50%_18%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />

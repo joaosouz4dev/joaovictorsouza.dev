@@ -18,6 +18,7 @@ import { getPostContent } from '../src/pages/blog/content.js';
 import { getCases } from '../src/pages/cases/data.js';
 import { getProjects } from '../src/pages/projetos/data.js';
 import { getServices } from '../src/pages/servicos/data.js';
+import { portrait } from '../src/pages/home/portrait.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -552,15 +553,28 @@ pages.push({
   title: translatePt.seo.homeTitle,
   description: translatePt.seo.homeDescription,
   body: `
-    <main class="hero-ambient px-5 pt-24 pb-9 md:px-8 md:pt-32">
-      <div class="mx-auto max-w-7xl">
-      <p class="hero-specialty">${escapeHtml(translatePt.homeExtra.heroBadge)}</p>
-      <h1 class="hero-name">João Victor Souza</h1>
-      <p class="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">${escapeHtml(translatePt.homeExtra.heroIntro)}</p>
-      <nav class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <a class="spectrum-action inline-flex min-h-12 items-center rounded-full px-5 py-3 text-sm font-medium" href="https://wa.me/5531998587817">${escapeHtml(translatePt.homeExtra.talkWhatsApp)}</a>
-        <a class="inline-flex min-h-12 items-center text-sm font-medium" href="${localizedPath('services', 'pt')}">${escapeHtml(translatePt.menu.services)}</a>
-      </nav>
+    <main class="portfolio-hero hero-ambient pt-24 pb-10 md:pt-28 md:pb-14 lg:pt-32 lg:pb-16">
+      <div class="container-px mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 md:grid-cols-[1.12fr_1fr] lg:gap-16">
+        <div class="min-w-0">
+          <p class="hero-specialty">${escapeHtml(translatePt.homeExtra.heroBadge)}</p>
+          <h1 class="hero-name"><span class="block font-pixel">João Victor</span> <span class="hero-signature font-pixel">Souza</span></h1>
+          <p class="max-w-[52ch] text-base leading-relaxed text-foreground/80 lg:text-lg">${escapeHtml(translatePt.homeExtra.heroIntro)}</p>
+          <nav class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 md:mt-8">
+            <a class="spectrum-action inline-flex min-h-12 items-center rounded-full px-5 py-3 text-sm font-medium" href="https://wa.me/5531998587817">${escapeHtml(translatePt.homeExtra.talkWhatsApp)}</a>
+            <a class="inline-flex min-h-12 items-center text-sm font-medium" href="${localizedPath('services', 'pt')}">${escapeHtml(translatePt.menu.services)}</a>
+          </nav>
+          <!-- Reserva o espaço da âncora até o React montar o portfólio. -->
+          <div aria-hidden="true" class="mt-5 hidden min-h-11 md:block lg:mt-8"></div>
+        </div>
+        <div class="portrait-frame relative mx-auto w-full max-w-md md:mr-0 md:max-w-none">
+          <div class="hero-portrait relative overflow-hidden rounded-2xl border border-border/60 lg:rounded-[2rem]">
+            <div class="aspect-[3/2] overflow-hidden md:aspect-[4/5]">
+              <img src="${portrait.src}" srcset="${portrait.srcSet}" sizes="${portrait.sizes}"
+                width="${portrait.width}" height="${portrait.height}" fetchpriority="high" alt="João Victor Souza"
+                class="h-full w-full object-cover object-[50%_13%] md:object-[50%_18%]" />
+            </div>
+          </div>
+        </div>
       </div>
     </main>`,
 }, {
