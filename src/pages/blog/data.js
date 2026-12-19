@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'jit-que-deixa-a-consulta-curta-lenta-custo-superestimado-compilacao-por-execucao-e-quando-desligar',
+    date: '2026-12-19',
+    readTime: '12 min',
+    keywords: {
+      pt: 'jit, just-in-time, compilação jit, llvm, llvmjit, jit_above_cost, jit_inline_above_cost, jit_optimize_above_cost, jit_provider, pg_jit_available, inlining, otimização, emission, generation, deforming, tuple deforming, expressões compiladas, custo estimado, custo superestimado, modelo de custo, planejador, explain analyze, seção jit, functions, tabela particionada, poda de partição, partition pruning, append, prepared statement, plano genérico, compilação por execução, parallel query, workers paralelos, pg_stat_statements, jit_functions, jit_generation_time, jit_inlining_time, jit_optimization_time, jit_emission_time, auto_explain, set local, alter role, pgbouncer, upgrade postgres 11, pg_upgrade, consulta lenta, latência p95, cpu alta, oltp, node-postgres, node.js, postgres 16, postgres 17, postgres, banco de dados',
+      en: 'jit, just-in-time, jit compilation, llvm, llvmjit, jit_above_cost, jit_inline_above_cost, jit_optimize_above_cost, jit_provider, pg_jit_available, inlining, optimization, emission, generation, deforming, tuple deforming, compiled expressions, estimated cost, overestimated cost, cost model, planner, explain analyze, jit section, functions, partitioned table, partition pruning, append, prepared statement, generic plan, compilation per execution, parallel query, parallel workers, pg_stat_statements, jit_functions, jit_generation_time, jit_inlining_time, jit_optimization_time, jit_emission_time, auto_explain, set local, alter role, pgbouncer, postgres 11 upgrade, pg_upgrade, slow query, p95 latency, high cpu, oltp, node-postgres, node.js, postgres 16, postgres 17, postgres, database',
+      es: 'jit, just-in-time, compilación jit, llvm, llvmjit, jit_above_cost, jit_inline_above_cost, jit_optimize_above_cost, jit_provider, pg_jit_available, inlining, optimización, emission, generation, deforming, tuple deforming, expresiones compiladas, costo estimado, costo sobreestimado, modelo de costos, planificador, explain analyze, sección jit, functions, tabla particionada, poda de particiones, partition pruning, append, prepared statement, plan genérico, compilación por ejecución, parallel query, workers paralelos, pg_stat_statements, jit_functions, jit_generation_time, jit_inlining_time, jit_optimization_time, jit_emission_time, auto_explain, set local, alter role, pgbouncer, upgrade postgres 11, pg_upgrade, consulta lenta, latencia p95, cpu alta, oltp, node-postgres, node.js, postgres 16, postgres 17, postgres, base de datos',
+    },
+    content: {
+      pt: {
+        title: 'JIT que deixa a consulta curta lenta: custo superestimado, compilação por execução e quando desligar',
+        excerpt:
+          'Depois do upgrade do Postgres 11 para o 16, a listagem de conversas dos maiores clientes foi de 18 ms para 250 ms com o mesmo plano: 14 ms executando e 242 ms compilando 214 funções com LLVM, a cada chamada. Como o JIT decide entrar pelo custo estimado e não pelo tempo, por que partições multiplicam as funções, por que prepared statement não reaproveita o código, como medir com e sem JIT e onde desligar sem perder o ganho nos relatórios.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'JIT that makes the short query slow: overestimated cost, compilation on every execution and when to turn it off',
+        excerpt:
+          'After upgrading Postgres from 11 to 16, the conversation list of the largest customers went from 18 ms to 250 ms with the same plan: 14 ms executing and 242 ms compiling 214 functions with LLVM, on every call. How JIT decides to step in by estimated cost rather than time, why partitions multiply the functions, why a prepared statement does not reuse the code, how to measure with and without JIT and where to turn it off without losing the gain on reports.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'JIT que vuelve lenta la consulta corta: costo sobreestimado, compilación por ejecución y cuándo desactivarlo',
+        excerpt:
+          'Después del upgrade de Postgres 11 a 16, el listado de conversaciones de los clientes más grandes pasó de 18 ms a 250 ms con el mismo plan: 14 ms ejecutando y 242 ms compilando 214 funciones con LLVM, en cada llamada. Cómo el JIT decide entrar por el costo estimado y no por el tiempo, por qué las particiones multiplican las funciones, por qué el prepared statement no reutiliza el código, cómo medir con y sin JIT y dónde desactivarlo sin perder la ganancia en los reportes.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'subtransacoes-que-travam-a-replica-savepoint-em-laco-cache-de-64-e-a-consulta-que-fica-lenta-sob-carga',
     date: '2026-12-03',
     readTime: '13 min',
@@ -4656,19 +4686,16 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'JIT que deixa a consulta curta lenta: custo superestimado, compilação por execução e quando desligar',
     'HOT update que para de acontecer: fillfactor, coluna indexada e o índice que incha a cada UPDATE',
     'Replicação síncrona que trava o commit: synchronous_commit, réplica fora do ar e a escrita que espera para sempre',
     'Parallel query que deixa tudo mais lento: workers disputados, max_parallel_workers e a consulta que perde para si mesma',
   ],
   en: [
-    'JIT that makes the short query slow: overestimated cost, compilation on every execution and when to turn it off',
     'HOT updates that stop happening: fillfactor, the indexed column and the index that bloats on every UPDATE',
     'Synchronous replication that blocks the commit: synchronous_commit, the replica that went down and the write that waits forever',
     'Parallel query that makes everything slower: contended workers, max_parallel_workers and the query that loses to itself',
   ],
   es: [
-    'JIT que vuelve lenta la consulta corta: costo sobreestimado, compilación por ejecución y cuándo desactivarlo',
     'HOT update que deja de ocurrir: fillfactor, columna indexada y el índice que se hincha con cada UPDATE',
     'Replicación síncrona que traba el commit: synchronous_commit, réplica caída y la escritura que espera para siempre',
     'Parallel query que lo vuelve todo más lento: workers disputados, max_parallel_workers y la consulta que pierde contra sí misma',
