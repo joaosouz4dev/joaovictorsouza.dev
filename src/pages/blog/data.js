@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update',
+    date: '2026-12-20',
+    readTime: '12 min',
+    keywords: {
+      pt: 'hot update, heap-only tuple, update hot, fillfactor, cadeia hot, poda de página, page pruning, n_tup_hot_upd, n_tup_upd, n_tup_newpage_upd, pg_stat_user_tables, coluna indexada, índice novo, inchaço de índice, índice inchado, inchaço de tabela, tuplas mortas, amplificação de escrita, wal, volume de wal, atraso de réplica, autovacuum, vacuum, reindex concurrently, pg_repack, vacuum full, transação longa, idle in transaction, horizonte de limpeza, xmin, include, índice parcial, índice de expressão, brin, postgres 16, pg_index, pg_get_indexdef, idx_scan, node-postgres, node.js, postgres, banco de dados',
+      en: 'hot update, heap-only tuple, hot updates, fillfactor, hot chain, page pruning, n_tup_hot_upd, n_tup_upd, n_tup_newpage_upd, pg_stat_user_tables, indexed column, new index, index bloat, bloated index, table bloat, dead tuples, write amplification, wal, wal volume, replica lag, autovacuum, vacuum, reindex concurrently, pg_repack, vacuum full, long transaction, idle in transaction, cleanup horizon, xmin, include, partial index, expression index, brin, postgres 16, pg_index, pg_get_indexdef, idx_scan, node-postgres, node.js, postgres, database',
+      es: 'hot update, heap-only tuple, update hot, fillfactor, cadena hot, poda de página, page pruning, n_tup_hot_upd, n_tup_upd, n_tup_newpage_upd, pg_stat_user_tables, columna indexada, índice nuevo, hinchazón de índice, índice hinchado, hinchazón de tabla, tuplas muertas, amplificación de escritura, wal, volumen de wal, atraso de réplica, autovacuum, vacuum, reindex concurrently, pg_repack, vacuum full, transacción larga, idle in transaction, horizonte de limpieza, xmin, include, índice parcial, índice de expresión, brin, postgres 16, pg_index, pg_get_indexdef, idx_scan, node-postgres, node.js, postgres, base de datos',
+    },
+    content: {
+      pt: {
+        title: 'HOT update que para de acontecer: fillfactor, coluna indexada e o índice que incha a cada UPDATE',
+        excerpt:
+          'Um índice novo na data da última mensagem melhorou o painel e, em três semanas, a tabela de conversas foi de 3,1 para 5,9 GB, os índices de 2,6 para 8,4 GB, o WAL de 41 para 126 GB por dia e a réplica passou a atrasar 7 segundos: o percentual de UPDATEs HOT caiu de 93% para 0,6%. O que o Postgres exige para reaproveitar a página sem tocar nos índices, como achar a coluna que derrubou o atalho, o papel do fillfactor e da transação longa, e como corrigir sem perder a consulta que motivou o índice.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'HOT updates that stop happening: fillfactor, the indexed column and the index that bloats on every UPDATE',
+        excerpt:
+          'A new index on the last message date improved the panel and, within three weeks, the conversations table went from 3.1 to 5.9 GB, the indexes from 2.6 to 8.4 GB, the WAL from 41 to 126 GB per day and the replica started lagging 7 seconds: the percentage of HOT UPDATEs fell from 93% to 0.6%. What Postgres requires to reuse the page without touching the indexes, how to find the column that took the shortcut down, the role of fillfactor and the long transaction, and how to fix it without losing the query that motivated the index.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'HOT update que deja de ocurrir: fillfactor, columna indexada y el índice que se hincha con cada UPDATE',
+        excerpt:
+          'Un índice nuevo en la fecha del último mensaje mejoró el panel y, en tres semanas, la tabla de conversaciones pasó de 3,1 a 5,9 GB, los índices de 2,6 a 8,4 GB, el WAL de 41 a 126 GB por día y la réplica empezó a atrasarse 7 segundos: el porcentaje de UPDATE HOT cayó de 93% a 0,6%. Qué exige Postgres para reutilizar la página sin tocar los índices, cómo encontrar la columna que derribó el atajo, el papel del fillfactor y de la transacción larga, y cómo corregirlo sin perder la consulta que motivó el índice.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'jit-que-deixa-a-consulta-curta-lenta-custo-superestimado-compilacao-por-execucao-e-quando-desligar',
     date: '2026-12-19',
     readTime: '12 min',
@@ -4686,17 +4716,14 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'HOT update que para de acontecer: fillfactor, coluna indexada e o índice que incha a cada UPDATE',
     'Replicação síncrona que trava o commit: synchronous_commit, réplica fora do ar e a escrita que espera para sempre',
     'Parallel query que deixa tudo mais lento: workers disputados, max_parallel_workers e a consulta que perde para si mesma',
   ],
   en: [
-    'HOT updates that stop happening: fillfactor, the indexed column and the index that bloats on every UPDATE',
     'Synchronous replication that blocks the commit: synchronous_commit, the replica that went down and the write that waits forever',
     'Parallel query that makes everything slower: contended workers, max_parallel_workers and the query that loses to itself',
   ],
   es: [
-    'HOT update que deja de ocurrir: fillfactor, columna indexada y el índice que se hincha con cada UPDATE',
     'Replicación síncrona que traba el commit: synchronous_commit, réplica caída y la escritura que espera para siempre',
     'Parallel query que lo vuelve todo más lento: workers disputados, max_parallel_workers y la consulta que pierde contra sí misma',
   ],
