@@ -169,6 +169,8 @@ import wraparoundTransacao from './wraparound-de-transacao-que-para-a-escrita-ag
 import subtransacoesReplica from './subtransacoes-que-travam-a-replica-savepoint-em-laco-cache-de-64-e-a-consulta-que-fica-lenta-sob-carga.js';
 import jitConsultaCurta from './jit-que-deixa-a-consulta-curta-lenta-custo-superestimado-compilacao-por-execucao-e-quando-desligar.js';
 
+import hotUpdate from './hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update.js';
+
 const postContentBySlug = {
   'jit-que-deixa-a-consulta-curta-lenta-custo-superestimado-compilacao-por-execucao-e-quando-desligar':
     jitConsultaCurta,
