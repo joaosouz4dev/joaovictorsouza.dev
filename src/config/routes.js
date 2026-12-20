@@ -21,6 +21,7 @@ export const ROUTE_SEGMENTS = {
   blog: { pt: 'blog', en: 'blog', es: 'blog' },
   projects: { pt: 'projetos', en: 'projects', es: 'proyectos' },
   contact: { pt: 'contato', en: 'contact', es: 'contacto' },
+  links: { pt: 'links', en: 'links', es: 'enlaces' },
   whatsapp: { pt: 'whatsapp', en: 'whatsapp', es: 'whatsapp' },
   wpp: { pt: 'wpp', en: 'wpp', es: 'wpp' },
   matrix: { pt: 'matrix', en: 'matrix', es: 'matrix' },
