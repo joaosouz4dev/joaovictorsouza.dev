@@ -12,6 +12,8 @@ import TiltCard from '../../components/ui/TiltCard';
 import { RevealGroup, RevealItem, RevealOnScroll } from '../../components/ui/RevealOnScroll';
 import GradientText from '../../components/ui/GradientText';
 import Spotlight from '../../components/ui/Spotlight';
+import SocialButtons from '../../components/sections/SocialButtons';
+import { brandSchemas } from '../../config/site';
 import { useLocalizedPath } from '../../utils/useLocalizedPath';
 
 const blocks = (t) => [
@@ -45,15 +47,7 @@ const Sobre = () => {
   const { t } = useTranslation();
   const path = useLocalizedPath();
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'João Victor Souza',
-    url: 'https://joaovictorsouza.dev/sobre',
-    sameAs: ['https://github.com/joaosouz4dev', 'https://www.linkedin.com/in/joaosouz4dev/'],
-    jobTitle: 'Especialista em WhatsApp Cloud API, Meta CAPI e Chatbots com IA',
-    knowsAbout: ['WhatsApp Cloud API', 'Meta Pixel', 'Conversions API', 'Chatbots com IA'],
-  };
+  const schema = brandSchemas('pt', 'https://joaovictorsouza.dev/sobre');
 
   return (
     <SiteLayout>
@@ -126,6 +120,12 @@ const Sobre = () => {
             <Button to={path('contact')} size="lg" rightIcon={<ArrowUpRight size={18} />} className="mt-10">
               {t('aboutPage.ctaButton')}
             </Button>
+          </RevealOnScroll>
+          <RevealOnScroll delay={0.3}>
+            <p className="mt-12 font-mono text-eyebrow uppercase text-muted-foreground">
+              {t('aboutPage.socialTitle')}
+            </p>
+            <SocialButtons className="mt-4 justify-center" />
           </RevealOnScroll>
         </Container>
       </section>

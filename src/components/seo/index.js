@@ -156,7 +156,7 @@ const Seo = ({
     const schemaPayload = schema || {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: title || 'Joao Victor Souza',
+      name: title || 'JVS Software',
       description: description || locale.description,
       url: absoluteUrl,
       inLanguage: locale.html,
@@ -183,11 +183,11 @@ const Seo = ({
     });
     upsertMeta('meta[property="og:site_name"]', {
       property: 'og:site_name',
-      content: 'Joao Victor Souza',
+      content: 'JVS Software',
     });
     upsertMeta('meta[property="og:title"]', {
       property: 'og:title',
-      content: title || 'Joao Victor Souza',
+      content: title || 'JVS Software',
     });
     upsertMeta('meta[property="og:description"]', {
       property: 'og:description',
@@ -212,7 +212,7 @@ const Seo = ({
     });
     upsertMeta('meta[name="twitter:title"]', {
       name: 'twitter:title',
-      content: title || 'Joao Victor Souza',
+      content: title || 'JVS Software',
     });
     upsertMeta('meta[name="twitter:description"]', {
       name: 'twitter:description',

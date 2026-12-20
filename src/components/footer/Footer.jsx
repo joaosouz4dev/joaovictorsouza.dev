@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowUpRight } from 'lucide-react';
-import { GitHub, LinkedIn, Instagram } from '../ui/SocialIcons';
+import { GitHub, LinkedIn, Instagram, Facebook, YouTube } from '../ui/SocialIcons';
 import Container from '../ui/Container';
 import BrandLogo from '../ui/BrandLogo';
 import GradientText from '../ui/GradientText';
@@ -10,12 +10,14 @@ import GlowEffect from '../ui/GlowEffect';
 import LanguageSwitcher from '../ui/LanguageSwitcher';
 import { getLatestPosts } from '../../pages/blog/latest.js';
 import { useLocalizedPath } from '../../utils/useLocalizedPath';
+import { SOCIAL_LINKS, WHATSAPP_URL } from '../../config/site';
 
-const SOCIAL = [
-  { href: 'https://github.com/joaosouz4dev', icon: GitHub, key: 'layout.social.github' },
-  { href: 'https://www.linkedin.com/in/joaosouz4dev/', icon: LinkedIn, key: 'layout.social.linkedin' },
-  { href: 'https://www.instagram.com/joaosouz4dev', icon: Instagram, key: 'layout.social.instagram' },
-];
+const SOCIAL_ICONS = { instagram: Instagram, facebook: Facebook, youtube: YouTube, linkedin: LinkedIn, github: GitHub };
+const SOCIAL = SOCIAL_LINKS.map(({ key, href }) => ({
+  href,
+  icon: SOCIAL_ICONS[key],
+  key: `layout.social.${key}`,
+}));
 
 const Footer = () => {
   const { t, i18n } = useTranslation();
@@ -27,7 +29,7 @@ const Footer = () => {
       <Container size="lg" className="relative py-10 md:py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
-            <Link to="/" className="inline-flex items-center" aria-label="João Victor Souza">
+            <Link to="/" className="inline-flex items-center" aria-label="JVS Software - João Victor Souza">
               <BrandLogo className="h-12 w-24 shrink-0" />
             </Link>
             <p className="mt-6 max-w-md text-muted-foreground text-balance">
@@ -98,7 +100,7 @@ const Footer = () => {
                 web@joaovictorsouza.dev
               </a>
               <a
-                href="https://wa.me/5531998587817"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block text-foreground/80 hover:text-foreground transition-colors"
@@ -126,7 +128,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-border/40 pt-8 text-xs text-muted-foreground md:flex-row md:items-center">
-          <p>© 2015 – {new Date().getFullYear()} João Victor Souza</p>
+          <p>© {new Date().getFullYear()} JVS Software · João Victor Souza</p>
           <p className="flex flex-wrap items-center gap-3">
             <Link to="/" className="hover:text-foreground transition-colors">{t('menu.home')}</Link>
             <span className="text-foreground/20">/</span>
@@ -135,6 +137,8 @@ const Footer = () => {
             <Link to={path('blog')} className="hover:text-foreground transition-colors">{t('menu.blog')}</Link>
             <span className="text-foreground/20">/</span>
             <Link to={path('projects')} className="hover:text-foreground transition-colors">{t('menu.projects')}</Link>
+            <span className="text-foreground/20">/</span>
+            <Link to={path('links')} className="hover:text-foreground transition-colors">{t('menu.links')}</Link>
           </p>
         </div>
       </Container>

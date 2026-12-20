@@ -19,6 +19,7 @@ import { getCases } from '../src/pages/cases/data.js';
 import { getProjects } from '../src/pages/projetos/data.js';
 import { getServices } from '../src/pages/servicos/data.js';
 import { portrait } from '../src/pages/home/portrait.js';
+import { SOCIAL_LINKS, WHATSAPP_URL, brandSchemas } from '../src/config/site.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -399,6 +400,60 @@ const renderCasesPage = (language) => {
   };
 };
 
+const socialNames = {
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  youtube: 'YouTube',
+  linkedin: 'LinkedIn',
+  github: 'GitHub',
+};
+
+const renderLinksPage = (language) => {
+  const t = translations[language];
+  const page = t.linksPage;
+  const linkClass =
+    'flex min-h-16 items-center rounded-2xl border border-border/80 bg-surface/50 px-5 py-4 font-medium tracking-tight';
+  const internalLinks = [
+    ['services', page.services],
+    ['cases', page.cases],
+    ['blog', page.blog],
+    ['projects', page.projects],
+  ];
+
+  return {
+    path: localizedPath('links', language),
+    language,
+    alternates: alternatePathsFor('links'),
+    title: page.seoTitle,
+    description: page.seoDescription,
+    schema: brandSchemas(language),
+    body: `
+      <div class="relative isolate min-h-svh bg-background text-foreground">
+        <main class="mx-auto flex w-full max-w-md flex-col gap-3 px-5 pb-12 pt-16 sm:pt-20">
+          <header class="mb-5 text-center">
+            <p class="font-mono text-eyebrow uppercase text-muted-foreground">${escapeHtml(page.eyebrow)}</p>
+            <h1 class="mt-3 font-display text-4xl font-medium tracking-tight">JVS Software</h1>
+            <p class="mt-4 text-base leading-relaxed text-foreground/80">${escapeHtml(page.bio)}</p>
+            <p class="mt-3 text-sm text-muted-foreground">${escapeHtml(page.founder)}</p>
+          </header>
+          <a class="spectrum-action ${linkClass}" href="${escapeHtml(WHATSAPP_URL)}" rel="noopener noreferrer">${escapeHtml(page.whatsapp)}</a>
+          ${internalLinks
+            .map(
+              ([routeKey, label]) =>
+                `<a class="${linkClass}" href="${escapeHtml(localizedPath(routeKey, language))}">${escapeHtml(label)}</a>`,
+            )
+            .join('\n          ')}
+          <h2 class="mt-5 font-mono text-eyebrow uppercase text-muted-foreground">${escapeHtml(page.socialTitle)}</h2>
+          ${SOCIAL_LINKS.map(
+            ({ key, href }) =>
+              `<a class="${linkClass}" href="${escapeHtml(href)}" rel="noopener noreferrer">${escapeHtml(socialNames[key])}</a>`,
+          ).join('\n          ')}
+        </main>
+      </div>
+`,
+  };
+};
+
 const writePage = async (baseHtml, page) => {
   const html = updateHead(baseHtml, page).replace(
     /<div id="root"><noscript>[^<]*<\/noscript><\/div>/,
@@ -430,6 +485,7 @@ const staticSitemapEntries = [
   { routeKey: 'blog', changefreq: 'weekly', priority: '0.8' },
   { routeKey: 'projects', changefreq: 'monthly', priority: '0.7' },
   { routeKey: 'contact', changefreq: 'monthly', priority: '0.8' },
+  { routeKey: 'links', changefreq: 'monthly', priority: '0.6' },
   { routeKey: 'wpp', changefreq: 'monthly', priority: '0.7' },
   { routeKey: 'piano', changefreq: 'monthly', priority: '0.7' },
 ];
@@ -540,6 +596,7 @@ const pages = SUPPORTED_LANGUAGES.flatMap((language) => [
   renderBlogPage(language),
   renderServicesPage(language),
   renderCasesPage(language),
+  renderLinksPage(language),
   ...getPublishedPosts(language).map((post) => renderBlogPost(post, language)),
 ]).filter((page) => {
   if (seenPaths.has(page.path)) return false;
@@ -552,6 +609,7 @@ pages.push({
   language: 'pt',
   title: translatePt.seo.homeTitle,
   description: translatePt.seo.homeDescription,
+  schema: brandSchemas('pt'),
   body: `
     <main class="portfolio-hero hero-ambient pt-24 pb-10 md:pt-28 md:pb-14 lg:pt-32 lg:pb-16">
       <div class="container-px mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 md:grid-cols-[1.12fr_1fr] lg:gap-16">

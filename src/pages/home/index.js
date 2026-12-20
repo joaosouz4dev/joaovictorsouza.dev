@@ -13,7 +13,8 @@ import {
   MessagesSquare,
   ChevronDown,
 } from 'lucide-react';
-import { LinkedIn } from '../../components/ui/SocialIcons';
+import SocialButtons from '../../components/sections/SocialButtons';
+import { brandSchemas, WHATSAPP_URL } from '../../config/site';
 import SiteLayout from '../../components/siteLayout';
 import Seo from '../../components/seo';
 import Container from '../../components/ui/Container';
@@ -35,19 +36,12 @@ import { useLocalizedPath } from '../../utils/useLocalizedPath';
 const ANO_INICIAL = 2015;
 
 const homeSchema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'João Victor Souza',
-    url: 'https://joaovictorsouza.dev/',
-    sameAs: ['https://www.linkedin.com/in/joaosouz4dev', 'https://github.com/joaosouz4dev'],
-    jobTitle: 'Especialista em WhatsApp Cloud API, Meta CAPI e Chatbots com IA',
-    knowsAbout: ['WhatsApp Cloud API', 'Meta Pixel', 'Conversions API', 'Chatbots com IA'],
-  },
+  ...brandSchemas('pt', 'https://joaovictorsouza.dev/'),
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'João Victor Souza',
+    name: 'JVS Software',
+    alternateName: 'João Victor Souza',
     url: 'https://joaovictorsouza.dev/',
   },
 ];
@@ -72,7 +66,7 @@ function Hero() {
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 md:mt-8">
               <Button
-                href="https://wa.me/5531998587817"
+                href={WHATSAPP_URL}
                 variant="secondary"
                 leftIcon={<MessageSquare size={17} aria-hidden="true" />}
                 className="spectrum-action min-h-12 h-auto px-5 py-3"
@@ -322,15 +316,7 @@ function ExperienceSection() {
               <p className="mt-6 text-muted-foreground text-balance">{t('experiences.description')}</p>
             </RevealOnScroll>
             <RevealOnScroll delay={0.3}>
-              <Button
-                href="https://www.linkedin.com/in/joaosouz4dev"
-                variant="outline"
-                size="md"
-                leftIcon={<LinkedIn size={16} />}
-                className="mt-8"
-              >
-                LinkedIn
-              </Button>
+              <SocialButtons size="sm" className="mt-8" />
             </RevealOnScroll>
           </div>
         </div>
@@ -385,7 +371,7 @@ function CtaSection() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <MagneticCursor>
               <Button
-                href="https://wa.me/5531998587817"
+                href={WHATSAPP_URL}
                 size="lg"
                 leftIcon={<MessagesSquare size={18} />}
                 rightIcon={<ArrowUpRight size={18} />}

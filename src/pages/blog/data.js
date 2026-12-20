@@ -4747,21 +4747,21 @@ const publishedPostDefinitions = [
 const upcomingPostsByLanguage = {
   pt: [
     'Parallel query que deixa tudo mais lento: workers disputados, max_parallel_workers e a consulta que perde para si mesma',
-    'Lock de linha que vira fila: SELECT FOR UPDATE, SKIP LOCKED e a tabela de jobs que serializa o worker inteiro',
-    'Sequência com buraco que assusta o financeiro: rollback, cache de sequence e quando numeração contínua exige outra solução',
-    'Conexão ociosa em transação que segura tudo: idle_in_transaction_session_timeout, ORM esquecido e o vacuum que não limpa',
+    'Planilha que virou sistema: quando o Excel da empresa passa do ponto, o que migrar primeiro e como não parar a operação',
+    'Atendimento por WhatsApp com IA: o que perguntar antes de contratar, o que o bot deve passar para um humano e como medir se vale a pena',
+    'Extensão de navegador do zero: Manifest V3, service worker que dorme e o estado que some entre uma aba e outra',
   ],
   en: [
     'Parallel query that makes everything slower: contended workers, max_parallel_workers and the query that loses to itself',
-    'Row lock that becomes a queue: SELECT FOR UPDATE, SKIP LOCKED and the jobs table that serializes the whole worker',
-    'Sequence with gaps that scares finance: rollback, sequence cache and when gapless numbering needs another solution',
-    'Idle in transaction connection that holds everything: idle_in_transaction_session_timeout, a forgotten ORM and the vacuum that cannot clean',
+    'The spreadsheet that became a system: when the company Excel file outgrows itself, what to migrate first and how to keep operations running',
+    'WhatsApp support with AI: what to ask before hiring, what the bot should hand to a human and how to measure whether it pays off',
+    'Building a browser extension from scratch: Manifest V3, the service worker that goes to sleep and the state that vanishes between tabs',
   ],
   es: [
     'Parallel query que lo vuelve todo más lento: workers disputados, max_parallel_workers y la consulta que pierde contra sí misma',
-    'Lock de fila que se vuelve cola: SELECT FOR UPDATE, SKIP LOCKED y la tabla de jobs que serializa a todo el worker',
-    'Secuencia con huecos que asusta a finanzas: rollback, caché de sequence y cuándo la numeración continua exige otra solución',
-    'Conexión ociosa en transacción que retiene todo: idle_in_transaction_session_timeout, un ORM olvidado y el vacuum que no limpia',
+    'La hoja de cálculo que se volvió sistema: cuándo el Excel de la empresa se queda corto, qué migrar primero y cómo no frenar la operación',
+    'Atención por WhatsApp con IA: qué preguntar antes de contratar, qué debe pasar el bot a una persona y cómo medir si vale la pena',
+    'Extensión de navegador desde cero: Manifest V3, el service worker que se duerme y el estado que desaparece entre pestañas',
   ],
 };
 

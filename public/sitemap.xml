@@ -171,6 +171,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://joaovictorsouza.dev/links</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://joaovictorsouza.dev/links" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://joaovictorsouza.dev/links" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://joaovictorsouza.dev/enlaces" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joaovictorsouza.dev/links" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://joaovictorsouza.dev/enlaces</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://joaovictorsouza.dev/links" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://joaovictorsouza.dev/links" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://joaovictorsouza.dev/enlaces" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joaovictorsouza.dev/links" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://joaovictorsouza.dev/wpp</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://joaovictorsouza.dev/wpp" />
     <xhtml:link rel="alternate" hreflang="en" href="https://joaovictorsouza.dev/wpp" />

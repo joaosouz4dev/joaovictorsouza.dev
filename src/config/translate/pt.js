@@ -16,11 +16,12 @@ const pt = {
     experiences: 'Experiências',
     portfolio: 'Portfólio',
     contact: 'Contatos',
+    links: 'Links',
   },
   layout: {
     footer: {
       description:
-        'Especialista em WhatsApp Cloud API, Meta CAPI e chatbots com IA para escalar vendas, atendimento e integrações.',
+        'Software sob medida para empresas. Sites, apps, automações e integrações com IA, com João Victor Souza como fundador e desenvolvedor.',
       cta: 'Falar sobre o projeto',
       quickNav: 'Navegação rápida',
       mainGuide: 'Guia técnico principal',
@@ -32,7 +33,9 @@ const pt = {
     social: {
       github: 'Abrir GitHub de João Victor Souza',
       linkedin: 'Abrir LinkedIn de João Victor Souza',
-      instagram: 'Abrir Instagram de João Victor Souza',
+      instagram: 'Abrir Instagram da JVS Software',
+      facebook: 'Abrir Facebook da JVS Software',
+      youtube: 'Abrir YouTube de João Victor Souza',
     },
   },
   banner: {
@@ -43,7 +46,7 @@ const pt = {
   about: {
     title: 'Sobre Mim',
     description:
-      'Sou um desenvolvedor web e estou sempre procurando resolver problemas, fazer melhorias no que já existe e criar algo novo que tenha um impacto social positivo. Busco novos conhecimentos a cada dia e adoro desafios! Geralmente utilizo:',
+      'Sou fundador da JVS Software e continuo programando. A JVS faz software sob medida para empresas: sites, apps, automações e integrações com IA, com atenção especial a WhatsApp, Meta e sistemas que precisam conversar entre si.',
   },
   skills: {
     title: 'O que eu sei ?',
@@ -134,12 +137,12 @@ const pt = {
     },
   },
   aboutPage: {
-    seoTitle: 'Sobre | João Victor Souza',
+    seoTitle: 'Sobre a JVS Software e João Victor Souza',
     seoDescription:
-      'Desenvolvedor especializado em integrações WhatsApp, Meta CAPI, chatbots com IA e arquitetura backend.',
-    heroTitle: 'Engenharia de integrações para operação e crescimento',
+      'A JVS Software faz software sob medida para empresas. João Victor Souza, fundador e desenvolvedor, atua com sites, apps, automações e integrações com IA.',
+    heroTitle: 'JVS Software: software sob medida para a sua empresa',
     heroDescription:
-      'Sou desenvolvedor focado em backend e integrações, com experiência em WhatsApp Cloud API, Meta CAPI, automação de processos e chatbots com IA aplicada.',
+      'Sou João Victor Souza, fundador da JVS Software e desenvolvedor. A JVS entrega sites, apps, automações e integrações com IA, com experiência em backend, WhatsApp Cloud API e Meta CAPI.',
     specialtiesTitle: 'Especialidades',
     specialties: [
       'WhatsApp Business Platform / Cloud API',
@@ -172,6 +175,23 @@ const pt = {
     ctaDescription:
       'Se você já tem desafio claro ou quer mapear oportunidades, posso ajudar com um diagnóstico objetivo.',
     ctaButton: 'Falar sobre o projeto',
+    socialTitle: 'Acompanhe a JVS Software nas redes',
+  },
+  linksPage: {
+    bio: 'Software sob medida para empresas. Sites, apps, automações e integrações com IA.',
+    seoTitle: 'Links | JVS Software',
+    seoDescription: 'Software sob medida para empresas. Sites, apps, automações e integrações com IA. Fale no WhatsApp, veja serviços, cases e as redes da JVS Software.',
+    eyebrow: 'Cartão de visita digital',
+    founder: 'Fundador: João Victor Souza',
+    whatsapp: 'Falar no WhatsApp',
+    whatsappHint: 'Resposta direta, sem formulário',
+    services: 'Serviços',
+    cases: 'Cases',
+    blog: 'Blog',
+    projects: 'Projetos',
+    socialTitle: 'Redes',
+    siteLabel: 'Ver o site completo',
+    navTitle: 'Conheça o trabalho',
   },
   servicesPage: {
     seoTitle: 'Serviços de Integração WhatsApp, Meta e IA | João Victor Souza',
@@ -340,9 +360,10 @@ const pt = {
     explore: 'Ver portfólio',
     results: 'Projetos exibidos',
     stack: 'Tecnologias',
-    heroIntro: 'Integro WhatsApp, anúncios da Meta e chatbots com IA para equipes de vendas e atendimento.',
+    heroIntro:
+      'Sou João Victor Souza, fundador da JVS Software. Desenvolvo sites, apps, automações e integrações com IA sob medida para empresas.',
     talkWhatsApp: 'Falar no WhatsApp',
-    heroBadge: 'Builder · WhatsApp API · IA',
+    heroBadge: 'JVS Software · Software sob medida',
     heroProfessionSuffix:
       'Engenharia de integrações WhatsApp Cloud API, Meta CAPI e chatbots com IA.',
     available: 'Disponível',
@@ -457,9 +478,9 @@ const pt = {
     },
   },
   seo: {
-    homeTitle: 'Especialista em WhatsApp Cloud API, Meta CAPI e IA | João Victor Souza',
+    homeTitle: 'JVS Software | Software sob medida, automações e IA para empresas',
     homeDescription:
-      'Desenvolvedor especialista em integração WhatsApp Cloud API, Meta Pixel/CAPI, chatbots com IA e automações para atendimento e vendas.',
+      'Software sob medida para empresas: sites, apps, automações e integrações com IA. JVS Software, fundada por João Victor Souza, desenvolvedor.',
     whatsappToolTitle: 'Gerador de link WhatsApp | João Victor Souza',
     whatsappToolDescription: 'Ferramenta utilitária para iniciar conversa no WhatsApp.',
     whatsappRedirectTitle: 'Redirecionando para WhatsApp | João Victor Souza',
