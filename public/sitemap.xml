@@ -1541,6 +1541,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://joaovictorsouza.dev/blog/replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://joaovictorsouza.dev/blog/replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://joaovictorsouza.dev/blog/replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://joaovictorsouza.dev/blog/replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joaovictorsouza.dev/blog/replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://joaovictorsouza.dev/blog/hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://joaovictorsouza.dev/blog/hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update" />
     <xhtml:link rel="alternate" hreflang="en" href="https://joaovictorsouza.dev/blog/hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update" />

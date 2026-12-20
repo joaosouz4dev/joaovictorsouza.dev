@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre',
+    date: '2026-12-20',
+    readTime: '12 min',
+    keywords: {
+      pt: 'replicação síncrona, synchronous_commit, synchronous_standby_names, réplica síncrona, commit travado, SyncRep, pg_stat_replication, sync_state, flush_lag, remote_apply, remote_write, quorum commit, ANY 1, failover, durabilidade, disponibilidade, Postgres, PostgreSQL',
+      en: 'synchronous replication, synchronous_commit, synchronous_standby_names, synchronous replica, stuck commit, SyncRep, pg_stat_replication, sync_state, flush_lag, remote_apply, remote_write, quorum commit, ANY 1, failover, durability, availability, Postgres, PostgreSQL',
+      es: 'replicación síncrona, synchronous_commit, synchronous_standby_names, réplica síncrona, commit trabado, SyncRep, pg_stat_replication, sync_state, flush_lag, remote_apply, remote_write, quorum commit, ANY 1, failover, durabilidad, disponibilidad, Postgres, PostgreSQL',
+    },
+    content: {
+      pt: {
+        title: 'Replicação síncrona que trava o commit: synchronous_commit, réplica fora do ar e a escrita que espera para sempre',
+        excerpt:
+          'A réplica síncrona reiniciou para um patch e, por 11 minutos, toda escrita do primário ficou parada na espera SyncRep, com CPU a 9% e nenhum erro no log. Como ler o synchronous_commit, diagnosticar pela pg_stat_replication, trocar para quórum com ANY 1 e rebaixar a durabilidade só do que é descartável.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'Synchronous replication that blocks the commit: synchronous_commit, the replica that went down and the write that waits forever',
+        excerpt:
+          'The synchronous replica restarted for a patch and, for 11 minutes, every write on the primary sat in the SyncRep wait, with CPU at 9% and no errors in the log. How to read synchronous_commit, diagnose with pg_stat_replication, switch to quorum with ANY 1 and lower durability only for what is disposable.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'Replicación síncrona que traba el commit: synchronous_commit, réplica caída y la escritura que espera para siempre',
+        excerpt:
+          'La réplica síncrona se reinició por un parche y, durante 11 minutos, toda escritura del primario quedó detenida en la espera SyncRep, con CPU al 9% y sin errores en el log. Cómo leer synchronous_commit, diagnosticar con pg_stat_replication, pasar a quórum con ANY 1 y rebajar la durabilidad solo de lo descartable.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update',
     date: '2026-12-20',
     readTime: '12 min',
@@ -4716,16 +4746,22 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Replicação síncrona que trava o commit: synchronous_commit, réplica fora do ar e a escrita que espera para sempre',
     'Parallel query que deixa tudo mais lento: workers disputados, max_parallel_workers e a consulta que perde para si mesma',
+    'Lock de linha que vira fila: SELECT FOR UPDATE, SKIP LOCKED e a tabela de jobs que serializa o worker inteiro',
+    'Sequência com buraco que assusta o financeiro: rollback, cache de sequence e quando numeração contínua exige outra solução',
+    'Conexão ociosa em transação que segura tudo: idle_in_transaction_session_timeout, ORM esquecido e o vacuum que não limpa',
   ],
   en: [
-    'Synchronous replication that blocks the commit: synchronous_commit, the replica that went down and the write that waits forever',
     'Parallel query that makes everything slower: contended workers, max_parallel_workers and the query that loses to itself',
+    'Row lock that becomes a queue: SELECT FOR UPDATE, SKIP LOCKED and the jobs table that serializes the whole worker',
+    'Sequence with gaps that scares finance: rollback, sequence cache and when gapless numbering needs another solution',
+    'Idle in transaction connection that holds everything: idle_in_transaction_session_timeout, a forgotten ORM and the vacuum that cannot clean',
   ],
   es: [
-    'Replicación síncrona que traba el commit: synchronous_commit, réplica caída y la escritura que espera para siempre',
     'Parallel query que lo vuelve todo más lento: workers disputados, max_parallel_workers y la consulta que pierde contra sí misma',
+    'Lock de fila que se vuelve cola: SELECT FOR UPDATE, SKIP LOCKED y la tabla de jobs que serializa a todo el worker',
+    'Secuencia con huecos que asusta a finanzas: rollback, caché de sequence y cuándo la numeración continua exige otra solución',
+    'Conexión ociosa en transacción que retiene todo: idle_in_transaction_session_timeout, un ORM olvidado y el vacuum que no limpia',
   ],
 };
 

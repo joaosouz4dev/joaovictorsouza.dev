@@ -170,8 +170,13 @@ import subtransacoesReplica from './subtransacoes-que-travam-a-replica-savepoint
 import jitConsultaCurta from './jit-que-deixa-a-consulta-curta-lenta-custo-superestimado-compilacao-por-execucao-e-quando-desligar.js';
 
 import hotUpdate from './hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update.js';
+import replicacaoSincrona from './replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre.js';
 
 const postContentBySlug = {
+  'replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre':
+    replicacaoSincrona,
+  'hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update':
+    hotUpdate,
   'jit-que-deixa-a-consulta-curta-lenta-custo-superestimado-compilacao-por-execucao-e-quando-desligar':
     jitConsultaCurta,
   'subtransacoes-que-travam-a-replica-savepoint-em-laco-cache-de-64-e-a-consulta-que-fica-lenta-sob-carga':
