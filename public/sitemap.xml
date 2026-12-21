@@ -141,6 +141,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://joaovictorsouza.dev/produtos</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://joaovictorsouza.dev/produtos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://joaovictorsouza.dev/products" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://joaovictorsouza.dev/productos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joaovictorsouza.dev/produtos" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://joaovictorsouza.dev/products</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://joaovictorsouza.dev/produtos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://joaovictorsouza.dev/products" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://joaovictorsouza.dev/productos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joaovictorsouza.dev/produtos" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://joaovictorsouza.dev/productos</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://joaovictorsouza.dev/produtos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://joaovictorsouza.dev/products" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://joaovictorsouza.dev/productos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joaovictorsouza.dev/produtos" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://joaovictorsouza.dev/contato</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://joaovictorsouza.dev/contato" />
     <xhtml:link rel="alternate" hreflang="en" href="https://joaovictorsouza.dev/contact" />

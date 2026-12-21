@@ -17,6 +17,7 @@ const es = {
     portfolio: 'Portafolio',
     contact: 'Contactos',
     links: 'Enlaces',
+    products: 'Productos',
   },
   layout: {
     footer: {
@@ -189,6 +190,7 @@ const es = {
     cases: 'Casos',
     blog: 'Blog',
     projects: 'Proyectos',
+    products: 'Productos',
     socialTitle: 'Redes',
     siteLabel: 'Ver el sitio completo',
     navTitle: 'Conoce el trabajo',
@@ -275,6 +277,20 @@ const es = {
     faqTitle: 'Preguntas frecuentes',
     repoLabel: 'Repositorio del artículo',
     relatedLinksTitle: 'Links internos recomendados',
+  },
+  productsPage: {
+    schemaName: 'Productos de JVS Software',
+    seoTitle: 'Productos | JVS Software',
+    seoDescription:
+      'Herramientas y apps propias de JVS Software: CamFX, Lifelog, Mornio y Lume Piano. Pequeños productos hechos por quien también desarrolla software a medida.',
+    heroTitle: 'Productos propios de JVS Software',
+    heroDescription:
+      'Herramientas y apps pequeñas que construimos para resolver problemas del día a día. Abiertas, directas y hechas con el mismo cuidado que los proyectos para clientes.',
+    highlightsLabel: 'Destacados',
+    ctaTitle: '¿Necesitas algo a medida?',
+    ctaDescription:
+      'Si ninguno de estos resuelve tu caso, JVS Software desarrolla sitios, apps, automatizaciones e integraciones con IA para tu empresa.',
+    ctaButton: 'Hablar por WhatsApp',
   },
   projectsPage: {
     schemaName: 'Proyectos técnicos',

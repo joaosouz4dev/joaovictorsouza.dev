@@ -17,9 +17,10 @@ import {
 import { getPostContent } from '../src/pages/blog/content.js';
 import { getCases } from '../src/pages/cases/data.js';
 import { getProjects } from '../src/pages/projetos/data.js';
+import { getProducts } from '../src/pages/produtos/data.js';
 import { getServices } from '../src/pages/servicos/data.js';
 import { portrait } from '../src/pages/home/portrait.js';
-import { SOCIAL_LINKS, WHATSAPP_URL, brandSchemas } from '../src/config/site.js';
+import { SITE_URL, SOCIAL_LINKS, WHATSAPP_URL, brandSchemas } from '../src/config/site.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -400,6 +401,61 @@ const renderCasesPage = (language) => {
   };
 };
 
+const renderProductsPage = (language) => {
+  const t = translations[language];
+  const page = t.productsPage;
+  const products = getProducts(language);
+
+  return {
+    path: localizedPath('products', language),
+    language,
+    alternates: alternatePathsFor('products'),
+    title: page.seoTitle,
+    description: page.seoDescription,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: page.schemaName,
+      url: `${SITE_URL}${localizedPath('products', language)}`,
+    },
+    body: renderShell({
+      eyebrow: t.menu.products,
+      title: page.heroTitle,
+      description: page.heroDescription,
+      content: `
+          <section class="border-y border-border/60 py-14 md:py-20">
+            <div class="mx-auto grid w-full max-w-6xl grid-cols-1 gap-5 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+              ${products
+                .map(
+                  (product) => `
+              <article class="rounded-[2rem] border border-border/70 bg-card/80 p-6 shadow-card md:p-8">
+                <p class="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">${escapeHtml(product.kind)}</p>
+                <h2 class="font-display text-2xl font-medium tracking-tight">${escapeHtml(product.name)}</h2>
+                <p class="mt-3">${escapeHtml(product.tagline)}</p>
+                <p class="mt-4 text-sm text-muted-foreground">${escapeHtml(product.audience)}</p>
+                <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-muted-foreground">${product.highlights
+                  .map((item) => `<li>${escapeHtml(item)}</li>`)
+                  .join('')}</ul>
+                <a class="mt-6 inline-flex font-mono text-xs uppercase tracking-[0.16em] text-foreground" href="${escapeHtml(product.href)}"${product.external ? ' rel="noopener noreferrer"' : ''}>
+                  ${escapeHtml(product.cta)}
+                </a>
+              </article>`,
+                )
+                .join('')}
+            </div>
+          </section>
+          <section class="py-14 md:py-20">
+            <div class="mx-auto w-full max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+              <h2 class="font-display text-2xl font-medium tracking-tight md:text-3xl">${escapeHtml(page.ctaTitle)}</h2>
+              <p class="mt-3 text-muted-foreground">${escapeHtml(page.ctaDescription)}</p>
+              <a class="spectrum-action mt-6 inline-flex min-h-14 items-center rounded-full px-8 py-3 font-medium" href="${escapeHtml(WHATSAPP_URL)}" rel="noopener noreferrer">${escapeHtml(page.ctaButton)}</a>
+            </div>
+          </section>
+      `,
+    }),
+  };
+};
+
 const socialNames = {
   instagram: 'Instagram',
   facebook: 'Facebook',
@@ -417,6 +473,7 @@ const renderLinksPage = (language) => {
     ['services', page.services],
     ['cases', page.cases],
     ['blog', page.blog],
+    ['products', page.products],
     ['projects', page.projects],
   ];
 
@@ -484,6 +541,7 @@ const staticSitemapEntries = [
   { routeKey: 'cases', changefreq: 'weekly', priority: '0.8' },
   { routeKey: 'blog', changefreq: 'weekly', priority: '0.8' },
   { routeKey: 'projects', changefreq: 'monthly', priority: '0.7' },
+  { routeKey: 'products', changefreq: 'monthly', priority: '0.7' },
   { routeKey: 'contact', changefreq: 'monthly', priority: '0.8' },
   { routeKey: 'links', changefreq: 'monthly', priority: '0.6' },
   { routeKey: 'wpp', changefreq: 'monthly', priority: '0.7' },
@@ -596,6 +654,7 @@ const pages = SUPPORTED_LANGUAGES.flatMap((language) => [
   renderBlogPage(language),
   renderServicesPage(language),
   renderCasesPage(language),
+  renderProductsPage(language),
   renderLinksPage(language),
   ...getPublishedPosts(language).map((post) => renderBlogPost(post, language)),
 ]).filter((page) => {
