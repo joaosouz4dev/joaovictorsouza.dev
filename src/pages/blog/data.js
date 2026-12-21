@@ -4746,19 +4746,16 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Parallel query que deixa tudo mais lento: workers disputados, max_parallel_workers e a consulta que perde para si mesma',
     'Planilha que virou sistema: quando o Excel da empresa passa do ponto, o que migrar primeiro e como não parar a operação',
     'Atendimento por WhatsApp com IA: o que perguntar antes de contratar, o que o bot deve passar para um humano e como medir se vale a pena',
     'Extensão de navegador do zero: Manifest V3, service worker que dorme e o estado que some entre uma aba e outra',
   ],
   en: [
-    'Parallel query that makes everything slower: contended workers, max_parallel_workers and the query that loses to itself',
     'The spreadsheet that became a system: when the company Excel file outgrows itself, what to migrate first and how to keep operations running',
     'WhatsApp support with AI: what to ask before hiring, what the bot should hand to a human and how to measure whether it pays off',
     'Building a browser extension from scratch: Manifest V3, the service worker that goes to sleep and the state that vanishes between tabs',
   ],
   es: [
-    'Parallel query que lo vuelve todo más lento: workers disputados, max_parallel_workers y la consulta que pierde contra sí misma',
     'La hoja de cálculo que se volvió sistema: cuándo el Excel de la empresa se queda corto, qué migrar primero y cómo no frenar la operación',
     'Atención por WhatsApp con IA: qué preguntar antes de contratar, qué debe pasar el bot a una persona y cómo medir si vale la pena',
     'Extensión de navegador desde cero: Manifest V3, el service worker que se duerme y el estado que desaparece entre pestañas',
