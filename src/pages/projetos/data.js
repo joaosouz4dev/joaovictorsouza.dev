@@ -255,28 +255,6 @@ const projectDefinitions = [
     },
   },
   {
-    slug: 'mico-leao-dublado-api',
-    stack: ['Next.js 14', 'TypeScript', 'MongoDB', 'Stremio Addon'],
-    repository: 'https://github.com/joaosouz4dev/MicoLeaoDubladoAPIV2',
-    content: {
-      pt: {
-        title: 'Mico Leão Dublado API V2',
-        summary:
-          'Sucessor independente de uma API de catálogo dublado para Stremio, reescrita em Next.js com suporte a Debrid, scrape de tracker e deploy serverless. Resolve uma issue do projeto original aberta desde 2022.',
-      },
-      en: {
-        title: 'Mico Leão Dublado API V2',
-        summary:
-          'An independent successor to a dubbed-catalog API for Stremio, rewritten in Next.js with Debrid support, native tracker scraping and serverless deployment. It closes an upstream issue open since 2022.',
-      },
-      es: {
-        title: 'Mico Leão Dublado API V2',
-        summary:
-          'Sucesor independiente de una API de catálogo doblado para Stremio, reescrita en Next.js con soporte Debrid, scrape de tracker y deploy serverless. Resuelve una issue del proyecto original abierta desde 2022.',
-      },
-    },
-  },
-  {
     slug: 'agent-orchestrator-mini',
     stack: ['JavaScript', 'AI Agents', 'Tracing', 'Durable State'],
     repository: 'https://github.com/joaosouz4dev/agent-orchestrator-mini',
