@@ -1,9 +1,54 @@
 import { toBaseLanguage } from '../../utils/i18n.js';
 import { localizedPath } from '../../config/routes.js';
 
-// Produtos proprios da JVS Software: so repositorios publicos mantidos por
-// joaosouz4dev (ou paginas deste proprio site). Sem JSX: tambem e lido pelo prerender.
+// Produtos proprios da JVS Software: servicos no ar, repositorios publicos mantidos
+// por joaosouz4dev ou paginas deste proprio site. Sem JSX: tambem e lido pelo prerender.
 const productDefinitions = [
+  {
+    slug: 'wppconnect-cloud',
+    repository: 'https://cloud.wppconnect.io',
+    content: {
+      pt: {
+        name: 'WPPConnect Cloud',
+        kind: 'API gerenciada, por assinatura',
+        tagline: 'O servidor do WPPConnect hospedado para você: pareie o número por QR code e integre por HTTP.',
+        audience: 'Para devs e empresas que já usam o WPPConnect e não querem manter servidor, atualização e sessão no ar.',
+        highlights: [
+          'Envio de mensagens por HTTP e eventos do WhatsApp no seu webhook',
+          'Chaves de API com escopos, que você troca e revoga quando precisar',
+          'A partir de US$ 9,99 por conexão ao mês, com cobrança em dólar',
+          'Usa o WhatsApp Web, não a API oficial da Meta: avalie o risco antes de usar em produção',
+        ],
+        cta: 'Conhecer o WPPConnect Cloud',
+      },
+      en: {
+        name: 'WPPConnect Cloud',
+        kind: 'Managed API, by subscription',
+        tagline: 'The WPPConnect server hosted for you: pair the number by QR code and integrate over HTTP.',
+        audience: 'For developers and companies already using WPPConnect who do not want to run servers, updates and sessions.',
+        highlights: [
+          'Send messages over HTTP and receive WhatsApp events on your webhook',
+          'Scoped API keys that you can rotate and revoke whenever you need',
+          'From USD 9.99 per connection per month',
+          'Built on WhatsApp Web, not the official Meta API: weigh the risk before production use',
+        ],
+        cta: 'See WPPConnect Cloud',
+      },
+      es: {
+        name: 'WPPConnect Cloud',
+        kind: 'API gestionada, por suscripción',
+        tagline: 'El servidor de WPPConnect alojado para ti: vincula el número por código QR e integra por HTTP.',
+        audience: 'Para devs y empresas que ya usan WPPConnect y no quieren mantener servidores, actualizaciones y sesiones.',
+        highlights: [
+          'Envío de mensajes por HTTP y eventos de WhatsApp en tu webhook',
+          'Claves de API con alcances, que puedes rotar y revocar cuando quieras',
+          'Desde USD 9,99 por conexión al mes',
+          'Usa WhatsApp Web, no la API oficial de Meta: evalúa el riesgo antes de usarlo en producción',
+        ],
+        cta: 'Conocer WPPConnect Cloud',
+      },
+    },
+  },
   {
     slug: 'cam-fx',
     repository: 'https://github.com/joaosouz4dev/cam-fx',

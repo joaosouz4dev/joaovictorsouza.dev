@@ -4747,16 +4747,19 @@ const publishedPostDefinitions = [
 const upcomingPostsByLanguage = {
   pt: [
     'Planilha que virou sistema: quando o Excel da empresa passa do ponto, o que migrar primeiro e como não parar a operação',
+    'WPPConnect Cloud por dentro: como hospedar sessões de WhatsApp para vários clientes, isolar cada conta e cobrar por conexão',
     'Atendimento por WhatsApp com IA: o que perguntar antes de contratar, o que o bot deve passar para um humano e como medir se vale a pena',
     'Extensão de navegador do zero: Manifest V3, service worker que dorme e o estado que some entre uma aba e outra',
   ],
   en: [
     'The spreadsheet that became a system: when the company Excel file outgrows itself, what to migrate first and how to keep operations running',
+    'Inside WPPConnect Cloud: hosting WhatsApp sessions for many customers, isolating each account and billing per connection',
     'WhatsApp support with AI: what to ask before hiring, what the bot should hand to a human and how to measure whether it pays off',
     'Building a browser extension from scratch: Manifest V3, the service worker that goes to sleep and the state that vanishes between tabs',
   ],
   es: [
     'La hoja de cálculo que se volvió sistema: cuándo el Excel de la empresa se queda corto, qué migrar primero y cómo no frenar la operación',
+    'WPPConnect Cloud por dentro: cómo alojar sesiones de WhatsApp para varios clientes, aislar cada cuenta y cobrar por conexión',
     'Atención por WhatsApp con IA: qué preguntar antes de contratar, qué debe pasar el bot a una persona y cómo medir si vale la pena',
     'Extensión de navegador desde cero: Manifest V3, el service worker que se duerme y el estado que desaparece entre pestañas',
   ],
