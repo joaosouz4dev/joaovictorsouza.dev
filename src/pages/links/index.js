@@ -6,6 +6,7 @@ import {
   BookOpen,
   Briefcase,
   FolderKanban,
+  Package,
   MessageSquare,
   Sparkles,
 } from 'lucide-react';
@@ -32,6 +33,7 @@ const Links = () => {
     { key: 'services', to: path('services'), Icon: Briefcase },
     { key: 'cases', to: path('cases'), Icon: Sparkles },
     { key: 'blog', to: path('blog'), Icon: BookOpen },
+    { key: 'products', to: path('products'), Icon: Package },
     { key: 'projects', to: path('projects'), Icon: FolderKanban },
   ];
 

@@ -34,6 +34,7 @@ const Blog = lazy(() => import('../pages/blog'));
 const BlogPost = lazy(() => import('../pages/blog-post'));
 const Projetos = lazy(() => import('../pages/projetos'));
 const Projeto = lazy(() => import('../pages/projeto'));
+const Produtos = lazy(() => import('../pages/produtos'));
 const Contato = lazy(() => import('../pages/contato'));
 const Links = lazy(() => import('../pages/links'));
 const WhatsAppPage = lazy(() => import('../pages/wpp-new'));
@@ -91,6 +92,7 @@ const AppRoutes = () => {
           {localizedRoutes('post', <BlogPost />, ':slug')}
           {localizedRoutes('projects', <Projetos />)}
           {localizedRoutes('project', <Projeto />, ':slug')}
+          {localizedRoutes('products', <Produtos />)}
           {localizedRoutes('contact', <Contato />)}
           {localizedRoutes('links', <Links />)}
           {localizedRoutes('privacy', <Privacidade />, ':title?')}

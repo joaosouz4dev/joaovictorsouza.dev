@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Home, User, Briefcase, FolderKanban, BookOpen, Mail, Sparkles } from 'lucide-react';
+import { Home, User, Briefcase, FolderKanban, BookOpen, Mail, Package, Sparkles } from 'lucide-react';
 import Container from '../ui/Container';
 import BrandLogo from '../ui/BrandLogo';
 import LenisProvider from '../ui/LenisProvider';
@@ -20,6 +20,7 @@ const NAV_ITEMS = (t, path) => [
   { to: path('cases'), label: t('menu.cases'), icon: <Sparkles size={16} /> },
   { to: path('blog'), label: t('menu.blog'), icon: <BookOpen size={16} /> },
   { to: path('projects'), label: t('menu.projects'), icon: <FolderKanban size={16} /> },
+  { to: path('products'), label: t('menu.products'), icon: <Package size={16} /> },
   { to: path('contact'), label: t('menu.contact'), icon: <Mail size={16} /> },
 ];
 

@@ -138,6 +138,8 @@ const Footer = () => {
             <span className="text-foreground/20">/</span>
             <Link to={path('projects')} className="hover:text-foreground transition-colors">{t('menu.projects')}</Link>
             <span className="text-foreground/20">/</span>
+            <Link to={path('products')} className="hover:text-foreground transition-colors">{t('menu.products')}</Link>
+            <span className="text-foreground/20">/</span>
             <Link to={path('links')} className="hover:text-foreground transition-colors">{t('menu.links')}</Link>
           </p>
         </div>

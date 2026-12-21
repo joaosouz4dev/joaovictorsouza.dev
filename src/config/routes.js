@@ -20,6 +20,7 @@ export const ROUTE_SEGMENTS = {
   cases: { pt: 'cases', en: 'case-studies', es: 'casos' },
   blog: { pt: 'blog', en: 'blog', es: 'blog' },
   projects: { pt: 'projetos', en: 'projects', es: 'proyectos' },
+  products: { pt: 'produtos', en: 'products', es: 'productos' },
   contact: { pt: 'contato', en: 'contact', es: 'contacto' },
   links: { pt: 'links', en: 'links', es: 'enlaces' },
   whatsapp: { pt: 'whatsapp', en: 'whatsapp', es: 'whatsapp' },
