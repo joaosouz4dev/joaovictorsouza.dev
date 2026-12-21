@@ -286,7 +286,6 @@ const en = {
     heroTitle: 'Products by JVS Software',
     heroDescription:
       'Small tools and apps we built to solve everyday problems. Open, direct and made with the same care as our client projects.',
-    audienceLabel: 'Who it is for',
     highlightsLabel: 'Highlights',
     ctaTitle: 'Need something custom?',
     ctaDescription:

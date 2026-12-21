@@ -286,7 +286,6 @@ const es = {
     heroTitle: 'Productos propios de JVS Software',
     heroDescription:
       'Herramientas y apps pequeñas que construimos para resolver problemas del día a día. Abiertas, directas y hechas con el mismo cuidado que los proyectos para clientes.',
-    audienceLabel: 'Para quién',
     highlightsLabel: 'Destacados',
     ctaTitle: '¿Necesitas algo a medida?',
     ctaDescription:

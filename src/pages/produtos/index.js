@@ -47,7 +47,6 @@ const Produtos = () => {
                   <h2 className="mt-3 font-display text-2xl font-medium tracking-tight">{product.name}</h2>
                   <p className="mt-3 text-foreground/90">{product.tagline}</p>
                   <p className="mt-4 text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground/80">{t('productsPage.audienceLabel')}: </span>
                     {product.audience}
                   </p>
                   <h3 className="mt-5 font-mono text-eyebrow uppercase text-muted-foreground">

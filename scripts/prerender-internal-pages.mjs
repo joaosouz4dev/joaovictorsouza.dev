@@ -432,7 +432,7 @@ const renderProductsPage = (language) => {
                 <p class="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">${escapeHtml(product.kind)}</p>
                 <h2 class="font-display text-2xl font-medium tracking-tight">${escapeHtml(product.name)}</h2>
                 <p class="mt-3">${escapeHtml(product.tagline)}</p>
-                <p class="mt-4 text-sm text-muted-foreground">${escapeHtml(page.audienceLabel)}: ${escapeHtml(product.audience)}</p>
+                <p class="mt-4 text-sm text-muted-foreground">${escapeHtml(product.audience)}</p>
                 <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-muted-foreground">${product.highlights
                   .map((item) => `<li>${escapeHtml(item)}</li>`)
                   .join('')}</ul>
