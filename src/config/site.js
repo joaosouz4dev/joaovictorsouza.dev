@@ -39,6 +39,7 @@ export const brandSchemas = (language = 'pt', personUrl = `${SITE_URL}/`) => [
     name: BRAND_NAME,
     url: `${SITE_URL}/`,
     description: ORGANIZATION_DESCRIPTION[language] || ORGANIZATION_DESCRIPTION.pt,
+    foundingDate: '2021',
     founder: { '@id': PERSON_ID },
     sameAs: SOCIAL_LINKS.map(({ href }) => href),
   },
