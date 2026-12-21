@@ -191,6 +191,7 @@ const en = {
     blog: 'Blog',
     projects: 'Projects',
     products: 'Products',
+    cloud: 'WPPConnect Cloud: managed WhatsApp API',
     socialTitle: 'Social',
     siteLabel: 'Visit the full site',
     navTitle: 'See the work',

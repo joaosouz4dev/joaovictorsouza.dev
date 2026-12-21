@@ -500,6 +500,7 @@ const renderLinksPage = (language) => {
                 `<a class="${linkClass}" href="${escapeHtml(localizedPath(routeKey, language))}">${escapeHtml(label)}</a>`,
             )
             .join('\n          ')}
+          <a class="${linkClass}" href="https://cloud.wppconnect.io" rel="noopener noreferrer">${escapeHtml(page.cloud)}</a>
           <h2 class="mt-5 font-mono text-eyebrow uppercase text-muted-foreground">${escapeHtml(page.socialTitle)}</h2>
           ${SOCIAL_LINKS.map(
             ({ key, href }) =>

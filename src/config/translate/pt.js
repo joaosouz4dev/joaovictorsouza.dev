@@ -191,6 +191,7 @@ const pt = {
     blog: 'Blog',
     projects: 'Projetos',
     products: 'Produtos',
+    cloud: 'WPPConnect Cloud: API de WhatsApp gerenciada',
     socialTitle: 'Redes',
     siteLabel: 'Ver o site completo',
     navTitle: 'Conheça o trabalho',
