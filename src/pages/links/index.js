@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Briefcase,
+  Cloud,
   FolderKanban,
   Package,
   MessageSquare,
@@ -91,6 +92,11 @@ const Links = () => {
                 <ArrowUpRight size={17} aria-hidden="true" className="ml-auto shrink-0 text-muted-foreground group-hover:text-foreground" />
               </Link>
             ))}
+            <a href="https://cloud.wppconnect.io" target="_blank" rel="noopener noreferrer" className={rowClass}>
+              <Cloud size={20} aria-hidden="true" className="shrink-0 text-muted-foreground group-hover:text-foreground" />
+              <span>{t('linksPage.cloud')}</span>
+              <ArrowUpRight size={17} aria-hidden="true" className="ml-auto shrink-0 text-muted-foreground group-hover:text-foreground" />
+            </a>
           </nav>
 
           <Card className="mt-8 p-5">
