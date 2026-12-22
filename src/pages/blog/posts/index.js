@@ -171,8 +171,11 @@ import jitConsultaCurta from './jit-que-deixa-a-consulta-curta-lenta-custo-super
 
 import hotUpdate from './hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update.js';
 import replicacaoSincrona from './replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre.js';
+import planilhaVirouSistema from './planilha-que-virou-sistema-quando-o-excel-da-empresa-passa-do-ponto-o-que-migrar-primeiro-e-como-nao-parar-a-operacao.js';
 
 const postContentBySlug = {
+  'planilha-que-virou-sistema-quando-o-excel-da-empresa-passa-do-ponto-o-que-migrar-primeiro-e-como-nao-parar-a-operacao':
+    planilhaVirouSistema,
   'replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre':
     replicacaoSincrona,
   'hot-update-que-para-de-acontecer-fillfactor-coluna-indexada-e-o-indice-que-incha-a-cada-update':
