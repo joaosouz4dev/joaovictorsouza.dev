@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'planilha-que-virou-sistema-quando-o-excel-da-empresa-passa-do-ponto-o-que-migrar-primeiro-e-como-nao-parar-a-operacao',
+    date: '2026-12-22',
+    readTime: '12 min',
+    keywords: {
+      pt: 'planilha que virou sistema, substituir planilha por sistema, migrar do Excel para sistema, sistema sob medida, software sob medida para empresas, controle de pedidos no Excel, controle de estoque no Excel, custo de retrabalho, automação de processos, integração com ERP, limpeza de dados, validação de CSV, migração sem parar a operação, quando sair do Excel',
+      en: 'spreadsheet to system, replace spreadsheet with software, migrate from Excel to a system, custom software for business, order tracking in Excel, inventory in Excel, cost of rework, process automation, ERP integration, data cleaning, CSV validation, migration without downtime, when to move off Excel',
+      es: 'hoja de cálculo a sistema, reemplazar Excel por un sistema, migrar de Excel a un sistema, software a medida para empresas, control de pedidos en Excel, control de inventario en Excel, costo del retrabajo, automatización de procesos, integración con ERP, limpieza de datos, validación de CSV, migración sin frenar la operación, cuándo dejar Excel',
+    },
+    content: {
+      pt: {
+        title: 'Planilha que virou sistema: quando o Excel da empresa passa do ponto, o que migrar primeiro e como não parar a operação',
+        excerpt:
+          'A planilha parece gratuita até alguém somar as horas de conferência, os pedidos errados e o fechamento que depende de uma pessoa só. Como reconhecer que ela passou do ponto, calcular o custo mensal, escolher o primeiro processo a migrar, auditar os dados e trocar por etapas, com critério para avançar e para voltar atrás.',
+        category: 'Estratégia Técnica',
+      },
+      en: {
+        title: 'The spreadsheet that became a system: when the company Excel file outgrows itself, what to migrate first and how to keep operations running',
+        excerpt:
+          'The spreadsheet looks free until someone adds up the hours of checking, the wrong orders and the month-end close that depends on a single person. How to tell it has outgrown itself, calculate the monthly cost, choose the first process to migrate, audit the data and switch in stages, with criteria for moving on and for rolling back.',
+        category: 'Technical Strategy',
+      },
+      es: {
+        title: 'La hoja de cálculo que se volvió sistema: cuándo el Excel de la empresa se queda corto, qué migrar primero y cómo no frenar la operación',
+        excerpt:
+          'La hoja de cálculo parece gratis hasta que alguien suma las horas de revisión, los pedidos equivocados y el cierre que depende de una sola persona. Cómo reconocer que se quedó corta, calcular el costo mensual, elegir el primer proceso a migrar, auditar los datos y cambiar por etapas, con criterios para avanzar y para volver atrás.',
+        category: 'Estrategia Tecnica',
+      },
+    },
+  },
+  {
     slug: 'replicacao-sincrona-que-trava-o-commit-synchronous-commit-replica-fora-do-ar-e-a-escrita-que-espera-para-sempre',
     date: '2026-12-20',
     readTime: '12 min',
@@ -4746,19 +4776,16 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Planilha que virou sistema: quando o Excel da empresa passa do ponto, o que migrar primeiro e como não parar a operação',
     'WPPConnect Cloud por dentro: como hospedar sessões de WhatsApp para vários clientes, isolar cada conta e cobrar por conexão',
     'Atendimento por WhatsApp com IA: o que perguntar antes de contratar, o que o bot deve passar para um humano e como medir se vale a pena',
     'Extensão de navegador do zero: Manifest V3, service worker que dorme e o estado que some entre uma aba e outra',
   ],
   en: [
-    'The spreadsheet that became a system: when the company Excel file outgrows itself, what to migrate first and how to keep operations running',
     'Inside WPPConnect Cloud: hosting WhatsApp sessions for many customers, isolating each account and billing per connection',
     'WhatsApp support with AI: what to ask before hiring, what the bot should hand to a human and how to measure whether it pays off',
     'Building a browser extension from scratch: Manifest V3, the service worker that goes to sleep and the state that vanishes between tabs',
   ],
   es: [
-    'La hoja de cálculo que se volvió sistema: cuándo el Excel de la empresa se queda corto, qué migrar primero y cómo no frenar la operación',
     'WPPConnect Cloud por dentro: cómo alojar sesiones de WhatsApp para varios clientes, aislar cada cuenta y cobrar por conexión',
     'Atención por WhatsApp con IA: qué preguntar antes de contratar, qué debe pasar el bot a una persona y cómo medir si vale la pena',
     'Extensión de navegador desde cero: Manifest V3, el service worker que se duerme y el estado que desaparece entre pestañas',
