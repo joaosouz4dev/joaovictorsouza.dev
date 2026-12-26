@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'wppconnect-cloud-por-dentro-como-hospedar-sessoes-de-whatsapp-para-varios-clientes-isolar-cada-conta-e-cobrar-por-conexao',
+    date: '2026-12-25',
+    readTime: '12 min',
+    keywords: {
+      pt: 'WPPConnect Cloud, WPPConnect, hospedar sessão de WhatsApp, API de WhatsApp gerenciada, várias sessões de WhatsApp, WhatsApp multi-tenant, isolamento por contêiner, QR code WhatsApp API, webhook assinado HMAC, cota por cliente, SELECT FOR UPDATE, cobrança por conexão, preço por volume, SaaS de WhatsApp',
+      en: 'WPPConnect Cloud, WPPConnect, host WhatsApp sessions, managed WhatsApp API, multiple WhatsApp sessions, multi-tenant WhatsApp, container isolation, WhatsApp API QR code, HMAC signed webhook, per-customer quota, SELECT FOR UPDATE, per-connection billing, volume pricing, WhatsApp SaaS',
+      es: 'WPPConnect Cloud, WPPConnect, alojar sesiones de WhatsApp, API de WhatsApp gestionada, varias sesiones de WhatsApp, WhatsApp multi-tenant, aislamiento por contenedor, código QR WhatsApp API, webhook firmado HMAC, cuota por cliente, SELECT FOR UPDATE, cobro por conexión, precio por volumen, SaaS de WhatsApp',
+    },
+    content: {
+      pt: {
+        title: 'WPPConnect Cloud por dentro: como hospedar sessões de WhatsApp para vários clientes, isolar cada conta e cobrar por conexão',
+        excerpt:
+          'Uma sessão de WhatsApp hospedada é um processo com estado, e isso muda tudo: onde ela roda, o que cai junto quando falha e como cobrar. As decisões por trás de uma API gerenciada: plano de controle separado, isolamento em cinco camadas, cota que resiste a requisições simultâneas, webhook assinado por sessão e preço por conexão.',
+        category: 'Arquitetura SaaS',
+      },
+      en: {
+        title: 'Inside WPPConnect Cloud: hosting WhatsApp sessions for many customers, isolating each account and billing per connection',
+        excerpt:
+          'A hosted WhatsApp session is a stateful process, and that changes everything: where it runs, what fails with it and how to bill for it. The decisions behind a managed API: a separate control plane, isolation at five layers, a quota that survives simultaneous requests, a signed webhook per session and per-connection pricing.',
+        category: 'SaaS Architecture',
+      },
+      es: {
+        title: 'WPPConnect Cloud por dentro: cómo alojar sesiones de WhatsApp para varios clientes, aislar cada cuenta y cobrar por conexión',
+        excerpt:
+          'Una sesión de WhatsApp alojada es un proceso con estado, y eso cambia todo: dónde corre, qué se cae con ella y cómo cobrarla. Las decisiones detrás de una API gestionada: plano de control separado, aislamiento en cinco capas, cuota que resiste solicitudes simultáneas, webhook firmado por sesión y precio por conexión.',
+        category: 'Arquitectura SaaS',
+      },
+    },
+  },
+  {
     slug: 'planilha-que-virou-sistema-quando-o-excel-da-empresa-passa-do-ponto-o-que-migrar-primeiro-e-como-nao-parar-a-operacao',
     date: '2026-12-22',
     readTime: '12 min',
@@ -4776,17 +4806,14 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'WPPConnect Cloud por dentro: como hospedar sessões de WhatsApp para vários clientes, isolar cada conta e cobrar por conexão',
     'Atendimento por WhatsApp com IA: o que perguntar antes de contratar, o que o bot deve passar para um humano e como medir se vale a pena',
     'Extensão de navegador do zero: Manifest V3, service worker que dorme e o estado que some entre uma aba e outra',
   ],
   en: [
-    'Inside WPPConnect Cloud: hosting WhatsApp sessions for many customers, isolating each account and billing per connection',
     'WhatsApp support with AI: what to ask before hiring, what the bot should hand to a human and how to measure whether it pays off',
     'Building a browser extension from scratch: Manifest V3, the service worker that goes to sleep and the state that vanishes between tabs',
   ],
   es: [
-    'WPPConnect Cloud por dentro: cómo alojar sesiones de WhatsApp para varios clientes, aislar cada cuenta y cobrar por conexión',
     'Atención por WhatsApp con IA: qué preguntar antes de contratar, qué debe pasar el bot a una persona y cómo medir si vale la pena',
     'Extensión de navegador desde cero: Manifest V3, el service worker que se duerme y el estado que desaparece entre pestañas',
   ],
