@@ -323,6 +323,56 @@ export async function measureParity({
       ],
     },
     {
+      title: 'Converter vetores em vez de reembutir: o que um benchmark pequeno mostra',
+      blocks: [
+        {
+          type: 'paragraph',
+          value:
+            'Existe um atalho para o backfill quando há um conversor treinado para o par de modelos: em vez de reler o texto e chamar o modelo novo, você converte o vetor antigo direto para o espaço novo. A UniVec publica conversores assim sob Apache 2.0, e há dois jeitos de usá-los. Na conversão do acervo, os vetores dos documentos gerados em A viram vetores no espaço B, e a consulta é embutida nativamente em B. Na ponte de consulta, o acervo fica intocado em A e só o vetor da pergunta, gerado em B, é convertido para A a cada busca. Para não repetir essa promessa sem medir, rodei as duas abordagens no par BGE-M3 (A) e Snowflake Arctic Embed L v2.0 (B), com o SciFact do BEIR como conjunto anotado.',
+        },
+        {
+          type: 'table',
+          columns: ['Cenário', 'Recall@10', 'nDCG@10', 'Sobreposição do top-10 com a busca nativa'],
+          rows: [
+            [
+              'BGE-M3 nativo, acervo e consulta em A',
+              '0,94',
+              '0,90',
+              'É a referência de A',
+            ],
+            [
+              'Arctic nativo, acervo e consulta em B',
+              '1,00',
+              '0,94',
+              'É a referência de B',
+            ],
+            [
+              'Acervo convertido de A para B, consulta nativa em B',
+              '0,97',
+              '0,92',
+              '0,63 contra o Arctic nativo',
+            ],
+            [
+              'Consulta convertida de B para A, acervo nativo em A',
+              '1,00',
+              '0,93',
+              '0,66 contra o BGE-M3 nativo',
+            ],
+          ],
+        },
+        {
+          type: 'paragraph',
+          value:
+            'A leitura que importa é a relativa. Nos dois caminhos convertidos, recall e nDCG ficaram acima do BGE-M3 nativo e, no máximo, iguais ao Arctic nativo: o acervo convertido cedeu três pontos de recall para o Arctic nativo, e a ponte de consulta, sem tocar no índice, levou o acervo antigo ao recall do modelo novo nesta amostra. Só a conversão do vetor da pergunta custou entre 14 e 16 ms no p95, em CPU com 4 threads, que se somam a cada busca. E repare na última coluna: a sobreposição com a busca nativa ficou perto de 0,65 mesmo com recall e nDCG preservados. É o caso da tabela anterior em que sobreposição baixa não significa regressão, e é por isso que a decisão precisa das consultas anotadas, não só da comparação de top-k.',
+        },
+        {
+          type: 'paragraph',
+          value:
+            'Os limites desses números são claros, e é melhor dizê-los do que deixar a tabela parecer maior do que é. São 32 consultas de teste e 256 documentos amostrados, com todos os documentos relevantes dessas consultas incluídos, o que deixa a busca mais fácil do que no acervo inteiro; os codificadores são as versões ONNX quantizadas, rodando em CPU; e, com 32 consultas, cada uma pesa cerca de três pontos no recall, então diferenças desse tamanho não separam os cenários. O resultado diz que a conversão é uma candidata séria para esse par de modelos, não que ela serve para o seu. O benchmark fixa a semente, as revisões dos modelos e as versões das bibliotecas, e está no repositório deste site para você rodar e, principalmente, trocar o SciFact pelo seu conjunto congelado de consultas antes de decidir.',
+        },
+      ],
+    },
+    {
       title: 'Virar, manter o rollback e descartar no fim',
       blocks: [
         {
@@ -354,7 +404,7 @@ export async function measureParity({
     {
       question: 'Dá para aproveitar os vetores antigos ao trocar de modelo?',
       answer:
-        'Sim, se houver um conversor para o par e a direção de que você precisa. Na conversão do acervo (A → B), você reaproveita os embeddings antigos sem reler o texto e indexa os vetores convertidos no espaço B. A UniVec publica pesos sob Apache 2.0 para alguns pares. O PostVec é uma extensão de código aberto para PostgreSQL que pode converter os vetores das linhas existentes e gerar embeddings com o novo modelo para novas escritas durante a migração. Na ponte de consulta descrita pela UniVec, o caminho é B → A. O vetor da pergunta é convertido a cada busca no índice A. Avalie as duas abordagens em sombra, com consultas anotadas. Compare a conversão do acervo com uma amostra reembutida nativamente em B, se o texto estiver disponível. Para a ponte de consulta, use a busca nativa em A como referência e meça também a latência p95 com a conversão.',
+        'Sim, se houver um conversor para o par e a direção de que você precisa. Na conversão do acervo (A → B), você reaproveita os embeddings antigos sem reler o texto e indexa os vetores convertidos no espaço B. A UniVec publica pesos sob Apache 2.0 para alguns pares. O PostVec é uma extensão de código aberto para PostgreSQL que pode converter os vetores das linhas existentes e gerar embeddings com o novo modelo para novas escritas durante a migração. Na ponte de consulta descrita pela UniVec, o caminho é B → A. O vetor da pergunta é convertido a cada busca no índice A. Avalie as duas abordagens em sombra, com consultas anotadas. Compare a conversão do acervo com uma amostra reembutida nativamente em B, se o texto estiver disponível. Para a ponte de consulta, use a busca nativa em A como referência e meça também a latência p95 com a conversão. No benchmark deste artigo, com BGE-M3 e Arctic Embed L v2.0 sobre uma amostra do SciFact, as duas abordagens ficaram acima da busca nativa no modelo antigo em recall e nDCG, com 14 a 16 ms de p95 só para converter a consulta; é uma amostra pequena, então repita a medição com as suas consultas.',
     },
     {
       question: 'Quanto tempo manter as duas versões escrevendo antes de descartar a antiga?',
@@ -374,8 +424,9 @@ export async function measureParity({
     cta: 'Falar sobre migrar os embeddings do meu RAG',
   },
   related: [
-    { label: 'UniVec — modelos de conversão de embeddings', to: 'https://huggingface.co/univec' },
-    { label: 'PostVec — extensão para PostgreSQL', to: 'https://github.com/univec-ai/postvec' },
+    { label: 'Modelos de conversão de embeddings da UniVec', to: 'https://huggingface.co/univec' },
+    { label: 'PostVec, extensão para PostgreSQL', to: 'https://github.com/univec-ai/postvec' },
+    { label: 'Script do benchmark da UniVec no SciFact', to: 'https://github.com/joaosouz4dev/joaovictorsouza.dev/blob/main/scripts/univec_scifact_benchmark.py' },
     { label: 'Chunking de documento para RAG sem perder contexto', to: '/blog/chunking-documento-rag-sem-perder-contexto' },
     { label: 'Reranking em RAG: melhorar o retrieval sem trocar o modelo', to: '/blog/reranking-rag-melhorar-retrieval-sem-trocar-modelo' },
     { label: 'Migração de modelo sem quebrar o prompt em produção', to: '/blog/migracao-modelo-sem-quebrar-prompt-producao' },
@@ -695,6 +746,56 @@ export async function measureParity({
       ],
     },
     {
+      title: 'Converting vectors instead of re-embedding: what a small benchmark shows',
+      blocks: [
+        {
+          type: 'paragraph',
+          value:
+            'There is a shortcut for the backfill when a trained converter exists for the model pair: instead of reading the text again and calling the new model, you convert the old vector straight into the new space. UniVec publishes converters like that under Apache 2.0, and there are two ways to use them. In corpus conversion, document vectors produced in A become vectors in space B, and the query is embedded natively in B. In the query bridge, the corpus stays untouched in A and only the question vector, produced in B, is converted to A on every search. To avoid repeating that promise without measuring it, I ran both approaches on the pair BGE-M3 (A) and Snowflake Arctic Embed L v2.0 (B), with SciFact from BEIR as the labeled set.',
+        },
+        {
+          type: 'table',
+          columns: ['Scenario', 'Recall@10', 'nDCG@10', 'Top-10 overlap with native search'],
+          rows: [
+            [
+              'Native BGE-M3, corpus and query in A',
+              '0.94',
+              '0.90',
+              'It is the baseline for A',
+            ],
+            [
+              'Native Arctic, corpus and query in B',
+              '1.00',
+              '0.94',
+              'It is the baseline for B',
+            ],
+            [
+              'Corpus converted from A to B, native query in B',
+              '0.97',
+              '0.92',
+              '0.63 against native Arctic',
+            ],
+            [
+              'Query converted from B to A, native corpus in A',
+              '1.00',
+              '0.93',
+              '0.66 against native BGE-M3',
+            ],
+          ],
+        },
+        {
+          type: 'paragraph',
+          value:
+            'The reading that matters is the relative one. On both converted paths, recall and nDCG landed above native BGE-M3 and at most level with native Arctic: the converted corpus gave up three points of recall to native Arctic, and the query bridge, without touching the index, brought the old corpus to the recall of the new model on this sample. Converting the question vector alone cost between 14 and 16 ms at p95, on CPU with 4 threads, added to every search. And look at the last column: overlap with native search stayed close to 0.65 even with recall and nDCG preserved. That is the row of the previous table where low overlap does not mean regression, and it is why the decision needs labeled queries, not just a top-k comparison.',
+        },
+        {
+          type: 'paragraph',
+          value:
+            'The limits of these numbers are clear, and stating them is better than letting the table look bigger than it is. It is 32 test queries and 256 sampled documents, with every relevant document for those queries included, which makes retrieval easier than on the full corpus; the encoders are the quantized ONNX builds, running on CPU; and with 32 queries each one weighs about three points of recall, so differences of that size do not separate the scenarios. The result says conversion is a serious candidate for this model pair, not that it works for yours. The benchmark pins the seed, the model revisions and the library versions, and it lives in the repository of this site so you can run it and, above all, swap SciFact for your own frozen query set before deciding.',
+        },
+      ],
+    },
+    {
       title: 'Cutting over, keeping the rollback and disposing at the end',
       blocks: [
         {
@@ -726,7 +827,7 @@ export async function measureParity({
     {
       question: 'Can you reuse existing vectors when switching embedding models?',
       answer:
-        'Yes, when a converter exists for the model pair and direction you need. Corpus conversion (A → B) reuses the existing embeddings without reading the source text and indexes the converted vectors in space B. UniVec publishes Apache 2.0 weights for some pairs. PostVec is an open-source PostgreSQL extension that can convert vectors for existing rows and generate embeddings with the new model for new writes during migration. The query bridge described by UniVec goes B → A. It converts the query vector on each search against index A. Evaluate both approaches in shadow mode on labeled queries. For corpus conversion, compare against a sample embedded natively in B if the source text is available. For the query bridge, use native search in A as the baseline and also measure p95 latency with conversion.',
+        'Yes, when a converter exists for the model pair and direction you need. Corpus conversion (A → B) reuses the existing embeddings without reading the source text and indexes the converted vectors in space B. UniVec publishes Apache 2.0 weights for some pairs. PostVec is an open-source PostgreSQL extension that can convert vectors for existing rows and generate embeddings with the new model for new writes during migration. The query bridge described by UniVec goes B → A. It converts the query vector on each search against index A. Evaluate both approaches in shadow mode on labeled queries. For corpus conversion, compare against a sample embedded natively in B if the source text is available. For the query bridge, use native search in A as the baseline and also measure p95 latency with conversion. In the benchmark in this article, with BGE-M3 and Arctic Embed L v2.0 on a SciFact sample, both approaches landed above native search on the old model in recall and nDCG, with 14 to 16 ms of p95 just to convert the query; it is a small sample, so repeat the measurement with your own queries.',
     },
     {
       question: 'How long should both versions keep being written before disposing of the old one?',
@@ -748,6 +849,7 @@ export async function measureParity({
   related: [
     { label: 'UniVec embedding conversion models', to: 'https://huggingface.co/univec' },
     { label: 'PostVec PostgreSQL extension', to: 'https://github.com/univec-ai/postvec' },
+    { label: 'UniVec benchmark script on SciFact', to: 'https://github.com/joaosouz4dev/joaovictorsouza.dev/blob/main/scripts/univec_scifact_benchmark.py' },
     { label: 'Document chunking for RAG without losing context', to: '/blog/chunking-documento-rag-sem-perder-contexto' },
     { label: 'Reranking in RAG: better retrieval without swapping the model', to: '/blog/reranking-rag-melhorar-retrieval-sem-trocar-modelo' },
     { label: 'Model migration without breaking the prompt in production', to: '/blog/migracao-modelo-sem-quebrar-prompt-producao' },
@@ -1067,6 +1169,56 @@ export async function measureParity({
       ],
     },
     {
+      title: 'Convertir vectores en vez de volver a embeber: lo que muestra un benchmark chico',
+      blocks: [
+        {
+          type: 'paragraph',
+          value:
+            'Hay un atajo para el backfill cuando existe un conversor entrenado para el par de modelos: en vez de volver a leer el texto y llamar al modelo nuevo, convertís el vector viejo directo al espacio nuevo. UniVec publica conversores así bajo Apache 2.0, y hay dos maneras de usarlos. En la conversión del acervo, los vectores de los documentos generados en A pasan a ser vectores en el espacio B, y la consulta se embebe de forma nativa en B. En el puente de consulta, el acervo queda intacto en A y solo el vector de la pregunta, generado en B, se convierte a A en cada búsqueda. Para no repetir esa promesa sin medirla, corrí los dos enfoques con el par BGE-M3 (A) y Snowflake Arctic Embed L v2.0 (B), con SciFact de BEIR como conjunto anotado.',
+        },
+        {
+          type: 'table',
+          columns: ['Escenario', 'Recall@10', 'nDCG@10', 'Solapamiento del top-10 con la búsqueda nativa'],
+          rows: [
+            [
+              'BGE-M3 nativo, acervo y consulta en A',
+              '0,94',
+              '0,90',
+              'Es la referencia de A',
+            ],
+            [
+              'Arctic nativo, acervo y consulta en B',
+              '1,00',
+              '0,94',
+              'Es la referencia de B',
+            ],
+            [
+              'Acervo convertido de A a B, consulta nativa en B',
+              '0,97',
+              '0,92',
+              '0,63 contra Arctic nativo',
+            ],
+            [
+              'Consulta convertida de B a A, acervo nativo en A',
+              '1,00',
+              '0,93',
+              '0,66 contra BGE-M3 nativo',
+            ],
+          ],
+        },
+        {
+          type: 'paragraph',
+          value:
+            'La lectura que importa es la relativa. En los dos caminos convertidos, recall y nDCG quedaron por encima de BGE-M3 nativo y, como máximo, iguales a Arctic nativo: el acervo convertido cedió tres puntos de recall frente a Arctic nativo, y el puente de consulta, sin tocar el índice, llevó el acervo viejo al recall del modelo nuevo en esta muestra. Solo la conversión del vector de la pregunta costó entre 14 y 16 ms en el p95, en CPU con 4 hilos, que se suman a cada búsqueda. Y mirá la última columna: la solapamiento con la búsqueda nativa quedó cerca de 0,65 aun con recall y nDCG preservados. Es el caso de la tabla anterior en que una solapamiento baja no significa regresión, y por eso la decisión necesita las consultas anotadas, no solo la comparación de top-k.',
+        },
+        {
+          type: 'paragraph',
+          value:
+            'Los límites de estos números son claros, y es mejor decirlos que dejar que la tabla parezca más grande de lo que es. Son 32 consultas de prueba y 256 documentos muestreados, con todos los documentos relevantes de esas consultas incluidos, lo que hace la búsqueda más fácil que en el acervo entero; los codificadores son las versiones ONNX cuantizadas, corriendo en CPU; y, con 32 consultas, cada una pesa cerca de tres puntos en el recall, así que diferencias de ese tamaño no separan los escenarios. El resultado dice que la conversión es una candidata seria para este par de modelos, no que sirve para el tuyo. El benchmark fija la semilla, las revisiones de los modelos y las versiones de las bibliotecas, y está en el repositorio de este sitio para que lo corras y, sobre todo, cambies SciFact por tu conjunto congelado de consultas antes de decidir.',
+        },
+      ],
+    },
+    {
       title: 'Cambiar, mantener el rollback y descartar al final',
       blocks: [
         {
@@ -1098,7 +1250,7 @@ export async function measureParity({
     {
       question: '¿Se pueden aprovechar los vectores viejos al cambiar de modelo?',
       answer:
-        'Sí, si hay un conversor para el par y la dirección que necesitás. La conversión del acervo (A → B) reutiliza los embeddings existentes sin volver a leer el texto e indexa los vectores convertidos en el espacio B. UniVec publica pesos bajo Apache 2.0 para algunos pares. PostVec es una extensión de código abierto para PostgreSQL que puede convertir los vectores de las filas existentes y generar embeddings con el modelo nuevo para las nuevas escrituras durante la migración. El puente de consulta que describe UniVec sigue la dirección B → A. Convierte el vector de la pregunta en cada búsqueda contra el índice A. Evaluá ambos enfoques en sombra con consultas anotadas. Para la conversión del acervo, compará con una muestra reembebida de forma nativa en B si tenés el texto. Para el puente de consulta, usá la búsqueda nativa en A como referencia y medí también la latencia p95 con la conversión.',
+        'Sí, si hay un conversor para el par y la dirección que necesitás. La conversión del acervo (A → B) reutiliza los embeddings existentes sin volver a leer el texto e indexa los vectores convertidos en el espacio B. UniVec publica pesos bajo Apache 2.0 para algunos pares. PostVec es una extensión de código abierto para PostgreSQL que puede convertir los vectores de las filas existentes y generar embeddings con el modelo nuevo para las nuevas escrituras durante la migración. El puente de consulta que describe UniVec sigue la dirección B → A. Convierte el vector de la pregunta en cada búsqueda contra el índice A. Evaluá ambos enfoques en sombra con consultas anotadas. Para la conversión del acervo, compará con una muestra reembebida de forma nativa en B si tenés el texto. Para el puente de consulta, usá la búsqueda nativa en A como referencia y medí también la latencia p95 con la conversión. En el benchmark de este artículo, con BGE-M3 y Arctic Embed L v2.0 sobre una muestra de SciFact, los dos enfoques quedaron por encima de la búsqueda nativa en el modelo viejo en recall y nDCG, con 14 a 16 ms de p95 solo para convertir la consulta; es una muestra chica, así que repetí la medición con tus consultas.',
     },
     {
       question: '¿Cuánto tiempo mantener las dos versiones escribiendo antes de descartar la vieja?',
@@ -1118,8 +1270,9 @@ export async function measureParity({
     cta: 'Hablar sobre migrar los embeddings de mi RAG',
   },
   related: [
-    { label: 'UniVec — modelos de conversión de embeddings', to: 'https://huggingface.co/univec' },
-    { label: 'PostVec — extensión para PostgreSQL', to: 'https://github.com/univec-ai/postvec' },
+    { label: 'Modelos de conversión de embeddings de UniVec', to: 'https://huggingface.co/univec' },
+    { label: 'PostVec, extensión para PostgreSQL', to: 'https://github.com/univec-ai/postvec' },
+    { label: 'Script del benchmark de UniVec en SciFact', to: 'https://github.com/joaosouz4dev/joaovictorsouza.dev/blob/main/scripts/univec_scifact_benchmark.py' },
     { label: 'Chunking de documento para RAG sin perder contexto', to: '/blog/chunking-documento-rag-sem-perder-contexto' },
     { label: 'Reranking en RAG: mejorar el retrieval sin cambiar el modelo', to: '/blog/reranking-rag-melhorar-retrieval-sem-trocar-modelo' },
     { label: 'Migración de modelo sin romper el prompt en producción', to: '/blog/migracao-modelo-sem-quebrar-prompt-producao' },

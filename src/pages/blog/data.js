@@ -3304,7 +3304,7 @@ const publishedPostDefinitions = [
   {
     slug: 'migrar-embeddings-sem-reindexar-tudo-de-uma-vez',
     date: '2026-08-03',
-    readTime: '14 min',
+    readTime: '15 min',
     keywords: {
       pt: 'migrar embeddings, reindexacao incremental, versao de embedding, backfill retomavel, escrita dupla, espaco vetorial, paridade de retrieval, rollback de indice, rag, anthropic',
       en: 'migrate embeddings, incremental reindexing, embedding version, resumable backfill, dual write, vector space, retrieval parity, index rollback, rag, anthropic',
