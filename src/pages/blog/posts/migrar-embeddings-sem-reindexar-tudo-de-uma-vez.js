@@ -1209,7 +1209,7 @@ export async function measureParity({
         {
           type: 'paragraph',
           value:
-            'La lectura que importa es la relativa. En los dos caminos convertidos, recall y nDCG quedaron por encima de BGE-M3 nativo y, como máximo, iguales a Arctic nativo: el acervo convertido cedió tres puntos de recall frente a Arctic nativo, y el puente de consulta, sin tocar el índice, llevó el acervo viejo al recall del modelo nuevo en esta muestra. Solo la conversión del vector de la pregunta costó entre 14 y 16 ms en el p95, en CPU con 4 hilos, que se suman a cada búsqueda. Y mirá la última columna: la solapamiento con la búsqueda nativa quedó cerca de 0,65 aun con recall y nDCG preservados. Es el caso de la tabla anterior en que una solapamiento baja no significa regresión, y por eso la decisión necesita las consultas anotadas, no solo la comparación de top-k.',
+            'La lectura que importa es la relativa. En los dos caminos convertidos, recall y nDCG quedaron por encima de BGE-M3 nativo y, como máximo, iguales a Arctic nativo: el acervo convertido cedió tres puntos de recall frente a Arctic nativo, y el puente de consulta, sin tocar el índice, llevó el acervo viejo al recall del modelo nuevo en esta muestra. Solo la conversión del vector de la pregunta costó entre 14 y 16 ms en el p95, en CPU con 4 hilos, que se suman a cada búsqueda. Y mirá la última columna: el solapamiento con la búsqueda nativa quedó cerca de 0,65 aun con recall y nDCG preservados. Es el caso de la tabla anterior en que un solapamiento bajo no significa regresión, y por eso la decisión necesita las consultas anotadas, no solo la comparación de top-k.',
         },
         {
           type: 'paragraph',

@@ -54,6 +54,31 @@ function Preformatted({ value, type }) {
   );
 }
 
+// Cabecalho de tabela so quebra entre palavras. Para identificadores longos
+// (snake_case, metrica@k) entra um <wbr> depois de "_" e antes de "@".
+function headerWithBreaks(text) {
+  const parts = [];
+  let current = '';
+  for (const char of String(text)) {
+    if (char === '@' && current) {
+      parts.push(current);
+      current = '';
+    }
+    current += char;
+    if (char === '_') {
+      parts.push(current);
+      current = '';
+    }
+  }
+  if (current) parts.push(current);
+  return parts.map((part, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && <wbr />}
+      {part}
+    </React.Fragment>
+  ));
+}
+
 function TableBlock({ columns, rows }) {
   const { t } = useTranslation();
   return (
@@ -71,9 +96,9 @@ function TableBlock({ columns, rows }) {
               <th
                 scope="col"
                 key={i}
-                className="text-left p-4 font-mono text-eyebrow uppercase text-muted-foreground"
+                className="text-left p-4 font-mono text-eyebrow uppercase text-muted-foreground [overflow-wrap:normal]"
               >
-                {col}
+                {headerWithBreaks(col)}
               </th>
             ))}
           </tr>
