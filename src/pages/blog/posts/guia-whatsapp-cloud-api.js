@@ -11,7 +11,7 @@ const pt = {
         {
           type: 'paragraph',
           value:
-            'A WhatsApp Cloud API é a API oficial hospedada pela Meta. Você fala com endpoints em graph.facebook.com, recebe eventos por webhook e opera dentro das políticas da plataforma. Soluções não oficiais (libs que automatizam o WhatsApp Web) prometem custo zero de conversa, mas operam fora dos termos e quebram a cada atualização do cliente.',
+            'A WhatsApp Cloud API é a API oficial hospedada pela Meta. Você fala com endpoints em graph.facebook.com, recebe eventos por webhook e opera dentro das políticas da plataforma. Soluções não oficiais (libs que automatizam o WhatsApp Web) prometem custo zero por mensagem, mas operam fora dos termos e quebram a cada atualização do cliente.',
         },
         {
           type: 'paragraph',
@@ -26,7 +26,7 @@ const pt = {
             ['Risco de ban', 'Baixo dentro das políticas', 'Alto, viola os termos de uso'],
             ['Escala', 'Throughput negociável (tiers)', 'Limitado por sessão única'],
             ['Templates e botões', 'Suporte nativo', 'Parcial ou frágil'],
-            ['Custo', 'Por conversa iniciada', 'Aparentemente zero, risco oculto'],
+            ['Custo', 'Por mensagem entregue, conforme categoria e país', 'Aparentemente zero, risco oculto'],
             ['SLA e suporte', 'BSP e Meta', 'Comunidade, sem garantia'],
           ],
         },
@@ -318,7 +318,7 @@ const en = {
         {
           type: 'paragraph',
           value:
-            'The WhatsApp Cloud API is the official API hosted by Meta. You talk to endpoints on graph.facebook.com, receive events through a webhook and operate inside the platform policies. Unofficial solutions (libraries that automate WhatsApp Web) promise zero conversation cost, but operate outside the terms and break with every client update.',
+            'The WhatsApp Cloud API is the official API hosted by Meta. You talk to endpoints on graph.facebook.com, receive events through a webhook and operate inside the platform policies. Unofficial solutions (libraries that automate WhatsApp Web) promise zero cost per message, but operate outside the terms and break with every client update.',
         },
         {
           type: 'paragraph',
@@ -333,7 +333,7 @@ const en = {
             ['Ban risk', 'Low within the policies', 'High, violates the terms of use'],
             ['Scale', 'Negotiable throughput (tiers)', 'Limited by a single session'],
             ['Templates and buttons', 'Native support', 'Partial or fragile'],
-            ['Cost', 'Per initiated conversation', 'Seemingly zero, hidden risk'],
+            ['Cost', 'Per delivered message, by category and country', 'Seemingly zero, hidden risk'],
             ['SLA and support', 'BSP and Meta', 'Community, no guarantee'],
           ],
         },
@@ -625,7 +625,7 @@ const es = {
         {
           type: 'paragraph',
           value:
-            'La WhatsApp Cloud API es la API oficial alojada por Meta. Hablas con endpoints en graph.facebook.com, recibes eventos por webhook y operas dentro de las políticas de la plataforma. Las soluciones no oficiales (librerías que automatizan WhatsApp Web) prometen costo cero de conversación, pero operan fuera de los términos y se rompen con cada actualización del cliente.',
+            'La WhatsApp Cloud API es la API oficial alojada por Meta. Hablas con endpoints en graph.facebook.com, recibes eventos por webhook y operas dentro de las políticas de la plataforma. Las soluciones no oficiales (librerías que automatizan WhatsApp Web) prometen costo cero por mensaje, pero operan fuera de los términos y se rompen con cada actualización del cliente.',
         },
         {
           type: 'paragraph',
@@ -640,7 +640,7 @@ const es = {
             ['Riesgo de baneo', 'Bajo dentro de las políticas', 'Alto, viola los términos de uso'],
             ['Escala', 'Throughput negociable (tiers)', 'Limitado por sesión única'],
             ['Plantillas y botones', 'Soporte nativo', 'Parcial o frágil'],
-            ['Costo', 'Por conversación iniciada', 'Aparentemente cero, riesgo oculto'],
+            ['Costo', 'Por mensaje entregado, según categoría y país', 'Aparentemente cero, riesgo oculto'],
             ['SLA y soporte', 'BSP y Meta', 'Comunidad, sin garantía'],
           ],
         },
