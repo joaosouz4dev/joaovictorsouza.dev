@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'atendimento-por-whatsapp-com-ia-o-que-perguntar-antes-de-contratar-o-que-o-bot-deve-passar-para-um-humano-e-como-medir-se-vale-a-pena',
+    date: '2026-12-29',
+    readTime: '13 min',
+    keywords: {
+      pt: 'atendimento por WhatsApp com IA, chatbot para WhatsApp, contratar chatbot, bot de atendimento, quanto custa chatbot WhatsApp, transferir para atendente, handoff humano, taxa de resolução, taxa de contenção, WhatsApp Cloud API, cobrança por mensagem WhatsApp, mensagens de serviço, LGPD no atendimento, piloto de chatbot, ROI de chatbot',
+      en: 'WhatsApp support with AI, WhatsApp chatbot, hiring a chatbot vendor, customer service bot, WhatsApp chatbot cost, hand off to an agent, human handoff, resolution rate, containment rate, WhatsApp Cloud API, WhatsApp per-message pricing, service messages, LGPD customer service, chatbot pilot, chatbot ROI',
+      es: 'atención por WhatsApp con IA, chatbot para WhatsApp, contratar chatbot, bot de atención al cliente, cuánto cuesta un chatbot de WhatsApp, transferir a un agente, handoff humano, tasa de resolución, tasa de contención, WhatsApp Cloud API, cobro por mensaje WhatsApp, mensajes de servicio, protección de datos en la atención, piloto de chatbot, ROI de chatbot',
+    },
+    content: {
+      pt: {
+        title: 'Atendimento por WhatsApp com IA: o que perguntar antes de contratar, o que o bot deve passar para um humano e como medir se vale a pena',
+        excerpt:
+          'A demonstração do bot sempre funciona; o que decide a contratação é o cliente que manda áudio, reclama e pede uma pessoa. Como classificar suas conversas, dividir o trabalho entre bot e equipe, fazer oito perguntas ao fornecedor, calcular o custo com a nova cobrança por mensagem da Meta e medir a resolução real, não a do painel.',
+        category: 'Estratégia Técnica',
+      },
+      en: {
+        title: 'WhatsApp support with AI: what to ask before hiring, what the bot should hand to a human and how to measure whether it pays off',
+        excerpt:
+          'The bot demo always works; what decides the purchase is the customer who sends a voice note, complains and asks for a person. How to sort your conversations, split the work between bot and team, ask the vendor eight questions, calculate the cost with the new per-message billing from Meta and measure true resolution, not the dashboard version.',
+        category: 'Technical Strategy',
+      },
+      es: {
+        title: 'Atención por WhatsApp con IA: qué preguntar antes de contratar, qué debe pasar el bot a una persona y cómo medir si vale la pena',
+        excerpt:
+          'La demostración del bot siempre funciona; lo que decide la contratación es el cliente que manda un audio, reclama y pide una persona. Cómo clasificar sus conversaciones, dividir el trabajo entre bot y equipo, hacer ocho preguntas al proveedor, calcular el costo con el nuevo cobro por mensaje de Meta y medir la resolución real, no la del panel.',
+        category: 'Estrategia Tecnica',
+      },
+    },
+  },
+  {
     slug: 'wppconnect-cloud-por-dentro-como-hospedar-sessoes-de-whatsapp-para-varios-clientes-isolar-cada-conta-e-cobrar-por-conexao',
     date: '2026-12-25',
     readTime: '12 min',
@@ -4806,16 +4836,22 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Atendimento por WhatsApp com IA: o que perguntar antes de contratar, o que o bot deve passar para um humano e como medir se vale a pena',
     'Extensão de navegador do zero: Manifest V3, service worker que dorme e o estado que some entre uma aba e outra',
+    'Contrato de software sob medida: escopo, propriedade do código, manutenção e o que precisa estar escrito antes de pagar a primeira parcela',
+    'Pedido pelo WhatsApp do catálogo ao ERP: carrinho, estoque e pagamento sem o vendedor redigitar nada',
+    'App desktop que se atualiza sozinho: instalador assinado, canal de atualização e como voltar atrás quando a versão nova quebra',
   ],
   en: [
-    'WhatsApp support with AI: what to ask before hiring, what the bot should hand to a human and how to measure whether it pays off',
     'Building a browser extension from scratch: Manifest V3, the service worker that goes to sleep and the state that vanishes between tabs',
+    'Custom software contracts: scope, code ownership, maintenance and what must be in writing before you pay the first installment',
+    'WhatsApp orders from catalog to ERP: cart, stock and payment without the sales rep retyping anything',
+    'A desktop app that updates itself: signed installer, update channel and how to roll back when the new version breaks',
   ],
   es: [
-    'Atención por WhatsApp con IA: qué preguntar antes de contratar, qué debe pasar el bot a una persona y cómo medir si vale la pena',
     'Extensión de navegador desde cero: Manifest V3, el service worker que se duerme y el estado que desaparece entre pestañas',
+    'Contrato de software a medida: alcance, propiedad del código, mantenimiento y qué debe estar por escrito antes de pagar la primera cuota',
+    'Pedidos por WhatsApp del catálogo al ERP: carrito, stock y pago sin que el vendedor vuelva a escribir nada',
+    'App de escritorio que se actualiza sola: instalador firmado, canal de actualización y cómo volver atrás cuando la versión nueva falla',
   ],
 };
 
