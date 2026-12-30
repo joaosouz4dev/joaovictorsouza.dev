@@ -87,7 +87,7 @@ const pt = {
             'Qualidade do número: a Meta mede em tempo real bloqueios, denúncias e marcações de spam. Um pico de disparo para uma lista fria derruba a qualidade rápido, e qualidade baixa rebaixa o tier.',
             'Risco de block: qualidade vermelha somada a volume agressivo leva a Meta a restringir ou banir o número, derrubando inclusive as mensagens transacionais legítimas.',
             'Erros 429 em cascata: estourar o rate limit gera 429 em massa; sem backpressure, o retry ingênuo realimenta a tempestade e degrada a taxa de entrega geral.',
-            'Custo e janela: conversas têm custo e janela de 24h. Disparar fora do ritmo desperdiça tier útil e pode estourar orçamento sem entregar mais rápido de fato.',
+            'Custo: a Meta cobra cada template de marketing entregue, sem pacote por conversa. Disparar fora do ritmo desperdiça tier útil e pode estourar orçamento sem entregar mais rápido de fato.',
           ],
         },
         {
@@ -386,7 +386,7 @@ const en = {
             'Number quality: Meta measures blocks, reports and spam flags in real time. A burst send to a cold list drops quality fast, and low quality downgrades the tier.',
             'Block risk: red quality plus aggressive volume leads Meta to restrict or ban the number, taking down even the legitimate transactional messages.',
             'Cascading 429 errors: blowing past the rate limit produces mass 429; without backpressure, naive retry feeds the storm and degrades the overall delivery rate.',
-            'Cost and window: conversations have a cost and a 24h window. Firing off-pace wastes useful tier and may blow the budget without actually delivering faster.',
+            'Cost: Meta charges for each marketing template delivered, with no per-conversation bundle. Firing off-pace wastes useful tier and may blow the budget without actually delivering faster.',
           ],
         },
         {
@@ -685,7 +685,7 @@ const es = {
             'Calidad del número: Meta mide en tiempo real bloqueos, denuncias y marcas de spam. Un pico de disparo a una lista fría derrumba la calidad rápido, y la calidad baja rebaja el tier.',
             'Riesgo de block: calidad roja sumada a volumen agresivo lleva a Meta a restringir o banear el número, tumbando incluso los mensajes transaccionales legítimos.',
             'Errores 429 en cascada: superar el rate limit genera 429 en masa; sin backpressure, el retry ingenuo realimenta la tormenta y degrada la tasa de entrega general.',
-            'Costo y ventana: las conversaciones tienen costo y ventana de 24h. Disparar fuera de ritmo desperdicia tier útil y puede reventar el presupuesto sin entregar más rápido en realidad.',
+            'Costo: Meta cobra cada plantilla de marketing entregada, sin paquete por conversación. Disparar fuera de ritmo desperdicia tier útil y puede reventar el presupuesto sin entregar más rápido en realidad.',
           ],
         },
         {

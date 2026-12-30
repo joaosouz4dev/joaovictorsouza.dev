@@ -4294,29 +4294,29 @@ const publishedPostDefinitions = [
   {
     slug: 'chamadas-voz-whatsapp-baileys-caller',
     date: '2026-06-16',
-    readTime: '10 min',
+    readTime: '13 min',
     keywords: {
-      pt: 'baileys, baileys-caller, chamada de voz whatsapp, whatsapp web, nao oficial',
-      en: 'baileys, baileys-caller, whatsapp voice call, whatsapp web, unofficial',
-      es: 'baileys, baileys-caller, llamada de voz whatsapp, whatsapp web, no oficial',
+      pt: 'whatsapp calling api, chamada de voz whatsapp cloud api, permissão de chamada whatsapp, baileys, baileys-caller',
+      en: 'whatsapp calling api, whatsapp cloud api voice calls, whatsapp call permission, baileys, baileys-caller',
+      es: 'whatsapp calling api, llamadas de voz whatsapp cloud api, permiso de llamada whatsapp, baileys, baileys-caller',
     },
     content: {
       pt: {
-        title: 'Chamadas de voz no WhatsApp com baileys-caller',
+        title: 'Chamadas de voz no WhatsApp: Calling API oficial ou baileys-caller?',
         excerpt:
-          'Como originar chamadas de voz no WhatsApp via Baileys, os trade-offs frente à Cloud API oficial e como mitigar o risco.',
+          'A Cloud API oficial já liga para o cliente, inclusive de números do Brasil. Veja requisitos, permissão, limites e cobrança, e quando o baileys-caller ainda faz sentido.',
         category: 'WhatsApp Avançado',
       },
       en: {
-        title: 'WhatsApp voice calls with baileys-caller',
+        title: 'WhatsApp voice calls: official Calling API or baileys-caller?',
         excerpt:
-          'How to originate WhatsApp voice calls via Baileys, the trade-offs versus the official Cloud API and how to mitigate risk.',
+          'The official Cloud API can already call your customers, including from Brazilian numbers. See requirements, permission, limits and pricing, and when baileys-caller still makes sense.',
         category: 'Advanced WhatsApp',
       },
       es: {
-        title: 'Llamadas de voz en WhatsApp con baileys-caller',
+        title: 'Llamadas de voz en WhatsApp: ¿Calling API oficial o baileys-caller?',
         excerpt:
-          'Como originar llamadas de voz en WhatsApp via Baileys, los trade-offs frente a la Cloud API oficial y como mitigar el riesgo.',
+          'La Cloud API oficial ya puede llamar a tus clientes. Mira los requisitos, el permiso, los límites y el cobro, y cuándo baileys-caller todavía tiene sentido.',
         category: 'WhatsApp Avanzado',
       },
     },
@@ -4715,29 +4715,29 @@ const publishedPostDefinitions = [
   {
     slug: 'custos-whatsapp-cloud-api-otimizacao',
     date: '2026-01-30',
-    readTime: '7 min',
+    readTime: '10 min',
     keywords: {
-      pt: 'custos whatsapp api, templates, operacao',
-      en: 'whatsapp api costs, templates, operations',
-      es: 'costos whatsapp api, plantillas, operacion',
+      pt: 'custos whatsapp api, cobrança por mensagem whatsapp, mensagens de service, janela de 24 horas, free entry point, templates',
+      en: 'whatsapp api costs, whatsapp per-message pricing, service messages, 24-hour window, free entry point, templates',
+      es: 'costos whatsapp api, cobro por mensaje whatsapp, mensajes de service, ventana de 24 horas, free entry point, plantillas',
     },
     content: {
       pt: {
-        title: 'Custos na WhatsApp Cloud API: como otimizar sem degradar experiência',
+        title: 'Custos na WhatsApp Cloud API: como funciona a cobrança por mensagem e como gastar menos',
         excerpt:
-          'Regras práticas para reduzir desperdício de conversas e melhorar taxa de resolução por jornada.',
+          'A Meta cobra por mensagem entregue e, desde outubro de 2026, também pelas respostas de atendimento. Veja o que ainda é grátis, onde o dinheiro vaza e como medir custo por jornada resolvida.',
         category: 'Operação',
       },
       en: {
-        title: 'WhatsApp Cloud API costs: how to optimize without degrading experience',
+        title: 'WhatsApp Cloud API costs: how per-message billing works and how to spend less',
         excerpt:
-          'Practical rules to reduce conversation waste and improve resolution rate by journey.',
+          'Meta charges per delivered message and, since October 2026, for support replies too. See what is still free, where the money leaks and how to measure cost per resolved journey.',
         category: 'Operations',
       },
       es: {
-        title: 'Costos en WhatsApp Cloud API: como optimizar sin degradar la experiencia',
+        title: 'Costos en WhatsApp Cloud API: cómo funciona el cobro por mensaje y cómo gastar menos',
         excerpt:
-          'Reglas practicas para reducir desperdicio de conversaciones y mejorar tasa de resolucion por jornada.',
+          'Meta cobra por mensaje entregado y, desde octubre de 2026, también por las respuestas de atención. Mira qué sigue siendo gratis, dónde se fuga el dinero y cómo medir el costo por jornada resuelta.',
         category: 'Operacion',
       },
     },

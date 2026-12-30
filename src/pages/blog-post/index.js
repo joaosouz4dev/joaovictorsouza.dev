@@ -54,48 +54,29 @@ function Preformatted({ value, type }) {
   );
 }
 
-const withBreaks = (parts) =>
-  parts.map((part, i) => (
+// Celula de tabela so quebra entre palavras. Para identificadores (snake_case,
+// metrica@k) entra um <wbr> depois de "_" e antes de "@". Trechos longos sem espaco
+// tambem quebram depois de "/", antes de "(", "->" e "." seguido de letra, e no
+// camelCase. Sem lookbehind: Safari anterior ao 16.4 nao aceita.
+const LONG_TOKEN = /\S{15,}/g;
+const BREAK = '\u200b';
+
+function textWithBreaks(text) {
+  const marked = String(text)
+    .replace(LONG_TOKEN, (token) =>
+      token
+        .replace(/\/(?=[^_/])/g, `$&${BREAK}`)
+        .replace(/([\p{L}\p{N})])(?=\(|->|\.\p{L})/gu, `$1${BREAK}`)
+        .replace(/(\p{Ll})(?=\p{Lu})/gu, `$1${BREAK}`)
+    )
+    .replace(/_(?=[^\s_])/g, `$&${BREAK}`)
+    .replace(/([^\s\u200b])(?=@)/g, `$1${BREAK}`);
+  return marked.split(BREAK).map((part, i) => (
     <React.Fragment key={i}>
       {i > 0 && <wbr />}
       {part}
     </React.Fragment>
   ));
-
-// Cabecalho de tabela so quebra entre palavras. Para identificadores longos
-// (snake_case, metrica@k) entra um <wbr> depois de "_" e antes de "@".
-function headerWithBreaks(text) {
-  const parts = [];
-  let current = '';
-  for (const char of String(text)) {
-    if (char === '@' && current) {
-      parts.push(current);
-      current = '';
-    }
-    current += char;
-    if (char === '_') {
-      parts.push(current);
-      current = '';
-    }
-  }
-  if (current) parts.push(current);
-  return withBreaks(parts);
-}
-
-// Celula do corpo tambem so quebra entre palavras. Em trechos longos sem espaco
-// entra um <wbr> depois de "_" e "/", antes de "@", "(", "->" e "." seguido de
-// letra, e no camelCase. Sem lookbehind: Safari anterior ao 16.4 nao aceita.
-const LONG_TOKEN = /\S{15,}/g;
-const BREAK = '\u200b';
-
-function cellWithBreaks(text) {
-  const marked = String(text).replace(LONG_TOKEN, (token) =>
-    token
-      .replace(/[_/](?=[^_/])/g, `$&${BREAK}`)
-      .replace(/([\p{L}\p{N})])(?=@|\(|->|\.\p{L})/gu, `$1${BREAK}`)
-      .replace(/(\p{Ll})(?=\p{Lu})/gu, `$1${BREAK}`)
-  );
-  return withBreaks(marked.split(BREAK));
 }
 
 function TableBlock({ columns, rows }) {
@@ -117,7 +98,7 @@ function TableBlock({ columns, rows }) {
                 key={i}
                 className="text-left p-4 font-mono text-eyebrow uppercase text-muted-foreground [overflow-wrap:normal]"
               >
-                {headerWithBreaks(col)}
+                {textWithBreaks(col)}
               </th>
             ))}
           </tr>
@@ -134,7 +115,7 @@ function TableBlock({ columns, rows }) {
                       : 'p-4 text-muted-foreground align-top [overflow-wrap:normal]'
                   }
                 >
-                  {cellWithBreaks(cell)}
+                  {textWithBreaks(cell)}
                 </td>
               ))}
             </tr>
