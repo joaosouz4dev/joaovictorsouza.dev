@@ -54,24 +54,24 @@ function Preformatted({ value, type }) {
   );
 }
 
-// Celula de tabela so quebra entre palavras. Para identificadores longos
-// (snake_case, metrica@k) entra um <wbr> depois de "_" e antes de "@".
+// Celula de tabela so quebra entre palavras. Para identificadores (snake_case,
+// metrica@k) entra um <wbr> depois de "_" e antes de "@". Trechos longos sem espaco
+// tambem quebram depois de "/", antes de "(", "->" e "." seguido de letra, e no
+// camelCase. Sem lookbehind: Safari anterior ao 16.4 nao aceita.
+const LONG_TOKEN = /\S{15,}/g;
+const BREAK = '\u200b';
+
 function textWithBreaks(text) {
-  const parts = [];
-  let current = '';
-  for (const char of String(text)) {
-    if (char === '@' && current) {
-      parts.push(current);
-      current = '';
-    }
-    current += char;
-    if (char === '_') {
-      parts.push(current);
-      current = '';
-    }
-  }
-  if (current) parts.push(current);
-  return parts.map((part, i) => (
+  const marked = String(text)
+    .replace(LONG_TOKEN, (token) =>
+      token
+        .replace(/\/(?=[^_/])/g, `$&${BREAK}`)
+        .replace(/([\p{L}\p{N})])(?=\(|->|\.\p{L})/gu, `$1${BREAK}`)
+        .replace(/(\p{Ll})(?=\p{Lu})/gu, `$1${BREAK}`)
+    )
+    .replace(/_(?=[^\s_])/g, `$&${BREAK}`)
+    .replace(/([^\s\u200b])(?=@)/g, `$1${BREAK}`);
+  return marked.split(BREAK).map((part, i) => (
     <React.Fragment key={i}>
       {i > 0 && <wbr />}
       {part}
