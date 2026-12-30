@@ -283,11 +283,26 @@ const pt = {
     schemaName: 'Produtos da JVS Software',
     seoTitle: 'Produtos | JVS Software',
     seoDescription:
-      'Ferramentas e apps próprios da JVS Software: CamFX, Lifelog, Mornio e Lume Piano. Pequenos produtos feitos por quem também desenvolve software sob medida.',
+      'Produtos da JVS Software: WPPConnect Cloud, JVS Clínicas e JVS Sites, produtos novos em validação como PisoCerto e GlosaZero, e apps gratuitos como CamFX e Lume Piano.',
     heroTitle: 'Produtos próprios da JVS Software',
     heroDescription:
-      'Ferramentas e apps pequenos que construímos para resolver problemas do dia a dia. Abertos, diretos e feitos com o mesmo cuidado dos projetos para clientes.',
+      'Serviços por assinatura, produtos novos em validação e apps gratuitos. Tudo feito com o mesmo cuidado dos projetos para clientes.',
     highlightsLabel: 'Destaques',
+    groups: {
+      services: {
+        title: 'Serviços e assinaturas',
+        description: 'O que a JVS Software vende e mantém no ar.',
+      },
+      validation: {
+        title: 'Em validação',
+        description:
+          'Produtos novos, no ar para os primeiros testes. Ainda estamos conversando com os primeiros clientes, então preço e escopo podem mudar.',
+      },
+      free: {
+        title: 'Gratuitos',
+        description: 'Apps pequenos que fizemos para uso próprio e deixamos abertos para quem quiser usar.',
+      },
+    },
     ctaTitle: 'Precisa de algo sob medida?',
     ctaDescription:
       'Se nenhum destes resolve o seu caso, a JVS Software desenvolve sites, apps, automações e integrações com IA para a sua empresa.',
