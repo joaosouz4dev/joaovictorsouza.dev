@@ -1,31 +1,88 @@
 const pt = {
   intro:
-    'A Cloud API oficial do WhatsApp é excelente para mensagens, templates e webhooks, mas tem um limite claro: ela não permite originar chamadas de voz arbitrárias a partir do seu sistema. Quando o caso de uso exige isso (um callback de atendimento, uma confirmação por voz, um alerta urgente), o caminho passa por bibliotecas não oficiais baseadas em Baileys, como o baileys-caller. Este artigo mostra como iniciar chamadas de voz programaticamente, como o Baileys funciona por baixo dos panos e, principalmente, quando esse trade-off (solução não oficial versus Cloud API oficial) realmente vale a pena.',
+    'A WhatsApp Cloud API oficial faz e recebe chamadas de voz. Com a Calling API, o seu sistema liga para o cliente pelo mesmo número das mensagens, desde que ele tenha dado permissão, e isso vale para números do Brasil. Por isso, bibliotecas não oficiais baseadas em Baileys, como o baileys-caller, deixaram de ser o caminho padrão para um callback, uma confirmação ou um alerta por voz. Este artigo mostra o que o canal oficial exige, como o baileys-caller funciona por baixo dos panos e em quais casos restritos ele ainda faz sentido.',
   sections: [
     {
-      title: 'O gap: a Cloud API oficial não origina chamadas de voz',
+      title: 'A Cloud API oficial também origina chamadas de voz',
       blocks: [
         {
           type: 'paragraph',
           value:
-            'A Cloud API oficial cobre o envio e o recebimento de mensagens, templates aprovados, mídias e webhooks de status. Ela não expõe um endpoint para o seu backend discar uma chamada de voz para um número. Para alguns casos de uso (confirmar uma entrega por voz, fazer um callback automático de atendimento, disparar um alerta que precisa tocar como uma ligação), essa lacuna é um bloqueio real, e é aí que entram bibliotecas baseadas no protocolo do WhatsApp Web.',
+            'Além de mensagens, templates, mídias e webhooks, a Cloud API tem a Calling API, com dois tipos de chamada: as iniciadas pelo usuário, que liga para a empresa, e as iniciadas pela empresa, em que o seu backend liga para o usuário. Confirmar uma entrega por voz, retornar um atendimento ou disparar um alerta que toca como ligação cabem no canal oficial. O que ele não permite é ligar para qualquer número sem autorização: no Brasil, o usuário precisa aceitar antes.',
         },
         {
           type: 'paragraph',
           value:
-            'Baileys é uma biblioteca Node.js que fala o protocolo do WhatsApp Web via WebSocket. Ela não é a Cloud API oficial: roda em cima de uma sessão pareada (como se fosse o seu WhatsApp Web), o que abre portas que a API oficial fecha, mas também traz riscos que a API oficial não tem. O baileys-caller (https://github.com/SheIITear/baileys-caller) é um projeto focado em iniciar e gerenciar chamadas de voz e vídeo em cima dessa sessão Baileys.',
+            'Baileys é uma biblioteca Node.js que fala o protocolo do WhatsApp Web via WebSocket. Ela não é a Cloud API oficial: roda em cima de uma sessão pareada (como se fosse o seu WhatsApp Web), sem passar pelos requisitos da Meta, mas com riscos que a API oficial não tem. O baileys-caller (https://github.com/SheIITear/baileys-caller) é um projeto focado em originar chamadas de voz individuais em cima dessa sessão. Pelo README do projeto, ele não faz vídeo, não liga para grupos e não recebe chamadas.',
         },
         {
           type: 'table',
           columns: ['Critério', 'Cloud API oficial', 'Baileys / baileys-caller'],
           rows: [
             ['Oficial', 'Sim, suportada pela Meta', 'Não, biblioteca da comunidade'],
-            ['Chamadas de voz', 'Não origina chamadas', 'Inicia chamadas de voz e vídeo'],
+            ['Chamadas de voz', 'Recebe e origina, com permissão do usuário', 'Só origina chamadas de voz individuais'],
+            ['Países', 'Inclui o Brasil; números de EUA, Canadá, Egito, Vietnã e Nigéria só recebem', 'Qualquer conta pareada, sem garantia de funcionar'],
             ['Estabilidade', 'Alta, contrato versionado', 'Frágil, quebra quando o protocolo muda'],
             ['Risco de ban', 'Baixo, dentro do ToS', 'Alto, fora do ToS oficial'],
             ['Custo', 'Por mensagem entregue; chamadas têm tarifa própria', 'Infra própria, sem taxa por chamada'],
             ['Suporte', 'Documentação e suporte Meta', 'Comunidade, sem garantia'],
           ],
+        },
+      ],
+    },
+    {
+      title: 'Como ligar pela Calling API: requisitos, permissão e limites',
+      blocks: [
+        {
+          type: 'paragraph',
+          value:
+            'As regras abaixo são da documentação da Meta (https://developers.facebook.com/documentation/business-messaging/whatsapp/calling), consultada em 30 de dezembro de 2026. Para originar chamadas pelo canal oficial, o número da empresa precisa cumprir estes pontos:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Número em uso na Cloud API, e não no aplicativo WhatsApp Business.',
+            'Limite de mensagens de pelo menos 2.000 destinatários únicos por dia. Portfólios novos começam em 250. Números públicos de teste dispensam esse mínimo.',
+            'Recurso de chamadas ativado no número (vem desligado), app inscrito no webhook calls, a menos que você use SIP, e forma de pagamento válida.',
+            'País do número da empresa: chamadas iniciadas pela empresa funcionam onde a Cloud API existe, exceto para números dos Estados Unidos, Canadá, Egito, Vietnã e Nigéria. O Brasil não está entre as exceções, então um número +55 pode ligar.',
+            'Permissão do usuário: ele autoriza por 7 dias ou de forma permanente, e pode revogar quando quiser. Você pede por mensagem, livre ou template. Ele também pode autorizar pelo perfil da empresa ou ao ligar para você, se a opção de retorno estiver ativa.',
+            'Limites por usuário: 1 pedido de permissão a cada 24 horas e 2 a cada 7 dias, até 100 chamadas atendidas a cada 24 horas. Quatro chamadas seguidas sem resposta revogam a permissão.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          value:
+            'Há uma exceção à permissão prévia: números elegíveis da Colômbia e do México entram em um modelo baseado em qualidade, que começa em 1.000 tentativas por dia para usuários que ainda não autorizaram. No Brasil, a permissão continua obrigatória. O fluxo básico tem duas requisições:',
+        },
+        {
+          type: 'code',
+          value: `// 1. Pede permissão (mensagem livre, dentro da janela de 24 horas)
+// POST /<PHONE_NUMBER_ID>/messages
+{
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "5511988888888",
+  "type": "interactive",
+  "interactive": {
+    "type": "call_permission_request",
+    "action": { "name": "call_permission_request" },
+    "body": { "text": "Podemos ligar para confirmar a sua entrega?" }
+  }
+}
+
+// 2. Depois do aceite, origina a chamada
+// POST /<PHONE_NUMBER_ID>/calls
+{
+  "messaging_product": "whatsapp",
+  "to": "5511988888888",
+  "action": "connect",
+  "session": { "sdp_type": "offer", "sdp": "<SDP RFC 8866>" }
+}`,
+        },
+        {
+          type: 'paragraph',
+          value:
+            'A resposta SDP chega pelo webhook calls, e o áudio trafega por WebRTC. Se você já tem um PABX ou uma central, pode usar SIP no lugar da Graph API. Sem permissão, a API devolve o erro 138006. No custo, chamadas recebidas são gratuitas. As iniciadas pela empresa são cobradas em blocos de seis segundos, conforme o país do destinatário e a faixa de volume do mês, e o pedido de permissão é cobrado como mensagem. Quem fatura em reais tem tabela em BRL desde 1º de julho de 2026.',
         },
       ],
     },
@@ -131,7 +188,7 @@ async function ligar(caller, destino) {
             'Risco de ban do número: use um número dedicado e descartável, nunca o número principal do negócio ou um número pessoal.',
             'Instabilidade do protocolo: quando o WhatsApp muda o protocolo do Web, a biblioteca pode parar de funcionar até ser atualizada. Tenha um plano para indisponibilidade.',
             'Rate limit próprio: limite a frequência de chamadas (por minuto e por destino) para não parecer comportamento automatizado abusivo, que acelera o ban.',
-            'Consentimento do destinatário: só ligue para quem aceitou receber chamadas. Chamadas não solicitadas geram denúncias, que também aceleram o ban.',
+            'Consentimento do destinatário: só ligue para quem aceitou receber chamadas. A biblioteca não tem o controle de permissão da Calling API, então pedir e registrar o aceite fica por sua conta. Chamadas não solicitadas geram denúncias, que também aceleram o ban.',
             'Sessão isolada: rode a sessão Baileys isolada, com auth state protegido, para conter o impacto se a credencial vazar.',
           ],
         },
@@ -143,16 +200,16 @@ async function ligar(caller, destino) {
         {
           type: 'paragraph',
           value:
-            'A regra prática é simples: só use baileys-caller se o valor de negócio justificar o risco de ban e a manutenção contínua. Para produção crítica, prefira sempre um canal de voz oficial (telefonia, SIP, provedores de voz) e deixe o WhatsApp para mensagens via Cloud API.',
+            'A regra prática é simples: comece pela Calling API. Ela atende a maioria dos casos que antes levavam ao baileys-caller, sem colocar o número em risco. A biblioteca não oficial fica para situações em que o canal oficial não está disponível e perder o número não causa prejuízo.',
         },
         {
           type: 'list',
           items: [
-            'Use se: for um piloto, um caso de uso de baixo volume, com número dedicado e tolerância explícita a quedas e ban.',
-            'Use se: o valor da chamada por voz no WhatsApp for alto o suficiente para compensar a infra e a manutenção contínua.',
-            'NÃO use se: o fluxo for crítico para receita ou compliance e não puder tolerar indisponibilidade ou perda do número.',
-            'NÃO use se: existir um canal de voz oficial (telefonia ou provedor de voz) que atenda o mesmo caso de uso com previsibilidade.',
-            'NÃO use se: você não puder garantir consentimento do destinatário e rate limit responsável.',
+            'Use a Calling API se: o número da empresa é do Brasil ou de outro país atendido, está na Cloud API e o cliente pode autorizar a chamada. Vale para callback, confirmação, alerta e agente de voz.',
+            'Considere o baileys-caller se: for estudo, laboratório ou piloto interno de baixo volume, com número dedicado, pessoas que concordaram em receber a chamada e tolerância explícita a quedas e ban.',
+            'Considere com cautela se: o número da empresa é de um país sem chamadas iniciadas pela empresa, como os Estados Unidos. Antes, compare com telefonia ou com um botão para o próprio cliente ligar, que funciona nesses países.',
+            'NÃO use baileys-caller se: o fluxo for crítico para receita ou compliance e não puder tolerar indisponibilidade ou perda do número.',
+            'NÃO use baileys-caller se: a intenção for escapar do pedido de permissão ou dos limites da Meta. Ligar sem consentimento é justamente o que gera denúncia e ban.',
           ],
         },
       ],
@@ -163,14 +220,14 @@ async function ligar(caller, destino) {
         {
           type: 'paragraph',
           value:
-            'Se a decisão for seguir, contenha o risco com arquitetura. O objetivo é isolar a parte frágil e não oficial do resto do sistema, com fallback claro e observabilidade.',
+            'Se a decisão for seguir com o baileys-caller, contenha o risco com arquitetura. O objetivo é isolar a parte frágil e não oficial do resto do sistema, com fallback claro e observabilidade.',
         },
         {
           type: 'ordered',
           items: [
             'Isole a sessão Baileys em um worker dedicado, separado da sua API principal, com o auth state em armazenamento protegido.',
             'Coloque as chamadas atrás de uma fila, para controlar concorrência, aplicar rate limit e nunca disparar tudo de uma vez.',
-            'Defina um fallback explícito: se a sessão Baileys cair ou o número for banido, caia para a Cloud API (mensagem) ou para SMS / telefonia.',
+            'Defina um fallback explícito: se a sessão Baileys cair ou o número for banido, caia para a Calling API em outro número, para uma mensagem pela Cloud API ou para SMS / telefonia.',
             'Registre logging estruturado de cada chamada (destino mascarado, status, duração, motivo de falha) para auditar e detectar degradação cedo.',
             'Monitore a saúde da sessão (connection.update) e alerte quando o pareamento cair, para reagir antes que a fila acumule.',
           ],
@@ -180,6 +237,21 @@ async function ligar(caller, destino) {
   ],
   faq: [
     {
+      question: 'A WhatsApp Cloud API oficial faz chamadas de voz?',
+      answer:
+        'Sim. A Calling API recebe chamadas de usuários e também origina chamadas da empresa para o usuário. Para originar, o número precisa estar na Cloud API, ter limite de pelo menos 2.000 destinatários por dia e contar com a permissão de quem vai receber a ligação.',
+    },
+    {
+      question: 'Funciona com número do Brasil?',
+      answer:
+        'Sim. O Brasil não está na lista de países sem chamadas iniciadas pela empresa, que hoje reúne Estados Unidos, Canadá, Egito, Vietnã e Nigéria. A restrição considera o país do número da empresa, não o do cliente.',
+    },
+    {
+      question: 'Quanto custa ligar pela Calling API?',
+      answer:
+        'Chamadas iniciadas pelo usuário são gratuitas. As iniciadas pela empresa são cobradas por duração, em blocos de seis segundos, com valor definido pelo país do destinatário e pelo volume do mês. Consulte a tabela vigente da Meta antes de estimar.',
+    },
+    {
       question: 'baileys-caller é oficial?',
       answer:
         'Não. É um projeto da comunidade baseado em Baileys, que fala o protocolo do WhatsApp Web via WebSocket. Não tem relação, suporte nem garantia da Meta, e opera fora dos termos de uso oficiais do WhatsApp.',
@@ -187,7 +259,7 @@ async function ligar(caller, destino) {
     {
       question: 'Posso usar em produção?',
       answer:
-        'Tecnicamente sim, mas com ressalvas sérias. Para fluxos críticos de receita ou compliance, prefira um canal de voz oficial. Se mesmo assim usar, faça com número dedicado, fila, rate limit, consentimento do destinatário e fallback para Cloud API ou telefonia.',
+        'Tecnicamente sim, mas com ressalvas sérias. Para produção, prefira a Calling API da Cloud API ou telefonia. Se mesmo assim usar, faça com número dedicado, fila, rate limit, consentimento do destinatário e fallback para um canal oficial.',
     },
     {
       question: 'Qual o risco de ban?',
@@ -196,9 +268,9 @@ async function ligar(caller, destino) {
     },
   ],
   conclusion: {
-    title: 'Use o trade-off com os olhos abertos',
+    title: 'Comece pelo canal oficial',
     description:
-      'O baileys-caller resolve um gap real (originar chamadas de voz que a Cloud API não permite), mas cobra esse poder em risco de ban e manutenção contínua. Trate como solução não oficial, isole a sessão, tenha fallback e só siga quando o valor justificar o risco.',
+      'A Cloud API já origina chamadas de voz, inclusive de números do Brasil, com permissão do usuário e tarifa por duração. O baileys-caller fica para estudo e pilotos em que perder o número é aceitável. Se seguir com ele, isole a sessão, tenha fallback e trate a solução como não oficial.',
     cta: 'Quer avaliar se chamadas de voz no WhatsApp fazem sentido no seu caso? Vamos conversar.',
   },
   related: [
@@ -215,32 +287,89 @@ async function ligar(caller, destino) {
 
 const en = {
   intro:
-    "WhatsApp's official Cloud API is excellent for messages, templates and webhooks, but it has a clear limit: it does not let you originate arbitrary voice calls from your system. When the use case requires it (a support callback, a voice confirmation, an urgent alert), the path goes through unofficial libraries based on Baileys, such as baileys-caller. This article shows how to start voice calls programmatically, how Baileys works under the hood and, above all, when this trade-off (unofficial solution versus official Cloud API) is actually worth it.",
+    'The official WhatsApp Cloud API places and receives voice calls. With the Calling API, your system calls customers from the same number you use for messages, as long as they have granted permission, and that includes Brazilian numbers. So unofficial libraries based on Baileys, such as baileys-caller, are no longer the default path for a callback, a confirmation or a voice alert. This article shows what the official channel requires, how baileys-caller works under the hood and the narrow cases where it still makes sense.',
   sections: [
     {
-      title: 'The gap: the official Cloud API does not originate voice calls',
+      title: 'The official Cloud API can place voice calls too',
       blocks: [
         {
           type: 'paragraph',
           value:
-            'The official Cloud API covers sending and receiving messages, approved templates, media and status webhooks. It does not expose an endpoint for your backend to dial a voice call to a number. For some use cases (confirming a delivery by voice, doing an automatic support callback, firing an alert that needs to ring like a phone call), this gap is a real blocker, and that is where libraries based on the WhatsApp Web protocol come in.',
+            'Besides messages, templates, media and webhooks, the Cloud API includes the Calling API, with two kinds of call: user-initiated, where the customer calls the business, and business-initiated, where your backend calls the customer. Confirming a delivery by voice, returning a support request or firing an alert that rings like a phone call all fit the official channel. What it does not allow is calling any number without authorization: in Brazil, the user has to accept first.',
         },
         {
           type: 'paragraph',
           value:
-            'Baileys is a Node.js library that speaks the WhatsApp Web protocol over a WebSocket. It is not the official Cloud API: it runs on top of a paired session (as if it were your WhatsApp Web), which opens doors the official API closes, but also brings risks the official API does not have. baileys-caller (https://github.com/SheIITear/baileys-caller) is a project focused on initiating and managing voice and video calls on top of that Baileys session.',
+            'Baileys is a Node.js library that speaks the WhatsApp Web protocol over a WebSocket. It is not the official Cloud API: it runs on top of a paired session (as if it were your WhatsApp Web), without going through Meta requirements, but with risks the official API does not have. baileys-caller (https://github.com/SheIITear/baileys-caller) is a project focused on placing one-to-one voice calls on top of that session. According to the project README, it does not support video, group calls or incoming calls.',
         },
         {
           type: 'table',
           columns: ['Criterion', 'Official Cloud API', 'Baileys / baileys-caller'],
           rows: [
             ['Official', 'Yes, supported by Meta', 'No, community library'],
-            ['Voice calls', 'Does not originate calls', 'Initiates voice and video calls'],
+            ['Voice calls', 'Receives and places calls, with user permission', 'Only places one-to-one voice calls'],
+            ['Countries', 'Includes Brazil; numbers from the US, Canada, Egypt, Vietnam and Nigeria can only receive', 'Any paired account, with no guarantee it works'],
             ['Stability', 'High, versioned contract', 'Fragile, breaks when protocol changes'],
             ['Ban risk', 'Low, within the ToS', 'High, outside the official ToS'],
             ['Cost', 'Per delivered message; calls are priced separately', 'Own infra, no per-call fee'],
             ['Support', 'Meta docs and support', 'Community, no guarantee'],
           ],
+        },
+      ],
+    },
+    {
+      title: 'Calling through the Calling API: requirements, permission and limits',
+      blocks: [
+        {
+          type: 'paragraph',
+          value:
+            "The rules below come from Meta's documentation (https://developers.facebook.com/documentation/business-messaging/whatsapp/calling), checked on December 30, 2026. To originate calls through the official channel, the business number has to meet these points:",
+        },
+        {
+          type: 'list',
+          items: [
+            'The number is in use on the Cloud API, not on the WhatsApp Business app.',
+            'A messaging limit of at least 2,000 unique recipients per day. New portfolios start at 250. Public test numbers are exempt from this minimum.',
+            'Calling enabled on the number (it is off by default), an app subscribed to the calls webhook, unless you use SIP, and a valid payment method.',
+            'Country of the business number: business-initiated calls work wherever the Cloud API is available, except for numbers from the United States, Canada, Egypt, Vietnam and Nigeria. Brazil is not among the exceptions, so a +55 number can place calls.',
+            'User permission: the user allows calls for 7 days or permanently, and can revoke that at any time. You ask with a message, free-form or template. The user can also allow calls from the business profile, or by calling you if the callback setting is on.',
+            'Limits per user: 1 permission request every 24 hours and 2 every 7 days, and up to 100 connected calls every 24 hours. Four unanswered calls in a row revoke the permission.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          value:
+            'There is one exception to prior permission: eligible numbers from Colombia and Mexico join a quality-based model, which starts at 1,000 call attempts per day to users who have not granted permission yet. In Brazil, permission is still required. The basic flow takes two requests:',
+        },
+        {
+          type: 'code',
+          value: `// 1. Ask for permission (free-form message, inside the 24-hour window)
+// POST /<PHONE_NUMBER_ID>/messages
+{
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "5511988888888",
+  "type": "interactive",
+  "interactive": {
+    "type": "call_permission_request",
+    "action": { "name": "call_permission_request" },
+    "body": { "text": "Can we call you to confirm your delivery?" }
+  }
+}
+
+// 2. Once accepted, place the call
+// POST /<PHONE_NUMBER_ID>/calls
+{
+  "messaging_product": "whatsapp",
+  "to": "5511988888888",
+  "action": "connect",
+  "session": { "sdp_type": "offer", "sdp": "<SDP RFC 8866>" }
+}`,
+        },
+        {
+          type: 'paragraph',
+          value:
+            'The SDP answer arrives through the calls webhook, and audio flows over WebRTC. If you already run a PBX or a contact center, you can use SIP instead of the Graph API. Without permission, the API returns error 138006. On cost, incoming calls are free. Business-initiated calls are billed in six-second increments, based on the recipient country and the monthly volume tier, and the permission request is billed as a message. Accounts billed in Brazilian reais have had a BRL rate card since July 1, 2026.',
         },
       ],
     },
@@ -346,7 +475,7 @@ async function call(caller, target) {
             'Number ban risk: use a dedicated, disposable number, never the main business number or a personal one.',
             'Protocol instability: when WhatsApp changes the Web protocol, the library may stop working until it is updated. Have a plan for downtime.',
             'Your own rate limit: limit call frequency (per minute and per target) so it does not look like abusive automated behavior, which accelerates the ban.',
-            'Recipient consent: only call those who agreed to receive calls. Unsolicited calls generate reports, which also accelerate the ban.',
+            'Recipient consent: only call those who agreed to receive calls. The library has nothing like the Calling API permission control, so asking for and recording consent is up to you. Unsolicited calls generate reports, which also accelerate the ban.',
             'Isolated session: run the Baileys session isolated, with protected auth state, to contain the impact if the credential leaks.',
           ],
         },
@@ -358,16 +487,16 @@ async function call(caller, target) {
         {
           type: 'paragraph',
           value:
-            'The practical rule is simple: only use baileys-caller if the business value justifies the ban risk and the ongoing maintenance. For critical production, always prefer an official voice channel (telephony, SIP, voice providers) and keep WhatsApp for messages via the Cloud API.',
+            'The practical rule is simple: start with the Calling API. It covers most of the cases that used to lead to baileys-caller, without putting the number at risk. The unofficial library is for situations where the official channel is not available and losing the number does no harm.',
         },
         {
           type: 'list',
           items: [
-            'Use if: it is a pilot, a low-volume use case, with a dedicated number and explicit tolerance for outages and bans.',
-            'Use if: the value of a WhatsApp voice call is high enough to offset the infra and the ongoing maintenance.',
-            'Do NOT use if: the flow is critical for revenue or compliance and cannot tolerate downtime or loss of the number.',
-            'Do NOT use if: there is an official voice channel (telephony or voice provider) that serves the same use case with predictability.',
-            'Do NOT use if: you cannot guarantee recipient consent and a responsible rate limit.',
+            'Use the Calling API if: the business number is from Brazil or another supported country, is on the Cloud API and the customer can authorize the call. This covers callbacks, confirmations, alerts and voice agents.',
+            'Consider baileys-caller if: it is a study, a lab or a low-volume internal pilot, with a dedicated number, people who agreed to be called and explicit tolerance for outages and bans.',
+            'Consider it with caution if: the business number is from a country without business-initiated calls, such as the United States. First compare it with telephony or with a button that lets the customer call you, which works in those countries.',
+            'Do NOT use baileys-caller if: the flow is critical for revenue or compliance and cannot tolerate downtime or loss of the number.',
+            'Do NOT use baileys-caller if: the goal is to get around the permission request or the Meta limits. Calling without consent is exactly what leads to reports and bans.',
           ],
         },
       ],
@@ -378,14 +507,14 @@ async function call(caller, target) {
         {
           type: 'paragraph',
           value:
-            'If the decision is to proceed, contain the risk with architecture. The goal is to isolate the fragile, unofficial part from the rest of the system, with a clear fallback and observability.',
+            'If you decide to go with baileys-caller, contain the risk with architecture. The goal is to isolate the fragile, unofficial part from the rest of the system, with a clear fallback and observability.',
         },
         {
           type: 'ordered',
           items: [
             'Isolate the Baileys session in a dedicated worker, separate from your main API, with the auth state in protected storage.',
             'Put calls behind a queue to control concurrency, apply rate limiting and never fire everything at once.',
-            'Define an explicit fallback: if the Baileys session drops or the number is banned, fall back to the Cloud API (message) or to SMS / telephony.',
+            'Define an explicit fallback: if the Baileys session drops or the number is banned, fall back to the Calling API on another number, to a Cloud API message or to SMS / telephony.',
             'Record structured logging for each call (masked target, status, duration, failure reason) to audit and detect degradation early.',
             'Monitor session health (connection.update) and alert when pairing drops, so you can react before the queue piles up.',
           ],
@@ -395,6 +524,21 @@ async function call(caller, target) {
   ],
   faq: [
     {
+      question: 'Does the official WhatsApp Cloud API support voice calls?',
+      answer:
+        'Yes. The Calling API receives calls from users and also places calls from the business to the user. To place calls, the number must be on the Cloud API, have a messaging limit of at least 2,000 recipients per day and have permission from the person being called.',
+    },
+    {
+      question: 'Does it work with a Brazilian number?',
+      answer:
+        'Yes. Brazil is not on the list of countries without business-initiated calls, which currently includes the United States, Canada, Egypt, Vietnam and Nigeria. The restriction looks at the country of the business number, not the customer number.',
+    },
+    {
+      question: 'How much does it cost to call through the Calling API?',
+      answer:
+        'User-initiated calls are free. Business-initiated calls are billed by duration, in six-second increments, at a rate set by the recipient country and the monthly volume. Check the current Meta rate card before estimating.',
+    },
+    {
       question: 'Is baileys-caller official?',
       answer:
         'No. It is a community project based on Baileys, which speaks the WhatsApp Web protocol over a WebSocket. It has no relationship, support or guarantee from Meta, and it operates outside the official WhatsApp terms of use.',
@@ -402,7 +546,7 @@ async function call(caller, target) {
     {
       question: 'Can I use it in production?',
       answer:
-        'Technically yes, but with serious caveats. For critical revenue or compliance flows, prefer an official voice channel. If you still use it, do so with a dedicated number, a queue, rate limiting, recipient consent and a fallback to the Cloud API or telephony.',
+        'Technically yes, but with serious caveats. For production, prefer the Cloud API Calling API or telephony. If you still use it, do so with a dedicated number, a queue, rate limiting, recipient consent and a fallback to an official channel.',
     },
     {
       question: 'What is the ban risk?',
@@ -411,9 +555,9 @@ async function call(caller, target) {
     },
   ],
   conclusion: {
-    title: 'Use the trade-off with eyes open',
+    title: 'Start with the official channel',
     description:
-      'baileys-caller solves a real gap (originating voice calls the Cloud API does not allow), but it charges for that power in ban risk and ongoing maintenance. Treat it as an unofficial solution, isolate the session, have a fallback and only proceed when the value justifies the risk.',
+      'The Cloud API already places voice calls, including from Brazilian numbers, with user permission and duration-based pricing. baileys-caller is left for study and for pilots where losing the number is acceptable. If you go with it, isolate the session, have a fallback and treat it as an unofficial solution.',
     cta: 'Want to assess whether WhatsApp voice calls make sense in your case? Let us talk.',
   },
   related: [
@@ -430,32 +574,89 @@ async function call(caller, target) {
 
 const es = {
   intro:
-    'La Cloud API oficial de WhatsApp es excelente para mensajes, plantillas y webhooks, pero tiene un límite claro: no permite originar llamadas de voz arbitrarias desde tu sistema. Cuando el caso de uso lo exige (un callback de atención, una confirmación por voz, una alerta urgente), el camino pasa por bibliotecas no oficiales basadas en Baileys, como baileys-caller. Este artículo muestra cómo iniciar llamadas de voz de forma programática, cómo funciona Baileys por debajo y, sobre todo, cuándo este trade-off (solución no oficial versus Cloud API oficial) realmente vale la pena.',
+    'La WhatsApp Cloud API oficial hace y recibe llamadas de voz. Con la Calling API, tu sistema llama al cliente desde el mismo número de los mensajes, siempre que haya dado permiso, y eso incluye números de Brasil, México y Colombia. Por eso, las bibliotecas no oficiales basadas en Baileys, como baileys-caller, dejaron de ser el camino por defecto para un callback, una confirmación o una alerta por voz. Este artículo muestra qué exige el canal oficial, cómo funciona baileys-caller por debajo y en qué casos puntuales todavía tiene sentido.',
   sections: [
     {
-      title: 'El gap: la Cloud API oficial no origina llamadas de voz',
+      title: 'La Cloud API oficial también origina llamadas de voz',
       blocks: [
         {
           type: 'paragraph',
           value:
-            'La Cloud API oficial cubre el envío y la recepción de mensajes, plantillas aprobadas, medios y webhooks de estado. No expone un endpoint para que tu backend marque una llamada de voz a un número. Para algunos casos de uso (confirmar una entrega por voz, hacer un callback automático de atención, disparar una alerta que necesita sonar como una llamada), esa brecha es un bloqueo real, y ahí entran las bibliotecas basadas en el protocolo de WhatsApp Web.',
+            'Además de mensajes, plantillas, medios y webhooks, la Cloud API incluye la Calling API, con dos tipos de llamada: las iniciadas por el usuario, que llama a la empresa, y las iniciadas por la empresa, en las que tu backend llama al usuario. Confirmar una entrega por voz, devolver una consulta de atención o disparar una alerta que suena como una llamada caben en el canal oficial. Lo que no permite es llamar a cualquier número sin autorización: salvo en el modelo por calidad de Colombia y México, el usuario tiene que aceptar antes.',
         },
         {
           type: 'paragraph',
           value:
-            'Baileys es una biblioteca Node.js que habla el protocolo de WhatsApp Web por WebSocket. No es la Cloud API oficial: corre sobre una sesión emparejada (como si fuera tu WhatsApp Web), lo que abre puertas que la API oficial cierra, pero también trae riesgos que la API oficial no tiene. baileys-caller (https://github.com/SheIITear/baileys-caller) es un proyecto enfocado en iniciar y gestionar llamadas de voz y vídeo sobre esa sesión Baileys.',
+            'Baileys es una biblioteca Node.js que habla el protocolo de WhatsApp Web por WebSocket. No es la Cloud API oficial: corre sobre una sesión emparejada (como si fuera tu WhatsApp Web), sin pasar por los requisitos de Meta, pero con riesgos que la API oficial no tiene. baileys-caller (https://github.com/SheIITear/baileys-caller) es un proyecto enfocado en originar llamadas de voz individuales sobre esa sesión. Según el README del proyecto, no hace vídeo, no llama a grupos y no recibe llamadas.',
         },
         {
           type: 'table',
           columns: ['Criterio', 'Cloud API oficial', 'Baileys / baileys-caller'],
           rows: [
             ['Oficial', 'Sí, soportada por Meta', 'No, biblioteca de la comunidad'],
-            ['Llamadas de voz', 'No origina llamadas', 'Inicia llamadas de voz y vídeo'],
+            ['Llamadas de voz', 'Recibe y origina, con permiso del usuario', 'Solo origina llamadas de voz individuales'],
+            ['Países', 'Incluye Brasil; los números de EE. UU., Canadá, Egipto, Vietnam y Nigeria solo reciben', 'Cualquier cuenta emparejada, sin garantía de que funcione'],
             ['Estabilidad', 'Alta, contrato versionado', 'Frágil, se rompe al cambiar el protocolo'],
             ['Riesgo de ban', 'Bajo, dentro del ToS', 'Alto, fuera del ToS oficial'],
             ['Costo', 'Por mensaje entregado; las llamadas tienen tarifa propia', 'Infra propia, sin tarifa por llamada'],
             ['Soporte', 'Documentación y soporte de Meta', 'Comunidad, sin garantía'],
           ],
+        },
+      ],
+    },
+    {
+      title: 'Cómo llamar con la Calling API: requisitos, permiso y límites',
+      blocks: [
+        {
+          type: 'paragraph',
+          value:
+            'Las reglas de abajo son de la documentación de Meta (https://developers.facebook.com/documentation/business-messaging/whatsapp/calling), consultada el 30 de diciembre de 2026. Para originar llamadas por el canal oficial, el número de la empresa debe cumplir estos puntos:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Número en uso en la Cloud API, y no en la aplicación WhatsApp Business.',
+            'Límite de mensajes de al menos 2.000 destinatarios únicos por día. Los portafolios nuevos empiezan en 250. Los números públicos de prueba no necesitan ese mínimo.',
+            'Llamadas activadas en el número (vienen desactivadas), app suscrita al webhook calls, salvo que uses SIP, y un método de pago válido.',
+            'País del número de la empresa: las llamadas iniciadas por la empresa funcionan donde existe la Cloud API, excepto para números de Estados Unidos, Canadá, Egipto, Vietnam y Nigeria. Brasil no está entre las excepciones, así que un número +55 puede llamar.',
+            'Permiso del usuario: autoriza por 7 días o de forma permanente, y puede revocarlo cuando quiera. Lo pides por mensaje, libre o con plantilla. También puede autorizar desde el perfil de la empresa o al llamarte, si la opción de devolución de llamada está activa.',
+            'Límites por usuario: 1 solicitud de permiso cada 24 horas y 2 cada 7 días, y hasta 100 llamadas atendidas cada 24 horas. Cuatro llamadas seguidas sin respuesta revocan el permiso.',
+          ],
+        },
+        {
+          type: 'paragraph',
+          value:
+            'Hay una excepción al permiso previo: los números elegibles de Colombia y México entran en un modelo basado en calidad, que empieza en 1.000 intentos por día a usuarios que aún no autorizaron. En Brasil, el permiso sigue siendo obligatorio. El flujo básico tiene dos solicitudes:',
+        },
+        {
+          type: 'code',
+          value: `// 1. Pide permiso (mensaje libre, dentro de la ventana de 24 horas)
+// POST /<PHONE_NUMBER_ID>/messages
+{
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "5511988888888",
+  "type": "interactive",
+  "interactive": {
+    "type": "call_permission_request",
+    "action": { "name": "call_permission_request" },
+    "body": { "text": "¿Podemos llamarte para confirmar tu entrega?" }
+  }
+}
+
+// 2. Después de la aceptación, origina la llamada
+// POST /<PHONE_NUMBER_ID>/calls
+{
+  "messaging_product": "whatsapp",
+  "to": "5511988888888",
+  "action": "connect",
+  "session": { "sdp_type": "offer", "sdp": "<SDP RFC 8866>" }
+}`,
+        },
+        {
+          type: 'paragraph',
+          value:
+            'La respuesta SDP llega por el webhook calls, y el audio viaja por WebRTC. Si ya tienes una central telefónica, puedes usar SIP en lugar de la Graph API. Sin permiso, la API devuelve el error 138006. En cuanto al costo, las llamadas recibidas son gratuitas. Las iniciadas por la empresa se cobran en bloques de seis segundos, según el país del destinatario y el tramo de volumen del mes, y la solicitud de permiso se cobra como mensaje. Hay tarifas en pesos mexicanos, colombianos, argentinos y chilenos, y en soles.',
         },
       ],
     },
@@ -561,7 +762,7 @@ async function llamar(caller, destino) {
             'Riesgo de ban del número: usa un número dedicado y descartable, nunca el número principal del negocio ni uno personal.',
             'Inestabilidad del protocolo: cuando WhatsApp cambia el protocolo de Web, la biblioteca puede dejar de funcionar hasta actualizarse. Ten un plan para la indisponibilidad.',
             'Rate limit propio: limita la frecuencia de llamadas (por minuto y por destino) para no parecer comportamiento automatizado abusivo, que acelera el ban.',
-            'Consentimiento del destinatario: solo llama a quien aceptó recibir llamadas. Las llamadas no solicitadas generan denuncias, que también aceleran el ban.',
+            'Consentimiento del destinatario: solo llama a quien aceptó recibir llamadas. La biblioteca no tiene el control de permisos de la Calling API, así que pedir y registrar la aceptación queda de tu lado. Las llamadas no solicitadas generan denuncias, que también aceleran el ban.',
             'Sesión aislada: corre la sesión Baileys aislada, con el auth state protegido, para contener el impacto si la credencial se filtra.',
           ],
         },
@@ -573,16 +774,16 @@ async function llamar(caller, destino) {
         {
           type: 'paragraph',
           value:
-            'La regla práctica es simple: solo usa baileys-caller si el valor de negocio justifica el riesgo de ban y el mantenimiento continuo. Para producción crítica, prefiere siempre un canal de voz oficial (telefonía, SIP, proveedores de voz) y deja WhatsApp para mensajes vía Cloud API.',
+            'La regla práctica es simple: empieza por la Calling API. Cubre la mayoría de los casos que antes llevaban a baileys-caller, sin poner el número en riesgo. La biblioteca no oficial queda para situaciones en las que el canal oficial no está disponible y perder el número no causa perjuicio.',
         },
         {
           type: 'list',
           items: [
-            'Usa si: es un piloto, un caso de uso de bajo volumen, con número dedicado y tolerancia explícita a caídas y bans.',
-            'Usa si: el valor de la llamada de voz en WhatsApp es lo bastante alto para compensar la infra y el mantenimiento continuo.',
-            'NO uses si: el flujo es crítico para ingresos o compliance y no puede tolerar indisponibilidad ni la pérdida del número.',
-            'NO uses si: existe un canal de voz oficial (telefonía o proveedor de voz) que atienda el mismo caso de uso con previsibilidad.',
-            'NO uses si: no puedes garantizar el consentimiento del destinatario y un rate limit responsable.',
+            'Usa la Calling API si: el número de la empresa es de un país admitido, está en la Cloud API y el cliente puede autorizar la llamada. Sirve para callback, confirmación, alerta y agente de voz.',
+            'Considera baileys-caller si: es estudio, laboratorio o un piloto interno de bajo volumen, con número dedicado, personas que aceptaron recibir la llamada y tolerancia explícita a caídas y bans.',
+            'Considéralo con cautela si: el número de la empresa es de un país sin llamadas iniciadas por la empresa, como Estados Unidos. Antes, compáralo con telefonía o con un botón para que el propio cliente llame, que funciona en esos países.',
+            'NO uses baileys-caller si: el flujo es crítico para ingresos o compliance y no puede tolerar indisponibilidad ni la pérdida del número.',
+            'NO uses baileys-caller si: la intención es esquivar la solicitud de permiso o los límites de Meta. Llamar sin consentimiento es justamente lo que genera denuncias y bans.',
           ],
         },
       ],
@@ -593,14 +794,14 @@ async function llamar(caller, destino) {
         {
           type: 'paragraph',
           value:
-            'Si la decisión es seguir, contén el riesgo con arquitectura. El objetivo es aislar la parte frágil y no oficial del resto del sistema, con fallback claro y observabilidad.',
+            'Si la decisión es seguir con baileys-caller, contén el riesgo con arquitectura. El objetivo es aislar la parte frágil y no oficial del resto del sistema, con fallback claro y observabilidad.',
         },
         {
           type: 'ordered',
           items: [
             'Aísla la sesión Baileys en un worker dedicado, separado de tu API principal, con el auth state en almacenamiento protegido.',
             'Coloca las llamadas detrás de una cola, para controlar concurrencia, aplicar rate limit y nunca disparar todo de una vez.',
-            'Define un fallback explícito: si la sesión Baileys cae o el número es baneado, cae a la Cloud API (mensaje) o a SMS / telefonía.',
+            'Define un fallback explícito: si la sesión Baileys cae o el número es baneado, pasa a la Calling API en otro número, a un mensaje por la Cloud API o a SMS / telefonía.',
             'Registra logging estructurado de cada llamada (destino enmascarado, estado, duración, motivo de falla) para auditar y detectar degradación temprano.',
             'Monitorea la salud de la sesión (connection.update) y alerta cuando el emparejamiento caiga, para reaccionar antes de que la cola se acumule.',
           ],
@@ -610,6 +811,21 @@ async function llamar(caller, destino) {
   ],
   faq: [
     {
+      question: '¿La WhatsApp Cloud API oficial hace llamadas de voz?',
+      answer:
+        'Sí. La Calling API recibe llamadas de usuarios y también origina llamadas de la empresa al usuario. Para originar, el número debe estar en la Cloud API, tener un límite de al menos 2.000 destinatarios por día y contar con el permiso de quien recibe la llamada, salvo en el modelo por calidad de Colombia y México.',
+    },
+    {
+      question: '¿En qué países funciona?',
+      answer:
+        'Las llamadas iniciadas por la empresa funcionan donde existe la Cloud API, incluidos Brasil, México y Colombia, excepto para números de Estados Unidos, Canadá, Egipto, Vietnam y Nigeria. La restricción considera el país del número de la empresa, no el del cliente.',
+    },
+    {
+      question: '¿Cuánto cuesta llamar con la Calling API?',
+      answer:
+        'Las llamadas iniciadas por el usuario son gratuitas. Las iniciadas por la empresa se cobran por duración, en bloques de seis segundos, con un valor definido por el país del destinatario y el volumen del mes. Consulta la tarifa vigente de Meta antes de estimar.',
+    },
+    {
       question: '¿baileys-caller es oficial?',
       answer:
         'No. Es un proyecto de la comunidad basado en Baileys, que habla el protocolo de WhatsApp Web por WebSocket. No tiene relación, soporte ni garantía de Meta, y opera fuera de los términos de uso oficiales de WhatsApp.',
@@ -617,7 +833,7 @@ async function llamar(caller, destino) {
     {
       question: '¿Puedo usarlo en producción?',
       answer:
-        'Técnicamente sí, pero con reservas serias. Para flujos críticos de ingresos o compliance, prefiere un canal de voz oficial. Si aun así lo usas, hazlo con número dedicado, cola, rate limit, consentimiento del destinatario y fallback a la Cloud API o telefonía.',
+        'Técnicamente sí, pero con reservas serias. Para producción, prefiere la Calling API de la Cloud API o telefonía. Si aun así lo usas, hazlo con número dedicado, cola, rate limit, consentimiento del destinatario y fallback a un canal oficial.',
     },
     {
       question: '¿Cuál es el riesgo de ban?',
@@ -626,9 +842,9 @@ async function llamar(caller, destino) {
     },
   ],
   conclusion: {
-    title: 'Usa el trade-off con los ojos abiertos',
+    title: 'Empieza por el canal oficial',
     description:
-      'baileys-caller resuelve un gap real (originar llamadas de voz que la Cloud API no permite), pero cobra ese poder en riesgo de ban y mantenimiento continuo. Trátalo como solución no oficial, aísla la sesión, ten fallback y solo sigue cuando el valor justifique el riesgo.',
+      'La Cloud API ya origina llamadas de voz, incluso desde números de Brasil, México y Colombia, con tarifa por duración y reglas claras de permiso. baileys-caller queda para estudio y pilotos en los que perder el número es aceptable. Si sigues con él, aísla la sesión, ten fallback y trátalo como solución no oficial.',
     cta: '¿Quieres evaluar si las llamadas de voz en WhatsApp tienen sentido en tu caso? Hablemos.',
   },
   related: [

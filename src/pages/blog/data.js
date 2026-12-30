@@ -4294,29 +4294,29 @@ const publishedPostDefinitions = [
   {
     slug: 'chamadas-voz-whatsapp-baileys-caller',
     date: '2026-06-16',
-    readTime: '10 min',
+    readTime: '13 min',
     keywords: {
-      pt: 'baileys, baileys-caller, chamada de voz whatsapp, whatsapp web, nao oficial',
-      en: 'baileys, baileys-caller, whatsapp voice call, whatsapp web, unofficial',
-      es: 'baileys, baileys-caller, llamada de voz whatsapp, whatsapp web, no oficial',
+      pt: 'whatsapp calling api, chamada de voz whatsapp cloud api, permissão de chamada whatsapp, baileys, baileys-caller',
+      en: 'whatsapp calling api, whatsapp cloud api voice calls, whatsapp call permission, baileys, baileys-caller',
+      es: 'whatsapp calling api, llamadas de voz whatsapp cloud api, permiso de llamada whatsapp, baileys, baileys-caller',
     },
     content: {
       pt: {
-        title: 'Chamadas de voz no WhatsApp com baileys-caller',
+        title: 'Chamadas de voz no WhatsApp: Calling API oficial ou baileys-caller?',
         excerpt:
-          'Como originar chamadas de voz no WhatsApp via Baileys, os trade-offs frente à Cloud API oficial e como mitigar o risco.',
+          'A Cloud API oficial já liga para o cliente, inclusive de números do Brasil. Veja requisitos, permissão, limites e cobrança, e quando o baileys-caller ainda faz sentido.',
         category: 'WhatsApp Avançado',
       },
       en: {
-        title: 'WhatsApp voice calls with baileys-caller',
+        title: 'WhatsApp voice calls: official Calling API or baileys-caller?',
         excerpt:
-          'How to originate WhatsApp voice calls via Baileys, the trade-offs versus the official Cloud API and how to mitigate risk.',
+          'The official Cloud API can already call your customers, including from Brazilian numbers. See requirements, permission, limits and pricing, and when baileys-caller still makes sense.',
         category: 'Advanced WhatsApp',
       },
       es: {
-        title: 'Llamadas de voz en WhatsApp con baileys-caller',
+        title: 'Llamadas de voz en WhatsApp: ¿Calling API oficial o baileys-caller?',
         excerpt:
-          'Como originar llamadas de voz en WhatsApp via Baileys, los trade-offs frente a la Cloud API oficial y como mitigar el riesgo.',
+          'La Cloud API oficial ya puede llamar a tus clientes. Mira los requisitos, el permiso, los límites y el cobro, y cuándo baileys-caller todavía tiene sentido.',
         category: 'WhatsApp Avanzado',
       },
     },
