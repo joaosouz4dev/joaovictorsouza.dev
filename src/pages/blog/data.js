@@ -4715,29 +4715,29 @@ const publishedPostDefinitions = [
   {
     slug: 'custos-whatsapp-cloud-api-otimizacao',
     date: '2026-01-30',
-    readTime: '7 min',
+    readTime: '10 min',
     keywords: {
-      pt: 'custos whatsapp api, templates, operacao',
-      en: 'whatsapp api costs, templates, operations',
-      es: 'costos whatsapp api, plantillas, operacion',
+      pt: 'custos whatsapp api, cobrança por mensagem whatsapp, mensagens de service, janela de 24 horas, free entry point, templates',
+      en: 'whatsapp api costs, whatsapp per-message pricing, service messages, 24-hour window, free entry point, templates',
+      es: 'costos whatsapp api, cobro por mensaje whatsapp, mensajes de service, ventana de 24 horas, free entry point, plantillas',
     },
     content: {
       pt: {
-        title: 'Custos na WhatsApp Cloud API: como otimizar sem degradar experiência',
+        title: 'Custos na WhatsApp Cloud API: como funciona a cobrança por mensagem e como gastar menos',
         excerpt:
-          'Regras práticas para reduzir desperdício de conversas e melhorar taxa de resolução por jornada.',
+          'A Meta cobra por mensagem entregue e, desde outubro de 2026, também pelas respostas de atendimento. Veja o que ainda é grátis, onde o dinheiro vaza e como medir custo por jornada resolvida.',
         category: 'Operação',
       },
       en: {
-        title: 'WhatsApp Cloud API costs: how to optimize without degrading experience',
+        title: 'WhatsApp Cloud API costs: how per-message billing works and how to spend less',
         excerpt:
-          'Practical rules to reduce conversation waste and improve resolution rate by journey.',
+          'Meta charges per delivered message and, since October 2026, for support replies too. See what is still free, where the money leaks and how to measure cost per resolved journey.',
         category: 'Operations',
       },
       es: {
-        title: 'Costos en WhatsApp Cloud API: como optimizar sin degradar la experiencia',
+        title: 'Costos en WhatsApp Cloud API: cómo funciona el cobro por mensaje y cómo gastar menos',
         excerpt:
-          'Reglas practicas para reducir desperdicio de conversaciones y mejorar tasa de resolucion por jornada.',
+          'Meta cobra por mensaje entregado y, desde octubre de 2026, también por las respuestas de atención. Mira qué sigue siendo gratis, dónde se fuga el dinero y cómo medir el costo por jornada resuelta.',
         category: 'Operacion',
       },
     },
