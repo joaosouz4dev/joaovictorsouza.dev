@@ -54,9 +54,9 @@ function Preformatted({ value, type }) {
   );
 }
 
-// Cabecalho de tabela so quebra entre palavras. Para identificadores longos
+// Celula de tabela so quebra entre palavras. Para identificadores longos
 // (snake_case, metrica@k) entra um <wbr> depois de "_" e antes de "@".
-function headerWithBreaks(text) {
+function textWithBreaks(text) {
   const parts = [];
   let current = '';
   for (const char of String(text)) {
@@ -98,7 +98,7 @@ function TableBlock({ columns, rows }) {
                 key={i}
                 className="text-left p-4 font-mono text-eyebrow uppercase text-muted-foreground [overflow-wrap:normal]"
               >
-                {headerWithBreaks(col)}
+                {textWithBreaks(col)}
               </th>
             ))}
           </tr>
@@ -111,11 +111,11 @@ function TableBlock({ columns, rows }) {
                   key={j}
                   className={
                     j === 0
-                      ? 'p-4 font-medium text-foreground align-top'
-                      : 'p-4 text-muted-foreground align-top'
+                      ? 'p-4 font-medium text-foreground align-top [overflow-wrap:normal]'
+                      : 'p-4 text-muted-foreground align-top [overflow-wrap:normal]'
                   }
                 >
-                  {cell}
+                  {textWithBreaks(cell)}
                 </td>
               ))}
             </tr>
