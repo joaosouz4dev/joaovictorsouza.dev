@@ -108,68 +108,91 @@ const pt = {
         {
           type: 'paragraph',
           value:
-            'A sessão precisa ser persistida (o chamado auth state) para não exigir um novo pareamento a cada reinício. Os eventos mais relevantes são connection.update (estado da conexão), messages.upsert (mensagens) e os eventos de chamada, que são justamente o que o baileys-caller estende para permitir originar a ligação, e não apenas observá-la.',
+            'A sessão precisa ser persistida (o chamado auth state) para não exigir um novo pareamento a cada reinício. Os eventos mais relevantes são connection.update (estado da conexão), messages.upsert (mensagens) e call, que avisa sobre chamadas recebidas. O Baileys sozinho não origina ligações com áudio. O baileys-caller não estende o evento call: ele usa o socket do Baileys para a sinalização, roda o módulo de voz (WASM) do próprio WhatsApp Web dentro do Node.js e expõe eventos próprios em cada chamada originada.',
         },
       ],
     },
     {
-      title: 'Setup ilustrativo: conectar, parear e iniciar uma chamada',
+      title: 'Setup básico: instalar, parear e iniciar uma chamada',
       blocks: [
         {
           type: 'paragraph',
           value:
-            'O código abaixo é ilustrativo. Ele mostra o padrão geral de conexão com Baileys, autenticação via pairing code e a ideia de iniciar uma chamada com o baileys-caller. Os nomes exatos de funções podem diferir da versão real do projeto, consulte sempre o repositório (https://github.com/SheIITear/baileys-caller) antes de usar em qualquer ambiente.',
+            'O exemplo abaixo usa a API documentada no README do baileys-caller (https://github.com/SheIITear/baileys-caller), consultado em 30 de dezembro de 2026. É um ponto de partida para laboratório, não código de produção. Antes de começar, confira os requisitos:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Node.js 20 ou superior.',
+            'ffmpeg disponível no PATH, usado para decodificar e converter o áudio.',
+            'Uma conta de WhatsApp para parear por QR code na primeira execução. Use um número dedicado.',
+            'Instalação via git, porque o pacote não está publicado no npm. O @whiskeysockets/baileys é uma peer dependency e entra no mesmo comando.',
+          ],
         },
         {
           type: 'code',
-          value: `// ILUSTRATIVO: a API real pode diferir. Verifique o repo.
-// https://github.com/SheIITear/baileys-caller
-const { makeWASocket, useMultiFileAuthState } = require('@whiskeysockets/baileys');
-// Import ilustrativo do helper de chamadas:
-const { makeCaller } = require('baileys-caller');
-
-async function start() {
-  const { state, saveCreds } = await useMultiFileAuthState('./auth');
-
-  const sock = makeWASocket({
-    auth: state,
-    printQRInTerminal: false,
-  });
-
-  sock.ev.on('creds.update', saveCreds);
-
-  // Pareamento via pairing code (sem QR), informe o numero do bot:
-  if (!sock.authState.creds.registered) {
-    const code = await sock.requestPairingCode('5511999999999');
-    console.log('Digite este codigo no WhatsApp do celular:', code);
-  }
-
-  // Camada de chamadas (ilustrativa):
-  const caller = makeCaller(sock);
-
-  return { sock, caller };
-}`,
+          value: `# O baileys-caller vem do GitHub; o Baileys vem do npm
+npm install "git+https://github.com/SheIITear/baileys-caller.git" "@whiskeysockets/baileys@^7.0.0-rc11"`,
         },
         {
           type: 'paragraph',
           value:
-            'Com a sessão ativa, você inicia a chamada e trata os eventos de ciclo de vida. De novo, os nomes são ilustrativos: o importante é o padrão de tratar ringing, accepted, rejected e timeout.',
+            'O pacote é só ESM, então use um arquivo .mjs ou "type": "module" no package.json. A classe VoipClient cuida do socket do Baileys e do auth state, e você não precisa montar a conexão à mão:',
         },
         {
           type: 'code',
-          value: `// ILUSTRATIVO: nomes de metodos/eventos podem variar.
-async function ligar(caller, destino) {
-  // destino no formato JID do WhatsApp, ex: '5511988888888@s.whatsapp.net'
-  const call = await caller.offerCall(destino, { video: false });
+          value: `// ligar.mjs
+import { VoipClient } from 'baileys-caller';
 
-  call.on('ringing', () => console.log('Tocando no destino...'));
-  call.on('accepted', () => console.log('Chamada aceita.'));
-  call.on('rejected', () => console.log('Chamada rejeitada.'));
-  call.on('timeout', () => console.log('Sem resposta (timeout).'));
+// authDir guarda as chaves da sessão: trate como uma credencial.
+const client = new VoipClient({ authDir: './auth' });
 
-  // Encerrar apos um limite, evitando chamada pendurada:
-  setTimeout(() => call.hangup().catch(() => {}), 45000);
-}`,
+// Na primeira execução, mostra um QR code no terminal.
+// Leia em WhatsApp > Dispositivos conectados. Depois, a sessão é reutilizada.
+await client.connect();`,
+        },
+        {
+          type: 'paragraph',
+          value:
+            'Com a sessão ativa, client.call recebe o número só com dígitos, incluindo o código do país, e devolve a chamada. O audioSource aceita um arquivo MP3 ou WAV, e o durationMs desliga sozinho após o tempo definido (o padrão é 120 segundos):',
+        },
+        {
+          type: 'code',
+          value: `// ligar.mjs (continuação)
+const limiteMs = 45_000;
+
+const call = await client.call('5511988888888', {
+  audioSource: './aviso.mp3',
+  durationMs: limiteMs,
+});
+
+let atendida = false;
+
+call.on('ringing', () => console.log('Tocando no destino...'));
+call.on('connected', () => {
+  atendida = true;
+  console.log('Chamada atendida.');
+});
+call.on('audio', (pcm) => {
+  // Áudio do destinatário: Float32Array, 16 kHz, mono.
+});
+call.on('ended', (motivo) => console.log('Chamada encerrada:', motivo));
+call.on('error', (erro) => console.error('Erro na chamada:', erro));
+
+// Para desligar antes do limite: call.end();
+
+// Limite próprio, para o processo não ficar preso (veja abaixo).
+const limite = new Promise((resolve) => setTimeout(resolve, limiteMs + 2_000));
+await Promise.race([call.waitForEnd(), limite]);
+
+console.log('Foi atendida?', atendida);
+client.disconnect();
+process.exit(0);`,
+        },
+        {
+          type: 'paragraph',
+          value:
+            'O limite próprio existe por um motivo. No código publicado até a data da consulta, call.end() e o durationMs desligam a chamada sem emitir ended, e waitForEnd() nunca termina. Há uma correção proposta e ainda aberta (https://github.com/SheIITear/baileys-caller/pull/5), que também relata erro 405 ao parear uma conta nova. O README lista os motivos hangup, timeout e rejected para o evento ended, mas o código não os emite. Por isso, use connected para saber se alguém atendeu. Falhas de conexão ou de número chegam como exceção em connect() e call(), então trate com try/catch.',
         },
       ],
     },
@@ -395,68 +418,91 @@ const en = {
         {
           type: 'paragraph',
           value:
-            'The session must be persisted (the so-called auth state) so it does not require a new pairing on every restart. The most relevant events are connection.update (connection state), messages.upsert (messages) and the call events, which are exactly what baileys-caller extends to allow originating the call, not just observing it.',
+            'The session must be persisted (the so-called auth state) so it does not require a new pairing on every restart. The most relevant events are connection.update (connection state), messages.upsert (messages) and call, which reports incoming calls. Baileys alone does not place calls with audio. baileys-caller does not extend the call event: it uses the Baileys socket for signaling, runs the voice module (WASM) from WhatsApp Web itself inside Node.js and exposes its own events on each call it places.',
         },
       ],
     },
     {
-      title: 'Illustrative setup: connect, pair and start a call',
+      title: 'Basic setup: install, pair and start a call',
       blocks: [
         {
           type: 'paragraph',
           value:
-            'The code below is illustrative. It shows the general pattern of connecting with Baileys, authenticating via pairing code and the idea of starting a call with baileys-caller. The exact function names may differ from the real version of the project, always check the repository (https://github.com/SheIITear/baileys-caller) before using it in any environment.',
+            'The example below uses the API documented in the baileys-caller README (https://github.com/SheIITear/baileys-caller), checked on December 30, 2026. It is a starting point for a lab, not production code. Before you start, check the requirements:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Node.js 20 or later.',
+            'ffmpeg available on the PATH, used to decode and convert the audio.',
+            'A WhatsApp account to pair by QR code on the first run. Use a dedicated number.',
+            'Installation from git, because the package is not published on npm. @whiskeysockets/baileys is a peer dependency and goes in the same command.',
+          ],
         },
         {
           type: 'code',
-          value: `// ILLUSTRATIVE: the real API may differ. Check the repo.
-// https://github.com/SheIITear/baileys-caller
-const { makeWASocket, useMultiFileAuthState } = require('@whiskeysockets/baileys');
-// Illustrative import of the calling helper:
-const { makeCaller } = require('baileys-caller');
-
-async function start() {
-  const { state, saveCreds } = await useMultiFileAuthState('./auth');
-
-  const sock = makeWASocket({
-    auth: state,
-    printQRInTerminal: false,
-  });
-
-  sock.ev.on('creds.update', saveCreds);
-
-  // Pairing via pairing code (no QR), pass the bot number:
-  if (!sock.authState.creds.registered) {
-    const code = await sock.requestPairingCode('5511999999999');
-    console.log('Type this code in the phone WhatsApp:', code);
-  }
-
-  // Calling layer (illustrative):
-  const caller = makeCaller(sock);
-
-  return { sock, caller };
-}`,
+          value: `# baileys-caller comes from GitHub; Baileys comes from npm
+npm install "git+https://github.com/SheIITear/baileys-caller.git" "@whiskeysockets/baileys@^7.0.0-rc11"`,
         },
         {
           type: 'paragraph',
           value:
-            'With the session active, you start the call and handle the lifecycle events. Again, the names are illustrative: what matters is the pattern of handling ringing, accepted, rejected and timeout.',
+            'The package is ESM only, so use an .mjs file or "type": "module" in package.json. The VoipClient class handles the Baileys socket and the auth state, so you do not have to build the connection by hand:',
         },
         {
           type: 'code',
-          value: `// ILLUSTRATIVE: method/event names may vary.
-async function call(caller, target) {
-  // target in WhatsApp JID format, e.g. '5511988888888@s.whatsapp.net'
-  const c = await caller.offerCall(target, { video: false });
+          value: `// call.mjs
+import { VoipClient } from 'baileys-caller';
 
-  c.on('ringing', () => console.log('Ringing on the target...'));
-  c.on('accepted', () => console.log('Call accepted.'));
-  c.on('rejected', () => console.log('Call rejected.'));
-  c.on('timeout', () => console.log('No answer (timeout).'));
+// authDir stores the session keys: treat it like a credential.
+const client = new VoipClient({ authDir: './auth' });
 
-  // Hang up after a limit to avoid a stuck call:
-  setTimeout(() => c.hangup().catch(() => {}), 45000);
-}`,
+// On the first run, it prints a QR code in the terminal.
+// Scan it in WhatsApp > Linked devices. After that, the session is reused.
+await client.connect();`,
+        },
+        {
+          type: 'paragraph',
+          value:
+            'With the session active, client.call takes the number as digits only, including the country code, and returns the call. audioSource accepts an MP3 or WAV file, and durationMs hangs up automatically after the time you set (the default is 120 seconds):',
+        },
+        {
+          type: 'code',
+          value: `// call.mjs (continued)
+const limitMs = 45_000;
+
+const call = await client.call('5511988888888', {
+  audioSource: './notice.mp3',
+  durationMs: limitMs,
+});
+
+let answered = false;
+
+call.on('ringing', () => console.log('Ringing...'));
+call.on('connected', () => {
+  answered = true;
+  console.log('Call answered.');
+});
+call.on('audio', (pcm) => {
+  // Audio from the recipient: Float32Array, 16 kHz, mono.
+});
+call.on('ended', (reason) => console.log('Call ended:', reason));
+call.on('error', (error) => console.error('Call error:', error));
+
+// To hang up before the limit: call.end();
+
+// Our own limit, so the process does not hang (see below).
+const limit = new Promise((resolve) => setTimeout(resolve, limitMs + 2_000));
+await Promise.race([call.waitForEnd(), limit]);
+
+console.log('Was it answered?', answered);
+client.disconnect();
+process.exit(0);`,
+        },
+        {
+          type: 'paragraph',
+          value:
+            'There is a reason for that extra limit. In the code published as of the date above, call.end() and durationMs hang up without emitting ended, and waitForEnd() never finishes. A proposed fix is still open (https://github.com/SheIITear/baileys-caller/pull/5), and it also reports a 405 error when pairing a new account. The README lists hangup, timeout and rejected as reasons for the ended event, but the code does not emit them. So use connected to know whether someone answered. Connection or number failures arrive as exceptions from connect() and call(), so handle them with try/catch.',
         },
       ],
     },
@@ -682,68 +728,92 @@ const es = {
         {
           type: 'paragraph',
           value:
-            'La sesión debe persistirse (el llamado auth state) para no exigir un nuevo emparejamiento en cada reinicio. Los eventos más relevantes son connection.update (estado de la conexión), messages.upsert (mensajes) y los eventos de llamada, que son justamente lo que baileys-caller extiende para permitir originar la llamada, y no solo observarla.',
+            'La sesión debe persistirse (el llamado auth state) para no exigir un nuevo emparejamiento en cada reinicio. Los eventos más relevantes son connection.update (estado de la conexión), messages.upsert (mensajes) y call, que avisa de las llamadas recibidas. Baileys por sí solo no origina llamadas con audio. baileys-caller no extiende el evento call: usa el socket de Baileys para la señalización, ejecuta el módulo de voz (WASM) del propio WhatsApp Web dentro de Node.js y expone eventos propios en cada llamada originada.',
         },
       ],
     },
     {
-      title: 'Setup ilustrativo: conectar, emparejar e iniciar una llamada',
+      title: 'Setup básico: instalar, emparejar e iniciar una llamada',
       blocks: [
         {
           type: 'paragraph',
           value:
-            'El código de abajo es ilustrativo. Muestra el patrón general de conexión con Baileys, autenticación por pairing code y la idea de iniciar una llamada con baileys-caller. Los nombres exactos de las funciones pueden diferir de la versión real del proyecto, consulta siempre el repositorio (https://github.com/SheIITear/baileys-caller) antes de usarlo en cualquier entorno.',
+            'El ejemplo de abajo usa la API documentada en el README de baileys-caller (https://github.com/SheIITear/baileys-caller), consultado el 30 de diciembre de 2026. Es un punto de partida para laboratorio, no código de producción. Antes de empezar, revisa los requisitos:',
+        },
+        {
+          type: 'list',
+          items: [
+            'Node.js 20 o superior.',
+            'ffmpeg disponible en el PATH, que se usa para decodificar y convertir el audio.',
+            'Una cuenta de WhatsApp para emparejar por código QR en la primera ejecución. Usa un número dedicado.',
+            'Instalación vía git, porque el paquete no está publicado en npm. @whiskeysockets/baileys es una peer dependency y va en el mismo comando.',
+          ],
         },
         {
           type: 'code',
-          value: `// ILUSTRATIVO: la API real puede diferir. Revisa el repo.
-// https://github.com/SheIITear/baileys-caller
-const { makeWASocket, useMultiFileAuthState } = require('@whiskeysockets/baileys');
-// Import ilustrativo del helper de llamadas:
-const { makeCaller } = require('baileys-caller');
-
-async function start() {
-  const { state, saveCreds } = await useMultiFileAuthState('./auth');
-
-  const sock = makeWASocket({
-    auth: state,
-    printQRInTerminal: false,
-  });
-
-  sock.ev.on('creds.update', saveCreds);
-
-  // Emparejamiento por pairing code (sin QR), pasa el numero del bot:
-  if (!sock.authState.creds.registered) {
-    const code = await sock.requestPairingCode('5511999999999');
-    console.log('Escribe este codigo en el WhatsApp del celular:', code);
-  }
-
-  // Capa de llamadas (ilustrativa):
-  const caller = makeCaller(sock);
-
-  return { sock, caller };
-}`,
+          value: `# baileys-caller viene de GitHub; Baileys viene de npm
+npm install "git+https://github.com/SheIITear/baileys-caller.git" "@whiskeysockets/baileys@^7.0.0-rc11"`,
         },
         {
           type: 'paragraph',
           value:
-            'Con la sesión activa, inicias la llamada y manejas los eventos del ciclo de vida. De nuevo, los nombres son ilustrativos: lo importante es el patrón de manejar ringing, accepted, rejected y timeout.',
+            'El paquete es solo ESM, así que usa un archivo .mjs o "type": "module" en el package.json. La clase VoipClient se encarga del socket de Baileys y del auth state, y no necesitas armar la conexión a mano:',
         },
         {
           type: 'code',
-          value: `// ILUSTRATIVO: los nombres de metodos/eventos pueden variar.
-async function llamar(caller, destino) {
-  // destino en formato JID de WhatsApp, ej: '5511988888888@s.whatsapp.net'
-  const c = await caller.offerCall(destino, { video: false });
+          value: `// llamar.mjs
+import { VoipClient } from 'baileys-caller';
 
-  c.on('ringing', () => console.log('Sonando en el destino...'));
-  c.on('accepted', () => console.log('Llamada aceptada.'));
-  c.on('rejected', () => console.log('Llamada rechazada.'));
-  c.on('timeout', () => console.log('Sin respuesta (timeout).'));
+// authDir guarda las claves de la sesión: trátalo como una credencial.
+const client = new VoipClient({ authDir: './auth' });
 
-  // Colgar tras un limite para evitar una llamada colgada:
-  setTimeout(() => c.hangup().catch(() => {}), 45000);
-}`,
+// En la primera ejecución, muestra un código QR en la terminal.
+// Escanéalo en WhatsApp > Dispositivos vinculados.
+// Después, la sesión se reutiliza.
+await client.connect();`,
+        },
+        {
+          type: 'paragraph',
+          value:
+            'Con la sesión activa, client.call recibe el número solo con dígitos, incluido el código de país, y devuelve la llamada. audioSource acepta un archivo MP3 o WAV, y durationMs cuelga automáticamente tras el tiempo definido (por defecto, 120 segundos):',
+        },
+        {
+          type: 'code',
+          value: `// llamar.mjs (continuación)
+const limiteMs = 45_000;
+
+const call = await client.call('5511988888888', {
+  audioSource: './aviso.mp3',
+  durationMs: limiteMs,
+});
+
+let atendida = false;
+
+call.on('ringing', () => console.log('Sonando en el destino...'));
+call.on('connected', () => {
+  atendida = true;
+  console.log('Llamada atendida.');
+});
+call.on('audio', (pcm) => {
+  // Audio del destinatario: Float32Array, 16 kHz, mono.
+});
+call.on('ended', (motivo) => console.log('Llamada finalizada:', motivo));
+call.on('error', (error) => console.error('Error en la llamada:', error));
+
+// Para colgar antes del límite: call.end();
+
+// Límite propio, para que el proceso no quede bloqueado (ver abajo).
+const limite = new Promise((resolve) => setTimeout(resolve, limiteMs + 2_000));
+await Promise.race([call.waitForEnd(), limite]);
+
+console.log('¿Fue atendida?', atendida);
+client.disconnect();
+process.exit(0);`,
+        },
+        {
+          type: 'paragraph',
+          value:
+            'El límite propio tiene un motivo. En el código publicado hasta la fecha de la consulta, call.end() y durationMs cuelgan la llamada sin emitir ended, y waitForEnd() nunca termina. Hay una corrección propuesta y todavía abierta (https://github.com/SheIITear/baileys-caller/pull/5), que también reporta un error 405 al emparejar una cuenta nueva. El README lista los motivos hangup, timeout y rejected para el evento ended, pero el código no los emite. Por eso, usa connected para saber si alguien atendió. Los fallos de conexión o de número llegan como excepción en connect() y call(), así que manéjalos con try/catch.',
         },
       ],
     },
