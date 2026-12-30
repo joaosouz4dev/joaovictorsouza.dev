@@ -17,7 +17,7 @@ import {
 import { getPostContent } from '../src/pages/blog/content.js';
 import { getCases } from '../src/pages/cases/data.js';
 import { getProjects } from '../src/pages/projetos/data.js';
-import { getProducts } from '../src/pages/produtos/data.js';
+import { getProductGroups } from '../src/pages/produtos/data.js';
 import { getServices } from '../src/pages/servicos/data.js';
 import { portrait } from '../src/pages/home/portrait.js';
 import { SITE_URL, SOCIAL_LINKS, WHATSAPP_URL, brandSchemas } from '../src/config/site.js';
@@ -404,7 +404,7 @@ const renderCasesPage = (language) => {
 const renderProductsPage = (language) => {
   const t = translations[language];
   const page = t.productsPage;
-  const products = getProducts(language);
+  const groups = getProductGroups(language);
 
   return {
     path: localizedPath('products', language),
@@ -423,14 +423,21 @@ const renderProductsPage = (language) => {
       title: page.heroTitle,
       description: page.heroDescription,
       content: `
-          <section class="border-y border-border/60 py-14 md:py-20">
+          ${groups
+            .map(
+              (group) => `
+          <section class="border-t border-border/60 py-14 md:py-20">
+            <div class="mx-auto mb-8 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+              <h2 class="font-display text-3xl font-medium tracking-tight md:text-4xl">${escapeHtml(page.groups[group.key].title)}</h2>
+              <p class="mt-4 max-w-2xl text-muted-foreground">${escapeHtml(page.groups[group.key].description)}</p>
+            </div>
             <div class="mx-auto grid w-full max-w-6xl grid-cols-1 gap-5 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-              ${products
+              ${group.products
                 .map(
                   (product) => `
               <article class="rounded-[2rem] border border-border/70 bg-card/80 p-6 shadow-card md:p-8">
                 <p class="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">${escapeHtml(product.kind)}</p>
-                <h2 class="font-display text-2xl font-medium tracking-tight">${escapeHtml(product.name)}</h2>
+                <h3 class="font-display text-2xl font-medium tracking-tight">${escapeHtml(product.name)}</h3>
                 <p class="mt-3">${escapeHtml(product.tagline)}</p>
                 <p class="mt-4 text-sm text-muted-foreground">${escapeHtml(product.audience)}</p>
                 <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-muted-foreground">${product.highlights
@@ -443,8 +450,10 @@ const renderProductsPage = (language) => {
                 )
                 .join('')}
             </div>
-          </section>
-          <section class="py-14 md:py-20">
+          </section>`,
+            )
+            .join('')}
+          <section class="border-t border-border/60 py-14 md:py-20">
             <div class="mx-auto w-full max-w-3xl px-4 text-center sm:px-6 lg:px-8">
               <h2 class="font-display text-2xl font-medium tracking-tight md:text-3xl">${escapeHtml(page.ctaTitle)}</h2>
               <p class="mt-3 text-muted-foreground">${escapeHtml(page.ctaDescription)}</p>

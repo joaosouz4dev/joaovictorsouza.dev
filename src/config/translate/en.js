@@ -283,11 +283,26 @@ const en = {
     schemaName: 'JVS Software products',
     seoTitle: 'Products | JVS Software',
     seoDescription:
-      'Tools and apps built by JVS Software: CamFX, Lifelog, Mornio and Lume Piano. Small products made by people who also build custom software.',
+      'Products by JVS Software: WPPConnect Cloud, JVS Clínicas and JVS Sites, new products in validation such as PisoCerto and GlosaZero, and free apps such as CamFX and Lume Piano.',
     heroTitle: 'Products by JVS Software',
     heroDescription:
-      'Small tools and apps we built to solve everyday problems. Open, direct and made with the same care as our client projects.',
+      'Subscription services, new products in validation and free apps. All made with the same care as our client projects.',
     highlightsLabel: 'Highlights',
+    groups: {
+      services: {
+        title: 'Services and subscriptions',
+        description: 'What JVS Software sells and keeps running.',
+      },
+      validation: {
+        title: 'In validation',
+        description:
+          'New products, live for the first tests. We are still talking to the first customers, so price and scope may change.',
+      },
+      free: {
+        title: 'Free',
+        description: 'Small apps we built for our own use and left open for anyone to use.',
+      },
+    },
     ctaTitle: 'Need something custom?',
     ctaDescription:
       'If none of these fits, JVS Software builds websites, apps, automations and AI integrations for your business.',
