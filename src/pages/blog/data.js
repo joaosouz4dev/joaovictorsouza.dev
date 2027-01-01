@@ -2,6 +2,36 @@ import { toBaseLanguage } from '../../utils/i18n.js';
 
 const publishedPostDefinitions = [
   {
+    slug: 'extensao-de-navegador-do-zero-manifest-v3-service-worker-que-dorme-e-o-estado-que-some-entre-uma-aba-e-outra',
+    date: '2027-01-01',
+    readTime: '13 min',
+    keywords: {
+      pt: 'extensão de navegador, extensão do Chrome, Manifest V3, service worker de extensão, service worker inativo, chrome.storage, storage.session, storage.local, storage.sync, chrome.alarms, content script, estado entre abas, storage.onChanged, permissões de extensão, Chrome Web Store, extensão sob medida',
+      en: 'browser extension, Chrome extension, Manifest V3, extension service worker, idle service worker, chrome.storage, storage.session, storage.local, storage.sync, chrome.alarms, content script, state across tabs, storage.onChanged, extension permissions, Chrome Web Store, custom extension',
+      es: 'extensión de navegador, extensión de Chrome, Manifest V3, service worker de extensión, service worker inactivo, chrome.storage, storage.session, storage.local, storage.sync, chrome.alarms, content script, estado entre pestañas, storage.onChanged, permisos de extensión, Chrome Web Store, extensión a medida',
+    },
+    content: {
+      pt: {
+        title: 'Extensão de navegador do zero: Manifest V3, service worker que dorme e o estado que some entre uma aba e outra',
+        excerpt:
+          'No Manifest V3 o código de fundo é encerrado depois de 30 segundos ocioso, e cada aba roda com memória própria. Por que o contador zera e a nota some, onde guardar cada tipo de estado, como ter um único escritor entre abas, trocar setInterval por alarmes e publicar atualizações sem quebrar quem já instalou.',
+        category: 'Arquitetura',
+      },
+      en: {
+        title: 'Building a browser extension from scratch: Manifest V3, the service worker that goes to sleep and the state that vanishes between tabs',
+        excerpt:
+          'In Manifest V3 the background code is shut down after 30 idle seconds, and every tab runs with its own memory. Why the counter resets and the note disappears, where to keep each kind of state, how to have a single writer across tabs, replace setInterval with alarms and ship updates without breaking existing installs.',
+        category: 'Architecture',
+      },
+      es: {
+        title: 'Extensión de navegador desde cero: Manifest V3, el service worker que se duerme y el estado que desaparece entre pestañas',
+        excerpt:
+          'En Manifest V3 el código de fondo termina después de 30 segundos inactivo, y cada pestaña corre con su propia memoria. Por qué el contador se reinicia y la nota desaparece, dónde guardar cada tipo de estado, cómo tener un único escritor entre pestañas, cambiar setInterval por alarmas y publicar actualizaciones sin romper a quien ya la instaló.',
+        category: 'Arquitectura',
+      },
+    },
+  },
+  {
     slug: 'atendimento-por-whatsapp-com-ia-o-que-perguntar-antes-de-contratar-o-que-o-bot-deve-passar-para-um-humano-e-como-medir-se-vale-a-pena',
     date: '2026-12-29',
     readTime: '13 min',
@@ -4836,19 +4866,16 @@ const publishedPostDefinitions = [
 
 const upcomingPostsByLanguage = {
   pt: [
-    'Extensão de navegador do zero: Manifest V3, service worker que dorme e o estado que some entre uma aba e outra',
     'Contrato de software sob medida: escopo, propriedade do código, manutenção e o que precisa estar escrito antes de pagar a primeira parcela',
     'Pedido pelo WhatsApp do catálogo ao ERP: carrinho, estoque e pagamento sem o vendedor redigitar nada',
     'App desktop que se atualiza sozinho: instalador assinado, canal de atualização e como voltar atrás quando a versão nova quebra',
   ],
   en: [
-    'Building a browser extension from scratch: Manifest V3, the service worker that goes to sleep and the state that vanishes between tabs',
     'Custom software contracts: scope, code ownership, maintenance and what must be in writing before you pay the first installment',
     'WhatsApp orders from catalog to ERP: cart, stock and payment without the sales rep retyping anything',
     'A desktop app that updates itself: signed installer, update channel and how to roll back when the new version breaks',
   ],
   es: [
-    'Extensión de navegador desde cero: Manifest V3, el service worker que se duerme y el estado que desaparece entre pestañas',
     'Contrato de software a medida: alcance, propiedad del código, mantenimiento y qué debe estar por escrito antes de pagar la primera cuota',
     'Pedidos por WhatsApp del catálogo al ERP: carrito, stock y pago sin que el vendedor vuelva a escribir nada',
     'App de escritorio que se actualiza sola: instalador firmado, canal de actualización y cómo volver atrás cuando la versión nueva falla',

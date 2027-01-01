@@ -174,8 +174,11 @@ import replicacaoSincrona from './replicacao-sincrona-que-trava-o-commit-synchro
 import planilhaVirouSistema from './planilha-que-virou-sistema-quando-o-excel-da-empresa-passa-do-ponto-o-que-migrar-primeiro-e-como-nao-parar-a-operacao.js';
 import wppconnectCloud from './wppconnect-cloud-por-dentro-como-hospedar-sessoes-de-whatsapp-para-varios-clientes-isolar-cada-conta-e-cobrar-por-conexao.js';
 import atendimentoWhatsappIa from './atendimento-por-whatsapp-com-ia-o-que-perguntar-antes-de-contratar-o-que-o-bot-deve-passar-para-um-humano-e-como-medir-se-vale-a-pena.js';
+import extensaoManifestV3 from './extensao-de-navegador-do-zero-manifest-v3-service-worker-que-dorme-e-o-estado-que-some-entre-uma-aba-e-outra.js';
 
 const postContentBySlug = {
+  'extensao-de-navegador-do-zero-manifest-v3-service-worker-que-dorme-e-o-estado-que-some-entre-uma-aba-e-outra':
+    extensaoManifestV3,
   'atendimento-por-whatsapp-com-ia-o-que-perguntar-antes-de-contratar-o-que-o-bot-deve-passar-para-um-humano-e-como-medir-se-vale-a-pena':
     atendimentoWhatsappIa,
   'wppconnect-cloud-por-dentro-como-hospedar-sessoes-de-whatsapp-para-varios-clientes-isolar-cada-conta-e-cobrar-por-conexao':
